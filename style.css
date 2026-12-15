@@ -4,8 +4,8 @@
    ============================================================ */
 
 :root {
-    --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-    --font-display: 'Outfit', 'Noto Sans KR', system-ui, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', system-ui, sans-serif;
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 
     --bg: #f6f7fb;
     --bg-soft: #eef1f8;
