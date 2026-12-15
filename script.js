@@ -1,335 +1,210 @@
-const CANVAS_WIDTH = 300;
-const CANVAS_HEIGHT = 600;
-const BLOCK_SIZE = 30;
-const COLS = 10;
-const ROWS = 20;
+/* ============================================================
+   다온파파의 AI융합교육 웹앱 허브 — script.js
+   apps.json 하나만 고치면 카드·필터·검색이 모두 따라 바뀝니다.
+   ============================================================ */
 
-const COLORS = [
-    null,
-    '#FF0D72', // T - Magenta
-    '#0DC2FF', // I - Cyan
-    '#0DFF72', // S - Green
-    '#F538FF', // Z - Purple (Custom tweak for aesthetic, standard is red usually)
-    '#FF8E0D', // L - Orange
-    '#FFE138', // O - Yellow
-    '#3877FF', // J - Blue
-];
+const DATA_URL = 'apps.json';
 
-const SHAPES = [
-    [],
-    [[0, 1, 0], [1, 1, 1], [0, 0, 0]], // T
-    [[0, 2, 0, 0], [0, 2, 0, 0], [0, 2, 0, 0], [0, 2, 0, 0]], // I
-    [[0, 3, 3], [3, 3, 0], [0, 0, 0]], // S (Green) matches Z shape logic usually but mapped to id 3
-    [[4, 4, 0], [0, 4, 4], [0, 0, 0]], // Z (Red/Purple) - id 4
-    [[0, 0, 5], [5, 5, 5], [0, 0, 0]], // L
-    [[6, 6], [6, 6]], // O
-    [[7, 0, 0], [7, 7, 7], [0, 0, 0]], // J
-];
+const state = {
+    apps: [],
+    categoryOrder: [],
+    category: 'ALL',
+    query: ''
+};
 
-// Note: Standard Tetris shapes are usually:
-// I (Cyan), J (Blue), L (Orange), O (Yellow), S (Green), T (Purple), Z (Red)
-// Adjusting IDs to match standard colors better if needed, but using index for now.
+const el = {
+    grid: document.getElementById('grid'),
+    chips: document.getElementById('chips'),
+    search: document.getElementById('search-input'),
+    empty: document.getElementById('empty'),
+    error: document.getElementById('load-error'),
+    statApps: document.getElementById('stat-apps'),
+    updated: document.getElementById('updated'),
+    themeToggle: document.getElementById('theme-toggle')
+};
 
-class Board {
-    constructor(ctx) {
-        this.ctx = ctx;
-        this.grid = this.getEmptyGrid();
+/* ---------- 테마 ---------- */
+
+function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    if (el.themeToggle) {
+        const isDark = theme === 'dark';
+        el.themeToggle.setAttribute('aria-pressed', String(isDark));
+        el.themeToggle.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
     }
+    try { localStorage.setItem('hub-theme', theme); } catch (e) { /* 저장 불가 시 무시 */ }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0e16' : '#f6f7fb');
+}
 
-    getEmptyGrid() {
-        return Array.from({ length: ROWS }, () => Array(COLS).fill(0));
-    }
+if (el.themeToggle) {
+    el.themeToggle.addEventListener('click', () => {
+        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+    });
+}
+applyTheme(currentTheme());
 
-    reset() {
-        this.grid = this.getEmptyGrid();
-    }
+/* ---------- 데이터 ---------- */
 
-    collide(piece) {
-        for (let y = 0; y < piece.shape.length; y++) {
-            for (let x = 0; x < piece.shape[y].length; x++) {
-                if (piece.shape[y][x] !== 0) {
-                    // Check bounds
-                    let boardX = piece.x + x;
-                    let boardY = piece.y + y;
+async function loadApps() {
+    try {
+        const res = await fetch(DATA_URL, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        state.apps = Array.isArray(data.apps) ? data.apps : [];
+        state.categoryOrder = Array.isArray(data.categoryOrder) ? data.categoryOrder : [];
 
-                    if (boardX < 0 || boardX >= COLS || boardY >= ROWS) {
-                        return true;
-                    }
-                    // Check collision with locked pieces
-                    if (boardY >= 0 && this.grid[boardY][boardX] !== 0) {
-                        return true;
-                    }
-                }
-            }
+        if (el.statApps) el.statApps.textContent = String(state.apps.length);
+        if (el.updated && data.updated) {
+            el.updated.textContent = data.updated;
+            el.updated.setAttribute('datetime', data.updated);
         }
-        return false;
+        renderChips();
+        render();
+    } catch (err) {
+        console.error('apps.json을 불러오지 못했습니다.', err);
+        if (el.error) el.error.hidden = false;
     }
+}
 
-    merge(piece) {
-        piece.shape.forEach((row, y) => {
-            row.forEach((value, x) => {
-                if (value !== 0) {
-                    if (piece.y + y >= 0) {
-                        this.grid[piece.y + y][piece.x + x] = value;
-                    }
-                }
+/* ---------- 필터 칩 ---------- */
+
+function categoriesInUse() {
+    const used = new Set();
+    state.apps.forEach(app => (app.categories || []).forEach(c => used.add(c)));
+
+    const ordered = state.categoryOrder.filter(c => used.has(c));
+    const extra = [...used].filter(c => !ordered.includes(c));
+    return ordered.concat(extra);
+}
+
+function renderChips() {
+    if (!el.chips) return;
+    const cats = categoriesInUse();
+    const makeChip = (label, value, count) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.dataset.value = value;
+        btn.setAttribute('aria-pressed', String(state.category === value));
+        btn.innerHTML = `${escapeHtml(label)}<span class="chip__count">${count}</span>`;
+        btn.addEventListener('click', () => {
+            state.category = value;
+            el.chips.querySelectorAll('.chip').forEach(c => {
+                c.setAttribute('aria-pressed', String(c.dataset.value === value));
             });
+            render();
         });
-    }
+        return btn;
+    };
 
-    sweep() {
-        let linesCleared = 0;
-        outer: for (let y = this.grid.length - 1; y > 0; --y) {
-            for (let x = 0; x < this.grid[y].length; ++x) {
-                if (this.grid[y][x] === 0) {
-                    continue outer;
-                }
-            }
-            const row = this.grid.splice(y, 1)[0].fill(0);
-            this.grid.unshift(row);
-            linesCleared++;
-            y++; // Check same row index again as everything moved down
-        }
-        return linesCleared;
-    }
-
-    draw() {
-        this.grid.forEach((row, y) => {
-            row.forEach((value, x) => {
-                if (value > 0) {
-                    this.drawBlock(x, y, COLORS[value]);
-                }
-            });
-        });
-    }
-
-    drawBlock(x, y, color) {
-        this.ctx.fillStyle = color;
-        this.ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-        
-        // Pseudo-3D effect
-        this.ctx.lineWidth = 2;
-        this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-        this.ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-        
-        this.ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
-        this.ctx.fillRect(x * BLOCK_SIZE + 2, y * BLOCK_SIZE + 2, BLOCK_SIZE - 4, BLOCK_SIZE - 4);
-    }
+    el.chips.textContent = '';
+    el.chips.appendChild(makeChip('전체', 'ALL', state.apps.length));
+    cats.forEach(cat => {
+        const count = state.apps.filter(a => (a.categories || []).includes(cat)).length;
+        el.chips.appendChild(makeChip(cat, cat, count));
+    });
 }
 
-class Piece {
-    constructor(ctx) {
-        this.ctx = ctx;
-        this.spawn();
-    }
+/* ---------- 카드 ---------- */
 
-    spawn() {
-        // Random shape 1-7
-        const typeId = Math.floor(Math.random() * 7) + 1;
-        this.shape = SHAPES[typeId];
-        this.color = COLORS[typeId];
-        this.x = 3; // Center-ish
-        this.y = 0;
-        
-        // Hardcoded offset for I and O to center better if needed, 
-        // but simple spawn at x=3 is standard enough.
-    }
+function matches(app) {
+    const inCategory = state.category === 'ALL' || (app.categories || []).includes(state.category);
+    if (!inCategory) return false;
 
-    draw() {
-        this.shape.forEach((row, y) => {
-            row.forEach((value, x) => {
-                if (value > 0) {
-                    this.drawBlock(this.x + x, this.y + y, this.color);
-                }
-            });
-        });
-    }
+    const q = state.query.trim().toLowerCase();
+    if (!q) return true;
 
-    drawBlock(x, y, color) {
-        this.ctx.fillStyle = color;
-        this.ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-        
-        this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-        this.ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-    }
-
-    move(p) {
-        this.x = p.x;
-        this.y = p.y;
-    }
-
-    rotate() {
-        // Transpose + Reverse for rotation
-        const newShape = this.shape[0].map((val, index) =>
-            this.shape.map(row => row[index]).reverse()
-        );
-        this.shape = newShape;
-    }
+    const haystack = [app.title, app.desc, app.badge, ...(app.tags || []), ...(app.categories || [])]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+    return haystack.includes(q);
 }
 
-const canvas = document.getElementById('game-board');
-const ctx = canvas.getContext('2d');
+const OPEN_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
-let board = new Board(ctx);
-let piece = new Piece(ctx);
-let animationId = null;
-let lastTime = 0;
-let dropCounter = 0;
-let dropInterval = 1000;
-let score = 0;
-let level = 1;
-let isGameOver = false;
+function cardFor(app) {
+    const card = document.createElement('article');
+    card.className = 'card';
 
-function update(time = 0) {
-    if (isGameOver) return;
+    const isNew = (app.badge || '').toUpperCase() === 'NEW';
+    const badge = app.badge
+        ? `<span class="card__badge${isNew ? ' card__badge--new' : ''}">${escapeHtml(app.badge)}</span>`
+        : '';
 
-    const deltaTime = time - lastTime;
-    lastTime = time;
+    const tagHtml = (app.categories || [])
+        .map(c => `<span class="is-category">${escapeHtml(c)}</span>`)
+        .join('') +
+        (app.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('');
 
-    dropCounter += deltaTime;
-    if (dropCounter > dropInterval) {
-        handleDrop();
+    card.innerHTML = `
+        <div class="card__top">
+            <span class="card__icon" aria-hidden="true">${escapeHtml(app.icon || '📄')}</span>
+            ${badge}
+        </div>
+        <h3><a href="${encodeURI(app.url || '#')}" target="_blank" rel="noopener">${escapeHtml(app.title || '이름 없는 앱')}</a></h3>
+        <p>${escapeHtml(app.desc || '')}</p>
+        <div class="card__tags">${tagHtml}</div>
+        <span class="card__open">열기 ${OPEN_ICON}</span>
+    `;
+
+    const link = card.querySelector('a');
+    // 카드 어디를 눌러도 앱이 열리도록 (새 창에서 열어 허브는 그대로 둡니다)
+    card.addEventListener('click', ev => {
+        if (ev.target.closest('a')) return;
+        window.open(link.href, '_blank', 'noopener');
+    });
+
+    return card;
+}
+
+function render() {
+    if (!el.grid) return;
+    const visible = state.apps.filter(matches);
+
+    el.grid.textContent = '';
+    visible.forEach(app => el.grid.appendChild(cardFor(app)));
+
+    if (el.empty) el.empty.hidden = visible.length > 0;
+}
+
+/* ---------- 검색 ---------- */
+
+let searchTimer = null;
+if (el.search) {
+    el.search.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            state.query = el.search.value;
+            render();
+        }, 90);
+    });
+}
+
+document.addEventListener('keydown', ev => {
+    if (ev.key === '/' && document.activeElement !== el.search) {
+        ev.preventDefault();
+        el.search.focus();
     }
-
-    draw();
-    animationId = requestAnimationFrame(update);
-}
-
-function draw() {
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-    board.draw();
-    piece.draw();
-}
-
-function handleDrop() {
-    piece.y++;
-    if (board.collide(piece)) {
-        piece.y--;
-        board.merge(piece);
-        resetPiece();
-        const lines = board.sweep();
-        updateScore(lines);
-    }
-    dropCounter = 0;
-}
-
-function resetPiece() {
-    piece.spawn();
-    // Immediate collision on spawn = Game Over
-    if (board.collide(piece)) {
-        gameOver();
-    }
-}
-
-function playerMove(dir) {
-    piece.x += dir;
-    if (board.collide(piece)) {
-        piece.x -= dir;
-    }
-}
-
-function playerRotate() {
-    const originalShape = piece.shape; // Copy ref? No, Array in JS is ref.
-    // Deep clone for revert
-    const backup = JSON.parse(JSON.stringify(piece.shape));
-    
-    piece.rotate();
-    // Basic wall kick (try moving left/right if stuck)
-    let offset = 1;
-    while (board.collide(piece)) {
-        piece.x += offset;
-        offset = -(offset + (offset > 0 ? 1 : -1));
-        if (offset > piece.shape[0].length) {
-            // Failed to rotate
-            piece.shape = backup;
-            piece.x -= offset; // Reset x logic too complicated for simple undo, just revert fully
-            // Actually undoing the x shifts from the loop is tricky. 
-            // Simplified:
-            return; 
-        }
-    }
-}
-
-// Improved Rotate with Reset on Fail
-// Retrying rotation logic to keep it simple:
-// Just rotate. If collide, verify if moving x helps. If not, rotate back.
-function safeRotate() {
-    const backupShape = piece.shape;
-    const backupX = piece.x;
-    
-    piece.rotate();
-    if (!board.collide(piece)) return;
-    
-    // Wall kick left
-    piece.x -= 1; 
-    if (!board.collide(piece)) return;
-    
-    // Wall kick right
-    piece.x += 2; // -1 + 2 = +1
-    if (!board.collide(piece)) return;
-    
-    // Wall kick 2 left (long bar)
-    piece.x -= 3; // +1 - 3 = -2
-    if (!board.collide(piece)) return;
-
-     // Wall kick 2 right (long bar)
-    piece.x += 4; // -2 + 4 = +2
-    if (!board.collide(piece)) return;
-
-    // Revert
-    piece.x = backupX;
-    piece.shape = backupShape;
-}
-
-
-function updateScore(lines) {
-    if (lines === 0) return;
-    
-    const points = [0, 40, 100, 300, 1200];
-    score += points[lines] * level;
-    document.getElementById('score').innerText = score;
-    
-    // Level up every 10 lines (simplified to just score based or lines based? using simple score/1000 for now)
-    // Or just speed up every 10 lines
-}
-
-function gameOver() {
-    isGameOver = true;
-    cancelAnimationFrame(animationId);
-    document.getElementById('game-over-modal').classList.remove('hidden');
-    document.getElementById('final-score').innerText = score;
-}
-
-function startGame() {
-    board.reset();
-    piece.spawn();
-    score = 0;
-    level = 1;
-    dropInterval = 1000;
-    isGameOver = false;
-    document.getElementById('score').innerText = 0;
-    document.getElementById('level').innerText = 1;
-    document.getElementById('game-over-modal').classList.add('hidden');
-    update();
-}
-
-document.addEventListener('keydown', event => {
-    if (isGameOver) return;
-
-    if (event.keyCode === 37) { // Left
-        playerMove(-1);
-    } else if (event.keyCode === 39) { // Right
-        playerMove(1);
-    } else if (event.keyCode === 40) { // Down
-        handleDrop();
-    } else if (event.keyCode === 38) { // Up
-        safeRotate();
+    if (ev.key === 'Escape' && document.activeElement === el.search) {
+        el.search.value = '';
+        state.query = '';
+        render();
+        el.search.blur();
     }
 });
 
-document.getElementById('start-btn').addEventListener('click', startGame);
-document.getElementById('restart-btn').addEventListener('click', startGame);
+/* ---------- 유틸 ---------- */
 
-startGame();
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+}
+
+loadApps();

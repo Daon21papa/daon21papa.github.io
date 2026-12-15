@@ -1,33 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tetris</title>
+    <title>다온파파의 AI융합교육 웹앱 허브</title>
+    <meta name="description" content="17년차 초등교사 다온파파의 AI융합교육 연구와 교실 웹앱 아카이브. 수업·학급 도구를 한곳에서 열어 쓰는 허브페이지입니다.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta property="og:title" content="다온파파의 AI융합교육 웹앱 허브">
+    <meta property="og:description" content="17년차 초등교사 · AI융합교육 연구 & 교실 웹앱 아카이브">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 막습니다.
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { /* 저장소를 쓸 수 없으면 기본값 유지 */ }
+        })();
+    </script>
 </head>
 <body>
-    <div class="game-container">
-        <canvas id="game-board" width="300" height="600"></canvas>
-        <div class="sidebar">
-            <div class="score-board">
-                <h3>Score</h3>
-                <p id="score">0</p>
+    <a class="skip-link" href="#apps">앱 목록으로 바로가기</a>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="./">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>AI융합교육 웹앱 아카이브</small>
+                </span>
+            </a>
+            <div class="topbar__actions">
+                <a class="ghost-btn" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa 열기">
+                    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
             </div>
-            <div class="level-board">
-                <h3>Level</h3>
-                <p id="level">1</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero__glow" aria-hidden="true"></div>
+            <div class="hero__inner">
+                <p class="hero__eyebrow">TEACHER'S WEB APP HUB</p>
+                <h1>다온파파의 <span class="grad">AI융합교육</span><br>웹앱 허브</h1>
+                <p class="hero__lead">
+                    17년차 초등교사 · AI융합교육 전공.<br>
+                    교실에서 바로 켜서 쓰는 수업·학급 도구를 한곳에 모았습니다.
+                </p>
+                <ul class="hero__meta">
+                    <li><span aria-hidden="true">🧑‍🏫</span> 17년차 초등교사</li>
+                    <li><span aria-hidden="true">🤖</span> AI융합교육 연구</li>
+                    <li><span aria-hidden="true">🧩</span> <strong id="stat-apps">–</strong>개의 웹앱</li>
+                </ul>
             </div>
-            <button id="start-btn">Start Game</button>
+        </section>
+
+        <section class="apps" id="apps" aria-labelledby="apps-title">
+            <div class="apps__head">
+                <h2 id="apps-title">웹앱 모음</h2>
+                <div class="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                    <input type="search" id="search-input" placeholder="앱 이름이나 기능으로 찾기 (예: 출결, 프롬프트)" autocomplete="off" aria-label="웹앱 검색">
+                    <kbd>/</kbd>
+                </div>
+            </div>
+
+            <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+
+            <div class="grid" id="grid" aria-live="polite"></div>
+
+            <p class="empty" id="empty" hidden>
+                <span aria-hidden="true">🔍</span>
+                찾는 앱이 없습니다. 다른 낱말로 검색해 보세요.
+            </p>
+
+            <p class="load-error" id="load-error" hidden>
+                앱 목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.
+            </p>
+        </section>
+
+        <section class="howto" aria-labelledby="howto-title">
+            <details>
+                <summary>
+                    <span class="howto__badge" aria-hidden="true">＋</span>
+                    <span>
+                        <strong id="howto-title">새 웹앱은 이렇게 추가합니다</strong>
+                        <small>apps.json에 한 줄만 더하면 카드가 생깁니다</small>
+                    </span>
+                </summary>
+                <div class="howto__body">
+                    <ol>
+                        <li>새 앱의 파일을 <code>apps/앱이름/</code> 폴더에 올립니다.</li>
+                        <li>아래 <code>apps.json</code>의 <code>apps</code> 배열에 항목을 하나 추가합니다.</li>
+                        <li>커밋하고 푸시하면 GitHub Pages가 1분 안에 새 카드를 보여 줍니다.</li>
+                    </ol>
+<pre><code>{
+  "id": "my-app",
+  "title": "앱 이름",
+  "desc": "한 줄 소개",
+  "url": "apps/my-app/",
+  "icon": "🧪",
+  "categories": ["AI융합교육"],
+  "tags": ["검색에 걸릴 낱말"],
+  "badge": "NEW",
+  "featured": true
+}</code></pre>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <p><strong>다온파파</strong> · 초등교사의 교실 웹앱 아카이브</p>
+            <p class="footer__links">
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">@Daon21papa</a>
+                <span aria-hidden="true">·</span>
+                <span>마지막 업데이트 <time id="updated">–</time></span>
+            </p>
         </div>
-    </div>
-    <div id="game-over-modal" class="modal hidden">
-        <div class="modal-content">
-            <h2>Game Over</h2>
-            <p>Score: <span id="final-score">0</span></p>
-            <button id="restart-btn">Try Again</button>
-        </div>
-    </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

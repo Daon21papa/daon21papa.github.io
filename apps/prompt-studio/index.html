@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 수업 프롬프트 스튜디오 · 다온파파 허브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb; --surface:#fff; --surface-2:#f9fafc; --border:#e3e7f0; --border-strong:#d3d9e6;
+    --text:#171a23; --soft:#4c5468; --dim:#7b8398; --accent:#4f46e5; --accent-2:#0ea5a5; --accent-soft:#eceafd;
+    --ring:rgba(79,70,229,.28); --shadow:0 6px 18px -10px rgba(20,26,51,.28);
+    --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c0e16; --surface:#151928; --surface-2:#1b2032; --border:#262c40; --border-strong:#333a52;
+      --text:#eef1f9; --soft:#b3bad0; --dim:#7f88a3; --accent:#8b85ff; --accent-2:#2dd4bf; --accent-soft:#211f45;
+      --ring:rgba(139,133,255,.35); --shadow:0 8px 22px -12px rgba(0,0,0,.8); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  header{border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;color:var(--soft);padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .bar h1{margin:0;font-size:.98rem;font-weight:700;letter-spacing:-.01em}
+  .bar h1 span{color:var(--accent)}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  .lead{margin:0 0 22px;color:var(--soft);font-size:.93rem;max-width:52em}
+  .lead strong{color:var(--text)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+  .panel h2{margin:0 0 14px;font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px}
+  .panel h2 em{font-style:normal;font-family:'Outfit',sans-serif;font-size:.72rem;color:var(--accent);letter-spacing:.12em}
+  .field{margin-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--soft);margin-bottom:6px}
+  input[type=text],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.9rem;outline:0}
+  input[type=text]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);background:var(--surface)}
+  .opts{display:grid;gap:8px;margin:2px 0 0}
+  .opt{display:flex;align-items:flex-start;gap:9px;font-size:.85rem;color:var(--soft);cursor:pointer}
+  .opt input{margin:3px 0 0;accent-color:var(--accent)}
+  .actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid transparent;padding:11px 16px;font-size:.88rem;font-weight:600;transition:.16s}
+  .primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;box-shadow:var(--shadow)}
+  .primary:hover{transform:translateY(-1px)}
+  .secondary{background:var(--surface-2);border-color:var(--border);color:var(--soft)}
+  .secondary:hover{color:var(--text);border-color:var(--border-strong)}
+  .out{display:flex;flex-direction:column;min-height:320px}
+  .out__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .out pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.81rem;line-height:1.72;color:var(--soft);min-height:280px;overflow:auto}
+  .placeholder{display:grid;place-items:center;text-align:center;color:var(--dim);font-size:.86rem;min-height:280px;border:1px dashed var(--border-strong);border-radius:12px;padding:24px;background:var(--surface-2)}
+  .tip{margin:16px 0 0;font-size:.78rem;color:var(--dim);line-height:1.7}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#171a23;color:#fff;font-size:.84rem;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.24s;z-index:50}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr} .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="back" href="../">← 허브</a>
+    <h1>AI 수업 <span>프롬프트 스튜디오</span></h1>
+  </div>
+</header>
+
+<main>
+  <p class="lead">학년·교과·주제만 고르면, 어떤 AI에든 붙여 넣을 수 있는 <strong>수업 설계 프롬프트</strong>가 만들어집니다. 생성된 프롬프트는 복사해서 ChatGPT·Gemini·뤼튼 등에 그대로 사용하세요.</p>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title"><em>STEP 1</em> 수업 정보</h2>
+
+      <div class="field row">
+        <div>
+          <label for="grade">학년</label>
+          <select id="grade">
+            <option>1학년</option><option>2학년</option><option>3학년</option>
+            <option selected>4학년</option><option>5학년</option><option>6학년</option>
+          </select>
+        </div>
+        <div>
+          <label for="subject">교과</label>
+          <select id="subject">
+            <option>국어</option><option>수학</option><option selected>과학</option><option>사회</option>
+            <option>도덕</option><option>실과</option><option>음악</option><option>미술</option>
+            <option>체육</option><option>영어</option><option>창의적 체험활동</option><option>교과 통합</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="topic">수업 주제 (한 줄)</label>
+        <input type="text" id="topic" placeholder="예: 식물의 한살이 관찰 기록하기" maxlength="120">
+      </div>
+
+      <div class="field row">
+        <div>
+          <label for="activity">활동 유형</label>
+          <select id="activity">
+            <option value="design" selected>수업 설계(지도안)</option>
+            <option value="worksheet">활동지·문항 제작</option>
+            <option value="leveled">수준별 자료 재구성</option>
+            <option value="rubric">평가 루브릭</option>
+            <option value="feedback">학생 피드백 문장</option>
+            <option value="parent">학부모 안내문</option>
+            <option value="idea">AI 활용 아이디어 발산</option>
+          </select>
+        </div>
+        <div>
+          <label for="time">수업 시간</label>
+          <select id="time">
+            <option selected>40분 1차시</option>
+            <option>80분 2차시</option>
+            <option>짧은 활동(10~15분)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field row">
+        <div>
+          <label for="level">학생 수준</label>
+          <select id="level">
+            <option>기초 다지기</option>
+            <option selected>보통</option>
+            <option>심화·확장</option>
+            <option>수준 편차가 큰 반</option>
+          </select>
+        </div>
+        <div>
+          <label for="env">수업 환경</label>
+          <select id="env">
+            <option selected>스마트 기기 없이</option>
+            <option>태블릿 1인 1대</option>
+            <option>모둠별 기기 1대</option>
+            <option>컴퓨터실</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>조건 추가</label>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="opt-curriculum" checked> 2022 개정 교육과정 성취기준과 연결</label>
+          <label class="opt"><input type="checkbox" id="opt-activity" checked> 학생이 직접 조작·토론하는 활동 2가지 이상</label>
+          <label class="opt"><input type="checkbox" id="opt-diff" checked> 수준 차이를 고려한 도움말·심화 과제</label>
+          <label class="opt"><input type="checkbox" id="opt-privacy" checked> 학생 개인정보를 넣지 않도록 주의 문구 포함</label>
+          <label class="opt"><input type="checkbox" id="opt-verify"> 사실 확인이 필요한 내용은 '확인 필요'로 표시</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="make" type="button">프롬프트 만들기</button>
+        <button class="secondary" id="example" type="button">예시로 채우기</button>
+      </div>
+    </section>
+
+    <section class="panel out" aria-labelledby="out-title">
+      <div class="out__head">
+        <h2 id="out-title" style="margin:0"><em>STEP 2</em> 완성된 프롬프트</h2>
+        <button class="secondary" id="copy" type="button">복사</button>
+      </div>
+      <div class="placeholder" id="placeholder">수업 정보를 입력하고 <strong>프롬프트 만들기</strong>를 눌러 주세요.<br>결과가 이곳에 나타납니다.</div>
+      <pre id="output" hidden></pre>
+      <p class="tip">AI가 만든 결과는 초안입니다. 성취기준·사실 관계·학생 수준에 맞는지는 선생님이 마지막에 확인해 주세요.</p>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  var SUBJECT_HINT = {
+    '국어': '읽기·쓰기·말하기 활동을 고르게 넣고, 짧은 글쓰기 산출물을 포함하세요.',
+    '수학': '조작 활동이나 실생활 문제 상황에서 개념을 발견하도록 설계하고, 풀이 과정을 설명하는 활동을 넣으세요.',
+    '과학': '관찰·실험·기록의 흐름을 따르고, 학생이 예상과 결과를 비교하도록 하세요.',
+    '사회': '자료 해석과 토론을 중심으로 하고, 지역 사회 사례를 활용하세요.',
+    '도덕': '가치 갈등 상황을 제시하고, 학생이 자신의 입장을 근거와 함께 말하도록 하세요.',
+    '실과': '실습 안전 수칙과 생활 속 문제 해결을 연결하세요.',
+    '음악': '듣기·부르기·표현 활동 중 2가지를 조합하고, 감상 언어를 쓰게 하세요.',
+    '미술': '재료 탐색과 표현 과정을 중시하고, 작품 설명 활동을 포함하세요.',
+    '체육': '신체 활동량과 협동 놀이를 균형 있게 넣고, 안전 지도 내용을 포함하세요.',
+    '영어': '짧은 문장으로 말하기·듣기 활동을 반복하도록 구성하고, 우리말 설명은 최소화하세요.',
+    '창의적 체험활동': '모둠 협력과 역할 나누기를 중심으로 하고, 활동 후 나눔 시간을 포함하세요.',
+    '교과 통합': '두 교과의 성취기준을 자연스럽게 연결하고, 통합 산출물을 제시하세요.'
+  };
+
+  var ACTIVITY = {
+    design: {
+      title: '수업 지도안 설계',
+      ask: '도입–전개–정리 흐름의 수업 지도안을 만들어 주세요. 각 단계마다 교사 발문, 학생 활동, 예상 반응과 대응, 시간 배분을 표로 정리하세요.',
+      format: '표 형태의 지도안 + 맨 아래에 준비물 목록과 형성평가 문항 3개'
+    },
+    worksheet: {
+      title: '활동지·문항 제작',
+      ask: '학생이 직접 써 넣을 수 있는 활동지를 만들어 주세요. 문항은 쉬움·보통·어려움 3단계로 나누고, 각 문항에 의도와 정답 예시를 함께 적으세요.',
+      format: '활동지 본문(학생 배포용) + 교사용 정답·해설'
+    },
+    leveled: {
+      title: '수준별 자료 재구성',
+      ask: '같은 주제를 기초·보통·심화 3수준으로 재구성해 주세요. 각 수준의 문장 길이, 어휘, 도움말의 양을 다르게 하세요.',
+      format: '수준별 3개 버전 + 수준 판단 기준표'
+    },
+    rubric: {
+      title: '평가 루브릭',
+      ask: '학생 산출물을 평가할 루브릭을 만들어 주세요. 평가 요소 4개, 수준은 상·중·하 3단계로 하고 각 수준의 관찰 가능한 행동을 구체적으로 쓰세요.',
+      format: '루브릭 표 + 학생용 자기평가 문항 3개'
+    },
+    feedback: {
+      title: '학생 피드백 문장',
+      ask: '학생에게 줄 피드백 문장을 만들어 주세요. 잘한 점 1가지와 다음에 시도할 점 1가지를 담되, 비교·평가 표현 없이 행동에 초점을 맞추세요.',
+      format: '상황별 피드백 예시 8개(과제 미완성, 참여 우수, 또래 갈등, 발표 불안 등)'
+    },
+    parent: {
+      title: '학부모 안내문',
+      ask: '가정으로 보낼 안내문을 만들어 주세요. 학부모가 바로 이해할 수 있는 쉬운 문장으로 쓰고, 준비물·일정·협조 사항을 빠짐없이 담으세요.',
+      format: '안내문 본문(200~300자) + 문자 발송용 요약 1문장'
+    },
+    idea: {
+      title: 'AI 활용 아이디어 발산',
+      ask: '이 주제에서 AI를 활용할 수 있는 수업 아이디어를 6가지 제안해 주세요. 각 아이디어마다 학습 목표, AI 사용 지점, AI 없이도 가능한 대체 활동을 함께 적으세요.',
+      format: '아이디어 6개 표 + AI 윤리 유의점 3가지'
+    }
+  };
+
+  function build(){
+    var grade = $('grade').value, subject = $('subject').value;
+    var topic = $('topic').value.trim();
+    var act = ACTIVITY[$('activity').value];
+    var time = $('time').value, level = $('level').value, env = $('env').value;
+
+    if (!topic) topic = '(주제를 입력하지 않았습니다. 교과의 일반적인 차시 주제로 제안해 주세요)';
+
+    var L = [];
+    L.push('역할: 당신은 초등학교 ' + grade + ' 담임을 맡은 17년차 교사이자 AI융합교육을 전공한 수업 설계 파트너입니다. 교육과정과 교실 현실을 함께 고려해 실현 가능한 안을 제시합니다.');
+    L.push('');
+    L.push('[수업 정보]');
+    L.push('- 대상: 초등학교 ' + grade);
+    L.push('- 교과: ' + subject);
+    L.push('- 주제: ' + topic);
+    L.push('- 수업 시간: ' + time);
+    L.push('- 학생 수준: ' + level);
+    L.push('- 수업 환경: ' + env);
+    L.push('');
+    L.push('[요청]');
+    L.push(act.title + ' 작업입니다. ' + act.ask);
+    L.push('- ' + subject + ' 교과의 특성을 살려 ' + (SUBJECT_HINT[subject] || '교과의 핵심 활동을 중심으로 구성하세요.'));
+    L.push('');
+    L.push('[조건]');
+    if ($('opt-curriculum').checked) L.push('- 관련 2022 개정 교육과정 성취기준을 2개 이상 제시하고, 활동이 그 기준에 어떻게 닿는지 한 줄로 설명하세요.');
+    if ($('opt-activity').checked) L.push('- 학생이 직접 조작하거나 토론하는 활동을 최소 2가지 포함하세요.');
+    if ($('opt-diff').checked) L.push('- 수준 차이를 고려해 도움말(스캐폴딩)과 심화 과제를 각각 제시하세요.');
+    if ($('opt-privacy').checked) L.push('- 학생의 이름·연락처·성적 등 개인정보는 어떤 형태로도 넣지 마세요. 예시 이름이 필요하면 "학생 A"처럼 표기하세요.');
+    if ($('opt-verify').checked) L.push('- 통계·법령·최신 사실처럼 확인이 필요한 내용은 추정하지 말고 "확인 필요"라고 표시하세요.');
+    L.push('- 준비물은 학교에서 흔히 쓰는 것으로 한정하고, 예산이 드는 자료는 대안을 함께 적으세요.');
+    L.push('- 결과는 ' + act.format + ' 형태로 정리하세요.');
+    L.push('');
+    L.push('[말투]');
+    L.push('- 교사가 바로 읽고 쓸 수 있게 간결한 한국어로 쓰고, 과장된 수식어는 빼세요.');
+    L.push('- 마지막에 "수정 포인트" 2가지를 덧붙여, 교사가 무엇을 바꾸면 더 좋을지 알려 주세요.');
+
+    return L.join('\n');
+  }
+
+  function show(text){
+    $('placeholder').hidden = true;
+    var pre = $('output');
+    pre.hidden = false;
+    pre.textContent = text;
+  }
+
+  $('make').addEventListener('click', function(){ show(build()); });
+
+  $('example').addEventListener('click', function(){
+    $('grade').value = '4학년';
+    $('subject').value = '과학';
+    $('topic').value = '식물의 한살이 관찰 기록하기';
+    $('activity').value = 'design';
+    $('time').value = '40분 1차시';
+    $('level').value = '보통';
+    $('env').value = '스마트 기기 없이';
+    show(build());
+    $('output').scrollIntoView({block:'nearest'});
+  });
+
+  $('copy').addEventListener('click', function(){
+    var text = $('output').hidden ? '' : $('output').textContent;
+    if (!text) { toast('먼저 프롬프트를 만들어 주세요'); return; }
+    copyText(text);
+  });
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('복사했습니다'); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('복사했습니다'); }
+      catch(e){ toast('복사가 막혀 있습니다. 직접 선택해 주세요'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+  }
+
+  show(build());
+})();
+</script>
+</body>
+</html>

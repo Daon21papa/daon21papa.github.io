@@ -1,0 +1,71 @@
+{
+  "updated": "2026.12.15",
+  "categoryOrder": ["AI융합교육", "수업·학급도구", "연구·연수", "놀이·기타"],
+  "apps": [
+    {
+      "id": "prompt-studio",
+      "title": "AI 수업 프롬프트 스튜디오",
+      "desc": "학년·교과·주제만 고르면 수업 설계 프롬프트가 완성됩니다. 지도안, 활동지, 루브릭, 피드백 문장까지 한 번에.",
+      "url": "apps/prompt-studio/",
+      "icon": "✨",
+      "categories": ["AI융합교육"],
+      "tags": ["프롬프트", "수업 설계", "활동지", "루브릭", "생성형 AI"],
+      "badge": "NEW"
+    },
+    {
+      "id": "class-desk-efficiency",
+      "title": "학급 행정·관리 데스크",
+      "desc": "스마트 체크리스트, 출결 관리, 오늘의 급식, 학생 명단을 한 화면에서 처리합니다.",
+      "url": "apps/class-desk/dashboard.html#efficiency",
+      "icon": "📋",
+      "categories": ["수업·학급도구"],
+      "tags": ["체크리스트", "출결", "급식", "학생 명단"]
+    },
+    {
+      "id": "class-desk-care",
+      "title": "학생 케어 데스크",
+      "desc": "감정 일기 분석과 상담 로그 요약, 학급 화폐(쑥쑥 포인트)와 학급 상점을 관리합니다.",
+      "url": "apps/class-desk/dashboard.html#care",
+      "icon": "💚",
+      "categories": ["수업·학급도구"],
+      "tags": ["감정 일기", "상담 기록", "학급 화폐", "학급 상점"]
+    },
+    {
+      "id": "class-desk-connection",
+      "title": "학급 소통 데스크",
+      "desc": "가정통신문 작성과 다문화 가정 자동 번역 전송, 익명 건의함까지 소통 창구를 모았습니다.",
+      "url": "apps/class-desk/dashboard.html#connection",
+      "icon": "📣",
+      "categories": ["수업·학급도구"],
+      "tags": ["가정통신문", "번역", "익명 건의함"]
+    },
+    {
+      "id": "class-desk-culture",
+      "title": "학급 문화 데스크",
+      "desc": "랜덤 지명과 모둠 구성, 우리 반 캐릭터 만들기로 학급 분위기를 만듭니다.",
+      "url": "apps/class-desk/dashboard.html#culture",
+      "icon": "🎲",
+      "categories": ["수업·학급도구"],
+      "tags": ["모둠 구성", "랜덤 지명", "캐릭터"]
+    },
+    {
+      "id": "research-log",
+      "title": "연수·연구 기록장",
+      "desc": "연수와 수업나눔에서 배운 것을 남기고 태그로 다시 찾습니다. 마크다운으로 내보내 보고서에 붙일 수 있어요.",
+      "url": "apps/research-log/",
+      "icon": "🗂️",
+      "categories": ["연구·연수"],
+      "tags": ["연수 기록", "수업나눔", "연구 노트", "마크다운"],
+      "badge": "NEW"
+    },
+    {
+      "id": "tetris",
+      "title": "테트리스",
+      "desc": "쉬는 시간용 미니 게임. 예전 메인 페이지에 있던 테트리스를 그대로 옮겨 왔습니다.",
+      "url": "apps/tetris/",
+      "icon": "🎮",
+      "categories": ["놀이·기타"],
+      "tags": ["게임", "테트리스", "쉬는 시간"]
+    }
+  ]
+}
