@@ -20,6 +20,7 @@
       --ring:rgba(139,133,255,.35); --shadow:0 8px 22px -12px rgba(0,0,0,.8); }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   header{border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
@@ -170,7 +171,7 @@
   </div>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
