@@ -48,5 +48,6 @@ GitHub Pages로 배포되며 주소는 **https://daon21papa.github.io/** 입니�
 
 ## 메모
 
-- 각 앱은 서버 없이 브라우저에서만 동작합니다. 저장이 필요한 앱(연수·연구 기록장)은 `localStorage`를 쓰므로 기기마다 따로 보관됩니다.
+- 각 앱은 서버 없이 브라우저에서만 동작합니다. 저장이 필요한 앱(연수·연구 기록장, 졸업식 업무 관리)은 `localStorage`를 쓰므로 기기마다 따로 보관됩니다.
+- 「제101회 금천초 졸업식 업무 안내 및 관리」는 별도 저장소 [Daon21papa/geumcheon-graduation-101](https://github.com/Daon21papa/geumcheon-graduation-101)에서 배포되며, `apps.json`의 `url`에 전체 주소(`https://daon21papa.github.io/geumcheon-graduation-101/`)를 적어 연결했습니다. 그 저장소를 고치면 허브 카드는 그대로 두어도 최신 내용이 열립니다.
 - 2026-12-15 이전의 메인 페이지(테트리스)와 `daonpapa.github.io` 저장소의 학급경영 앱은 각각 `apps/tetris/`, `apps/class-desk/`로 옮겨 보존했습니다.
