@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학급 자리 배치 &amp; 랜덤 추첨기 · 다온파파 허브</title>
+    <meta name="description" content="명렬을 붙여넣고 행·열을 정하면 자리를 무작위로 섞어 좌석표를 만들고, 발표자를 뽑는 학급 자리 배치·랜덤 추첨기. 인쇄 가능, 서버 미저장.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="tools.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../../index.html">홈</a>
+                <a href="index.html" class="is-active" aria-current="page">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="tool-wrap">
+            <div class="tool-head">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">무설치 도구</a>
+                    <span aria-hidden="true">/</span>
+                    <span>자리 배치 · 랜덤 추첨기</span>
+                </nav>
+                <h1>학급 자리 배치 &amp; 랜덤 추첨기</h1>
+                <p>명렬을 붙여넣고 행·열만 정하면 자리를 공정하게 섞어 좌석표를 만듭니다. 발표자는 무작위로 뽑고, 결석·제외 학생은 미리 빼 둘 수 있습니다.</p>
+                <div class="tool-head__badges">
+                    <span class="badge badge--green">서버 미저장</span>
+                    <span class="badge badge--teal">좌석표 인쇄</span>
+                    <span class="badge">명렬은 이 브라우저에만 저장</span>
+                </div>
+            </div>
+
+            <div class="seat-layout">
+                <div class="no-print" style="display:flex;flex-direction:column;gap:16px">
+                    <div class="tool-panel">
+                        <h2>1. 명렬 입력</h2>
+                        <div class="field">
+                            <label for="names-input">학생 이름 (한 줄에 하나씩 또는 쉼표로 구분)</label>
+                            <textarea class="ta" id="names-input" spellcheck="false" placeholder="김하늘&#10;이도윤&#10;박서아&#10;..."></textarea>
+                            <small id="names-count">학생 0명 · 입력 내용은 이 브라우저에만 저장됩니다.</small>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="rows-input">행 (앞→뒤)</label>
+                                <input class="inp" id="rows-input" type="number" min="1" max="12" step="1" inputmode="numeric" value="5">
+                            </div>
+                            <div class="field">
+                                <label for="cols-input">열 (왼→오른쪽)</label>
+                                <input class="inp" id="cols-input" type="number" min="1" max="12" step="1" inputmode="numeric" value="6">
+                            </div>
+                        </div>
+                        <p class="status-msg" id="capacity-msg" style="margin:12px 0 0">30자리 · 학생 0명</p>
+                        <button class="btn btn--ghost btn--sm" id="clear-names-btn" type="button" style="margin-top:10px">명렬 지우기</button>
+                    </div>
+
+                    <div class="tool-panel">
+                        <h2>2. 발표자 랜덤 뽑기</h2>
+                        <div class="draw-result" id="draw-result" role="status" aria-live="polite">뽑기 버튼을 누르세요</div>
+                        <div class="field-row" style="margin:12px 0">
+                            <div class="field" style="flex:0 1 120px">
+                                <label for="draw-count">한 번에 뽑을 인원</label>
+                                <input class="inp" id="draw-count" type="number" min="1" max="10" step="1" inputmode="numeric" value="1">
+                            </div>
+                            <div class="field" style="flex:1 1 160px;justify-content:flex-end">
+                                <label class="check" style="margin-bottom:10px">
+                                    <input type="checkbox" id="draw-unique" checked>
+                                    뽑은 학생은 다시 뽑지 않기
+                                </label>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button class="btn btn--primary" id="draw-btn" type="button">발표자 뽑기</button>
+                            <button class="btn" id="draw-reset-btn" type="button">기록 지우기</button>
+                        </div>
+                        <div style="margin-top:14px">
+                            <span class="field__label">추첨에서 뺄 학생 (눌러서 제외)</span>
+                            <div class="chips" id="exclude-list" style="margin:8px 0 0" role="group" aria-label="추첨 제외 학생"></div>
+                        </div>
+                        <div style="margin-top:12px">
+                            <span class="field__label">오늘 뽑은 학생</span>
+                            <div class="draw-history" id="draw-history"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="seat-board-wrap">
+                    <div class="seat-board-head">
+                        <h2>우리 반 자리 배치</h2>
+                        <div class="tool-actions no-print" style="margin:0">
+                            <button class="btn btn--sm btn--primary" id="shuffle-btn" type="button">자리 섞기</button>
+                            <button class="btn btn--sm" id="print-btn" type="button">좌석표 인쇄</button>
+                            <button class="btn btn--sm btn--ghost" id="copy-seat-btn" type="button">좌석표 복사</button>
+                        </div>
+                    </div>
+                    <div class="seat-board__front">↑ 칠판 (앞)</div>
+                    <div class="seat-grid" id="seat-grid" aria-live="polite"></div>
+                    <p class="status-msg" id="seat-status" style="margin:14px 0 0">명렬을 입력하고 ‘자리 섞기’를 누르면 좌석표가 만들어집니다.</p>
+                    <p class="print-only" style="font-size:0.78rem;color:#555;margin:10px 0 0">다온파파 허브 · 무설치 도구 · daon21papa.github.io</p>
+                </div>
+            </div>
+
+            <div class="tool-panel" style="margin-top:16px">
+                <h2>사용 팁 &amp; 개인정보</h2>
+                <ul class="check-list">
+                    <li><strong>학번으로도 그대로 동작합니다.</strong> 이름 대신 번호(1, 2, 3…)를 붙여넣어도 같은 방식으로 배치·추첨됩니다.</li>
+                    <li><strong>좌석 번호는 앞줄 왼쪽부터</strong> 1번으로 매겨집니다. 칠판 방향은 위쪽입니다.</li>
+                    <li><strong>인쇄</strong>를 누르면 버튼과 입력 칸은 빠지고 좌석표만 깔끔하게 출력됩니다.</li>
+                    <li>입력한 명렬은 서버로 전송되지 않으며 이 브라우저의 저장소에만 남습니다. 공용 PC에서는 사용 후 <strong>명렬 지우기</strong>를 눌러 주세요.</li>
+                </ul>
+                <div class="tool-links">
+                    <a class="btn btn--sm" href="../../articles/digital-class-routine.html">교실 디지털 루틴 읽기</a>
+                    <a class="btn btn--sm btn--ghost" href="index.html">다른 도구 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="index.html">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+    <script src="seat-random.js"></script>
+</body>
+</html>

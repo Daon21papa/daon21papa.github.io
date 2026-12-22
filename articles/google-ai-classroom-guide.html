@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교실에 Google 워크스페이스와 AI 더하기 · 다온파파 허브</title>
+    <meta name="description" content="Drive·Docs·Slides·Forms로 수업 준비를 가볍게 줄이고, NotebookLM과 생성형 AI를 안전하게 교실 업무에 붙이는 현직 초등교사의 실전 안내.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../index.html">홈</a>
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html" class="is-active" aria-current="page">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="page-head__inner">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">실무 칼럼</a>
+                    <span aria-hidden="true">/</span>
+                    <span>교실에 Google과 AI 더하기</span>
+                </nav>
+                <div class="tool-head__badges" style="margin:0 0 8px">
+                    <span class="badge badge--teal">AI·수업</span>
+                    <span class="badge badge--new">NEW</span>
+                </div>
+                <h1>교실에 Google 워크스페이스와 AI 더하기</h1>
+                <p class="lead">수업 자료 만들기, 의견 모으기, 초안 잡기. 매일 반복되는 준비를 Google 워크스페이스로 가볍게 줄이고, NotebookLM과 생성형 AI를 안전하게 붙이는 순서를 정리했습니다. 도구보다 먼저 지킬 선부터 이야기합니다.</p>
+                <div class="article-card__meta" style="margin-top:12px">
+                    <span>다온파파 · 17년차 초등교사</span><span class="dot" aria-hidden="true">·</span>
+                    <span>2026.12.23</span><span class="dot" aria-hidden="true">·</span>
+                    <span>약 9분</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="article-layout">
+            <article class="article-body">
+                <p>처음부터 거창한 시스템을 만들 필요는 없습니다. 선생님이 매주 반복하는 일 세 가지——<strong>자료 정리, 의견 받기, 문장 초안 잡기</strong>——만 골라서 Google 워크스페이스와 AI에 맡겨 보는 것으로 충분합니다. 이 글은 초등 교실에서 실제로 써 본 순서를 담았습니다.</p>
+
+                <div class="callout callout--warn">
+                    <span class="callout__icon" aria-hidden="true">⚠️</span>
+                    <div>
+                        <p><strong>먼저 지킬 선</strong> — 학생 이름, 얼굴 사진, 상담·건강 기록, 성적은 어느 도구에든 그대로 올리지 않습니다. Google 워크스페이스든 AI든, 입력하는 순간 그 정보가 어디에 저장될지 모르는 곳에는 넣지 않는 것이 원칙입니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s1"><span class="num">1</span>왜 Google 워크스페이스와 AI인가</h2>
+                <p>초등 교실에서 Google 워크스페이스가 편한 이유는 단순합니다. 브라우저만 있으면 학교 PC, 집 노트북, 태블릿 어디서든 같은 문서를 열 수 있고, Docs·Slides·Forms가 서로 링크로 이어지기 때문입니다. 여기에 AI를 ‘대신 결정해 주는 도구’가 아니라 <strong>‘초안을 빨리 주는 보조 교사’</strong>로 붙이면 수업 준비 시간이 눈에 띄게 줄어듭니다.</p>
+                <p>다만 주의할 점이 하나 있습니다. 편하다는 이유로 학급 명렬이나 상담 일지를 습관적으로 올리게 되면, 그 순간부터 개인정보 관리가 어려워집니다. 그래서 이 글은 <strong>‘학생을 식별하지 않는 자료’만 클라우드로, 이름이 들어가는 작업은 내 PC 브라우저 안에서</strong> 하는 것을 기본 구조로 잡았습니다.</p>
+
+                <h2 id="s2"><span class="num">2</span>시작 전에 정할 세 가지: 계정·폴더·보안선</h2>
+                <p>도구를 열기 전에 10분만 투자해서 아래 세 가지를 정해 두면, 학기 내내 헤매지 않습니다.</p>
+                <h3>① 계정을 구분합니다</h3>
+                <p>업무용 자료는 학교에서 제공하는 계정이나 업무 전용 계정에 모읍니다. 개인 계정과 섞이면 학기 말에 자료를 찾기 어렵고, 공유 범위를 잘못 설정할 위험도 커집니다. 학생·학부모에게 링크를 공유할 자료는 반드시 <strong>‘링크가 있는 사용자 보기’</strong>인지 확인하는 버릇을 들입니다.</p>
+
+                <h3>② Drive 폴더는 다섯 개만 씁니다</h3>
+                <p>폴더가 많으면 오히려 안 엽니다. 아래 다섯 개면 한 해가 정리됩니다.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>폴더</th><th>담는 것</th><th>팁</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>01_수업자료</code></td><td>교과별 활동지, Slides, 참고 영상 링크</td><td>파일 이름 앞에 단원 번호(예: 2-1)를 붙입니다.</td></tr>
+                            <tr><td><code>02_학급운영</code></td><td>자리 배치, 학급 규칙, 행사 안내 양식</td><td>학생 이름이 들어간 표는 여기 올리지 않습니다.</td></tr>
+                            <tr><td><code>03_학부모소통</code></td><td>가정통신문, 안내문 템플릿</td><td>PDF로 내보낸 최종본만 보관합니다.</td></tr>
+                            <tr><td><code>04_연수와연구</code></td><td>연수 메모, 수업나눔 기록</td><td>글뿐 아니라 링크·사진도 함께 남깁니다.</td></tr>
+                            <tr><td><code>05_공유용</code></td><td>학생·학부모에게 링크로 줄 자료</td><td>여기만 ‘링크 공개’로 두고 나머지는 비공개로 둡니다.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>③ 보안선을 문서로 남깁니다</h3>
+                <p>“이름·사진·상담은 올리지 않는다”는 한 줄을 메모해 노트북 첫 페이지에 붙여 두면, 바쁜 날 실수로 어긋날 확률이 크게 줄어듭니다. 이 원칙은 <a href="student-privacy-zero-db.html">Zero-DB 원칙 글</a>에 더 자세히 정리해 두었습니다.</p>
+
+                <h2 id="s3"><span class="num">3</span>Drive·Docs·Slides: 수업 준비의 뼈대 만들기</h2>
+                <p>세 도구의 역할을 구분하면 훨씬 가벼워집니다.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>도구</th><th>이럴 때</th><th>초등 교실 활용 예</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Docs</strong></td><td>글과 표 중심의 문서</td><td>지도안 템플릿, 독서 활동지, 학부모 안내문 초안</td></tr>
+                            <tr><td><strong>Slides</strong></td><td>화면에 크게 띄울 때</td><td>수업 도입 퀴즈, 오늘의 학습 목표, 모둠 활동 안내</td></tr>
+                            <tr><td><strong>Sheets</strong></td><td>간단한 목록·시간표·체크</td><td>활동 체크리스트, 수행평가 관찰 항목(이름 없는 코드로)</td></tr>
+                            <tr><td><strong>Forms</strong></td><td>여러 사람의 응답을 모을 때</td><td>익명 설문, 희망 활동 조사, 학부모 사전 질문 수집</td></tr>
+                            <tr><td><strong>Drive</strong></td><td>파일을 찾고 보관할 때</td><td>위의 다섯 폴더 구조, 공유 링크 관리</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout callout--tip">
+                    <span class="callout__icon" aria-hidden="true">💡</span>
+                    <div>
+                        <p><strong>템플릿은 ‘복사본 만들기’로</strong> — 지도안·활동지·안내문은 원본을 템플릿으로 두고, 쓸 때마다 ‘사본 만들기’로 복제합니다. 원본을 고치면 지난 기록이 함께 바뀌는 사고를 막을 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <h3>Slides로 ‘오늘의 3줄’ 띄우기</h3>
+                <p>수업 시작 5분을 아끼는 가장 쉬운 방법은 Slides 한 장을 전자칠판에 띄우는 것입니다. 제목에는 단원, 본문에는 <strong>오늘 할 일 세 가지</strong>만 넣습니다. 예: “1) 어제 배운 낱말 복습 2) 교과서 24쪽 읽기 3) 모둠별 발표 준비”. 화려한 디자인은 필요 없습니다.</p>
+
+                <h2 id="s4"><span class="num">4</span>Forms: 의견 수집과 형성평가를 가볍게</h2>
+                <p>Google Forms는 초등 교실에서 가장 실용적인 도구입니다. 활동 전 흥미 조사, 독서회 희망 도서, 학부모 사전 질문, 수업 후 ‘오늘 가장 기억에 남는 것’ 같은 간단한 형성평가를 3분 만에 만들 수 있습니다.</p>
+                <ul>
+                    <li><strong>이름을 꼭 물어야 할 때만 ‘이름’ 항목을 켭니다.</strong> 의견 조사·형성평가에는 이름을 받지 않는 편이 솔직한 답을 얻고 개인정보 부담도 줄입니다.</li>
+                    <li><strong>설정에서 ‘응답 1회 제한’은 계정 로그인을 요구합니다.</strong> 학생 계정이 없는 교실에서는 제한을 끄고 수업 시간에 한 번만 응답하게 안내합니다.</li>
+                    <li><strong>응답 요약 화면을 캡처할 때</strong> 이름이나 자유응답에 학생을 특정할 수 있는 표현이 섞여 있지 않은지 확인합니다.</li>
+                </ul>
+                <p>정리된 응답은 Sheets로 연결되지만, <strong>학생 이름이 들어간 응답 표는 다운로드한 뒤 공용 PC에 남기지 않습니다.</strong> 필요하면 익명으로 다시 적은 요약본만 남깁니다.</p>
+
+                <h2 id="s5"><span class="num">5</span>NotebookLM: 내가 가진 자료에 근거해서 묻기</h2>
+                <p>NotebookLM은 내가 올린 자료를 바탕으로 요약·질문·학습 안내를 만들어 주는 도구입니다. 일반 생성형 AI처럼 ‘그럴듯하지만 출처가 불분명한 답’을 주는 것이 아니라, <strong>내가 넣은 자료 안에서 근거를 찾아</strong> 답한다는 점이 교실에서 특히 유용합니다.</p>
+                <ul>
+                    <li><strong>올려도 되는 것</strong> — 공개된 교육과정 자료, 교과서 수록 공개 문헌, 선생님이 직접 쓴 수업 정리 노트, 공개 정책 문서.</li>
+                    <li><strong>올리면 안 되는 것</strong> — 학생 이름·상담 기록·생활기록부 초안·학부모 연락처, 비공개 내부 문서.</li>
+                    <li><strong>활용 예</strong> — “이 단원에서 학생들이 자주 헷갈리는 개념 3가지를 뽑아 줘”, “이 글을 초등 4학년 눈높이로 바꿔 줘”, “이 자료에서 근거가 부족한 부분을 표시해 줘”.</li>
+                </ul>
+                <div class="callout">
+                    <span class="callout__icon" aria-hidden="true">📌</span>
+                    <div>
+                        <p>AI가 만든 요약·퀴즈는 <strong>출처를 한 번 더 확인</strong>한 뒤에만 수업에 씁니다. 특히 연도·인명·수치는 원문과 대조합니다. ‘AI가 그랬다’가 아니라 ‘교사가 확인해 골랐다’가 원칙입니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s6"><span class="num">6</span>생성형 AI 초안, 안전하게 쓰는 4단계</h2>
+                <ol class="steps">
+                    <li><strong>비식별로 바꾸기</strong> — 이름은 ‘학생 A’, 학교는 ‘초등학교’, 구체적인 날짜·반은 뺍니다. 상담 내용은 한 줄 요약도 넣지 않습니다.</li>
+                    <li><strong>역할과 형식을 정해 초안 받기</strong> — “초등 5학년 국어, 40분 수업 도입 5분 활동지 문항 3개, 정답 포함”처럼 학년·교과·분량을 적습니다.</li>
+                    <li><strong>교사가 직접 읽고 고치기</strong> — 사실 확인, 우리 반 수준에 맞는 낱말로 바꾸기, 교과서와 맞지 않는 내용 빼기. 초안의 30~50%는 손대게 됩니다.</li>
+                    <li><strong>저장 위치 정하기</strong> — 완성본은 내 Drive의 정해진 폴더에만 저장하고, AI 대화창은 공유하지 않습니다.</li>
+                </ol>
+                <div class="callout callout--danger">
+                    <span class="callout__icon" aria-hidden="true">🚫</span>
+                    <div>
+                        <p><strong>프롬프트에 절대 넣지 않는 것</strong> — 학생 실명, 반·번호, 얼굴 사진, 상담·병력, 가정 상황, 성적표 원본, 학부모 연락처. 필요하면 “받침이 있는 세 글자 이름”처럼 <strong>가상의 예시</strong>로 바꿔서 요청합니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s7"><span class="num">7</span>바로 복사해 쓰는 프롬프트 3가지</h2>
+                <div class="example-grid">
+                    <div class="example-box example-box--good">
+                        <h4>① 수업 도입 5분 질문</h4>
+                        <p>“초등 4학년 과학 ‘물질의 상태’ 수업 도입으로 쓸 5분 토론 질문 3개를 만들어 줘. 학생 경험과 연결되는 질문으로, 정답을 바로 알려주지 말고 이유를 묻는 형식으로.”</p>
+                    </div>
+                    <div class="example-box example-box--good">
+                        <h4>② 활동지 문항 초안</h4>
+                        <p>“초등 3학년 수학 ‘분수의 덧셈’ 연습 문항 6개를 난이도 순으로 만들어 줘. 앞의 2개는 그림 설명 포함, 뒤의 2개는 실생활 문장제. 정답과 간단한 풀이도 함께.”</p>
+                    </div>
+                    <div class="example-box example-box--good">
+                        <h4>③ 학부모 안내문 다듬기</h4>
+                        <p>“아래 안내문을 초등 학부모가 한 번에 이해하도록 다듬어 줘. 준비물, 일정, 유의사항이 눈에 띄게 구분되고, 존중하는 말투로. 학생 이름과 학교 이름은 넣지 말 것.”</p>
+                    </div>
+                    <div class="example-box">
+                        <h4>④ 수업 나눔 정리</h4>
+                        <p>“아래 수업 메모를 ‘잘 된 점 / 아쉬운 점 / 다음에 바꿀 점’ 세 항목으로 정리해 줘. 각 항목은 세 문장 이내로, 메모에 없는 내용은 추가하지 말 것.”</p>
+                    </div>
+                </div>
+
+                <h2 id="s8"><span class="num">8</span>이번 주에 하나만 해 보기</h2>
+                <p>도구를 한꺼번에 늘리면 지칩니다. 이번 주에는 아래 중 <strong>하나만</strong> 골라 해 보시길 권합니다.</p>
+                <ul class="check-list">
+                    <li><strong>Drive 폴더 다섯 개</strong>를 만들고 지난 학기 자료를 대강이라도 나눠 넣어 봅니다.</li>
+                    <li><strong>Forms 설문 하나</strong>를 만들어 이름 없는 의견 조사를 수업 전에 돌립니다.</li>
+                    <li><strong>Slides ‘오늘의 3줄’</strong> 템플릿 한 장을 만들어 매일 아침 복사해 씁니다.</li>
+                    <li><strong>NotebookLM에 공개 자료 하나</strong>를 올려 요약·질문을 시험해 봅니다.</li>
+                    <li>링크를 학생에게 나눠 줄 때는 <a href="../apps/tools/qr-maker.html">수업용 QR 생성기</a>로 칠판에 바로 띄워 봅니다.</li>
+                </ul>
+                <p>도구는 선생님의 판단을 대신하지 않습니다. 반복되는 일을 줄여, 아이들을 바라볼 시간을 조금 더 만드는 것이 목표입니다.</p>
+            </article>
+
+            <aside class="toc" aria-label="목차">
+                <strong>목차</strong>
+                <ol>
+                    <li><a href="#s1">왜 Google 워크스페이스와 AI인가</a></li>
+                    <li><a href="#s2">계정·폴더·보안선 세 가지</a></li>
+                    <li><a href="#s3">Drive·Docs·Slides 뼈대</a></li>
+                    <li><a href="#s4">Forms로 의견 모으기</a></li>
+                    <li><a href="#s5">NotebookLM 활용</a></li>
+                    <li><a href="#s6">AI 초안 4단계</a></li>
+                    <li><a href="#s7">복사해 쓰는 프롬프트 3가지</a></li>
+                    <li><a href="#s8">이번 주에 하나만</a></li>
+                </ol>
+                <a class="toc__back" href="index.html">← 칼럼 목록</a>
+            </aside>
+        </div>
+
+        <div class="article-foot">
+            <div class="article-foot__box">
+                <p>
+                    <strong>이 글과 함께 쓰는 도구</strong>
+                    수업 링크는 QR로, 학생 자료는 서버에 남기지 않고 브라우저에서 처리하세요.
+                </p>
+                <div class="article-foot__actions">
+                    <a class="btn btn--sm" href="../apps/tools/qr-maker.html">수업용 QR 생성기</a>
+                    <a class="btn btn--sm" href="../apps/tools/byte-counter.html">나이스 바이트 계산기</a>
+                    <a class="btn btn--sm btn--ghost" href="student-privacy-zero-db.html">Zero-DB 원칙 읽기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

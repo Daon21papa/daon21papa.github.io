@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소개·보안원칙 · 다온파파 허브</title>
+    <meta name="description" content="다온파파 허브를 운영하는 다온파파(17년차 초등교사·AI융합교육)의 소개, Zero-DB 서버 미저장 원칙, 공공데이터·오픈소스 안내와 자주 묻는 질문입니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="index.html">홈</a>
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="index.html#apps">앱 허브</a>
+                <a href="about.html" class="is-active" aria-current="page">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="page-head__inner">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <span>소개·보안원칙</span>
+                </nav>
+                <h1>소개 · 보안원칙</h1>
+                <p class="lead">다온파파 허브는 현직 초등교사가 교실 업무를 가볍게 하려고 직접 만든 공간입니다. 누구나 로그인 없이 읽고 쓰되, 학생을 식별할 수 있는 정보는 서버에 남기지 않습니다.</p>
+            </div>
+        </section>
+
+        <div class="prose-narrow">
+            <!-- 운영자 소개 -->
+            <section aria-labelledby="author-title">
+                <h2 class="section__title" id="author-title">운영자 소개</h2>
+                <div class="author-card" style="margin-top:16px">
+                    <span class="author-card__avatar" aria-hidden="true">다</span>
+                    <div class="author-card__body">
+                        <strong>다온파파 (Daon21papa)</strong>
+                        <span>17년차 초등교사 · AI융합교육 전공</span>
+                        <div class="author-card__tags">
+                            <span class="badge">초등 교직 실무</span>
+                            <span class="badge badge--teal">AI융합교육</span>
+                            <span class="badge badge--amber">교실 웹앱 제작</span>
+                        </div>
+                    </div>
+                    <a class="btn btn--sm" href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                </div>
+                <p style="margin:16px 0 0;color:var(--text-soft);font-size:0.95rem;line-height:1.8">
+                    초등학교에서 17년째 아이들을 만나고 있으며, AI융합교육을 전공하고 있습니다.
+                    수업 준비와 학급 행정에서 반복되던 작은 번거로움을 직접 웹앱과 문서로 해결해 왔고,
+                    같은 고민을 하는 선생님들과 나누고자 이 허브를 열었습니다. 공개된 칼럼과 도구에는 특정 학교를 식별할 수 있는 정보나 학생의 개인정보를 담지 않습니다.
+                </p>
+            </section>
+
+            <!-- 제작 배경 & 주요 구성 -->
+            <section style="margin-top:64px" aria-labelledby="composition-title">
+                <p class="section__eyebrow">What's inside</p>
+                <h2 class="section__title" id="composition-title">제작 배경 &amp; 주요 구성</h2>
+                <p class="section__desc" style="margin-bottom:18px">선생님이 바쁜 순간에 “바로 열어서 쓸 수 있는 것”을 기준으로 세 갈래로 정리했습니다.</p>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <span class="about-card__icon" aria-hidden="true">📝</span>
+                        <h3>교직 실무 칼럼</h3>
+                        <p>생활기록부 마감 점검, 나이스 바이트 계산 원리, 학급경영 루틴, 공문서·PDF 실무처럼 매년 반복되는 일을 차분히 정리한 글입니다.</p>
+                    </div>
+                    <div class="about-card">
+                        <span class="about-card__icon" aria-hidden="true">🧰</span>
+                        <h3>무설치 로컬 도구</h3>
+                        <p>바이트 계산기, 집중 타이머, QR 생성기, 자리 배치·추첨, 투명 도장·서명. 설치도 로그인도 없이 브라우저에서만 동작합니다.</p>
+                    </div>
+                    <div class="about-card">
+                        <span class="about-card__icon" aria-hidden="true">🧩</span>
+                        <h3>웹앱 허브</h3>
+                        <p>프롬프트 스튜디오, 연수·연구 기록장, 학급경영 데스크, 졸업식 업무 관리, 테트리스까지. 직접 만든 앱을 한곳에서 엽니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Zero-DB 원칙 -->
+            <section style="margin-top:64px" aria-labelledby="zero-db-title">
+                <p class="section__eyebrow">Zero-DB principle</p>
+                <h2 class="section__title" id="zero-db-title">학생 자료 서버 미저장(Zero-DB) 원칙</h2>
+                <p class="section__desc" style="margin-bottom:18px">편리함보다 먼저 지켜야 할 선을 정해 두었습니다. 모든 도구와 앱은 아래 다섯 가지를 기준으로 만들었습니다.</p>
+                <div class="principle-list">
+                    <div class="principle">
+                        <span class="principle__num" aria-hidden="true">1</span>
+                        <div>
+                            <h3>서버 데이터베이스를 두지 않습니다</h3>
+                            <p>도구에서 입력한 글·명단·이미지는 웹서버로 전송되지 않습니다. 계산과 이미지 생성은 모두 지금 쓰는 브라우저 안에서 끝납니다.</p>
+                        </div>
+                    </div>
+                    <div class="principle">
+                        <span class="principle__num" aria-hidden="true">2</span>
+                        <div>
+                            <h3>기록은 내 기기의 브라우저에만 남습니다</h3>
+                            <p>명렬·좌석표처럼 편의를 위해 기억하는 값은 <code>localStorage</code>에만 저장됩니다. 다른 기기와 동기화되지 않고, 브라우저 데이터를 지우면 함께 사라집니다.</p>
+                        </div>
+                    </div>
+                    <div class="principle">
+                        <span class="principle__num" aria-hidden="true">3</span>
+                        <div>
+                            <h3>외부 요청은 공공데이터로만</h3>
+                            <p>학교 급식 정보는 교육행정정보시스템(NEIS) 공개 Open API에서 학교 코드만으로 조회합니다. 그 밖의 외부 서버로 학생 정보를 보내는 기능은 넣지 않습니다.</p>
+                        </div>
+                    </div>
+                    <div class="principle">
+                        <span class="principle__num" aria-hidden="true">4</span>
+                        <div>
+                            <h3>AI에는 비식별 정보만 입력합니다</h3>
+                            <p>생성형 AI로 초안을 잡을 때는 이름·학번·얼굴·상담 내용 등 학생을 식별할 수 있는 정보를 빼고 씁니다. 결과는 반드시 교사가 직접 읽고 고칩니다.</p>
+                        </div>
+                    </div>
+                    <div class="principle">
+                        <span class="principle__num" aria-hidden="true">5</span>
+                        <div>
+                            <h3>공개 저장소에 개인 정보를 올리지 않습니다</h3>
+                            <p>이 사이트는 공개 GitHub 저장소로 운영됩니다. 운영자의 연락처·주소·생년월일, 학생 명렬, 내부 문서 ID는 저장소에 커밋하지 않습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 공용 PC 사용 수칙 -->
+            <section style="margin-top:64px" aria-labelledby="pc-title">
+                <h2 class="section__title" id="pc-title">공용 PC에서 쓰는 분께</h2>
+                <p class="section__desc" style="margin-bottom:16px">교무실·전자칠판처럼 여러 선생님이 함께 쓰는 컴퓨터라면 아래 세 가지만 기억해 주세요.</p>
+                <ul class="check-list">
+                    <li><strong>쓰고 나면 ‘지우기’ 버튼을 누르세요.</strong> 자리 배치·추첨기, 바이트 계산기에는 입력 내용을 비우는 버튼이 있습니다.</li>
+                    <li><strong>도장·서명 파일은 내 저장 위치에만 두세요.</strong> 투명 PNG로 내려받은 서명 파일을 공용 바탕화면이나 공유 드라이브에 남기지 마세요.</li>
+                    <li><strong>브라우저를 닫기 전에 ‘저장 안 함’이 기본입니다.</strong> 도구는 쿠키·계정을 만들지 않으며, 꼭 필요할 때만 이 기기의 저장소에 입력값을 기억합니다.</li>
+                </ul>
+            </section>
+
+            <!-- 공공데이터 / 오픈소스 -->
+            <section style="margin-top:64px" aria-labelledby="oss-title">
+                <h2 class="section__title" id="oss-title">공공데이터 · 오픈소스 안내</h2>
+                <div class="table-wrap" style="margin-top:14px" >
+                    <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--surface-3)">이름</th>
+                                <th style="text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--surface-3)">쓰임</th>
+                                <th style="text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--surface-3)">출처 · 라이선스</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border)">NEIS 교육정보 공개 Open API</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)">급식 정보 조회(공개 데이터)</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)"><a href="https://open.neis.go.kr" target="_blank" rel="noopener" style="color:var(--accent)">open.neis.go.kr</a></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border)">Pretendard</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)">한글 본문 글꼴</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)">SIL Open Font License</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border)">qrcode-generator</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)">수업용 QR 코드 생성</td>
+                                <td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-soft)">Kazuhiko Arase · MIT License</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:11px 14px">GitHub Pages</td>
+                                <td style="padding:11px 14px;color:var(--text-soft)">정적 사이트 호스팅</td>
+                                <td style="padding:11px 14px;color:var(--text-soft)">GitHub</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin:12px 0 0;font-size:0.86rem;color:var(--text-dim)">급식 메뉴는 학교 교육지원청·학교별 사정에 따라 당일 제공 여부가 달라질 수 있습니다.</p>
+            </section>
+
+            <!-- FAQ -->
+            <section style="margin-top:64px" aria-labelledby="faq-title">
+                <p class="section__eyebrow">FAQ</p>
+                <h2 class="section__title" id="faq-title">자주 묻는 질문</h2>
+                <div class="faq" style="margin-top:16px">
+                    <details>
+                        <summary>학생 이름을 넣어도 되나요?</summary>
+                        <div class="faq__body">
+                            <p>자리 배치·추첨기처럼 이름이 필요한 도구는 이름을 <strong>그 브라우저 저장소에만</strong> 저장하고 서버로 보내지 않습니다. 다만 공용 PC에서는 사용 후 ‘지우기’를 눌러 주세요. 이름 대신 번호로 운영해도 모든 기능이 똑같이 동작합니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>입력한 내용이 어딘가로 전송되나요?</summary>
+                        <div class="faq__body">
+                            <p>아니요. 바이트 계산·타이머·QR·도장·서명은 브라우저 안에서 처리됩니다. 외부로 나가는 요청은 급식 위젯이 공공데이터(NEIS)를 조회할 때의 학교 코드뿐이며, 개인정보를 포함하지 않습니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>무료인가요? 가입해야 하나요?</summary>
+                        <div class="faq__body">
+                            <p>모두 무료이며 회원가입과 로그인이 필요 없습니다. 계정을 만들지 않고 모든 도구를 열어 쓸 수 있습니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>휴대폰이나 태블릿에서도 쓸 수 있나요?</summary>
+                        <div class="faq__body">
+                            <p>네. 화면 크기에 맞춰 반응형으로 동작합니다. 서명은 터치 입력을 지원하고, 좌석표는 가로 화면이나 인쇄 기능을 권합니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>도구 결과를 공식 문서에 그대로 내도 되나요?</summary>
+                        <div class="faq__body">
+                            <p>도구는 작성 보조 수단입니다. 나이스 바이트 계산은 일반적인 분량 규칙(한글 3B, 영숫자 1B, 줄바꿈 2B)을 따르지만, 실제 저장 시점의 기관 양식이나 시스템 기준을 한 번 더 확인해 주세요. 최종 책임은 작성자에게 있습니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>새 앱 제안이나 오류 신고는 어떻게 하나요?</summary>
+                        <div class="faq__body">
+                            <p>GitHub <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">@Daon21papa</a> 또는 <a href="https://github.com/Daon21papa/Daon21papa.github.io/issues" target="_blank" rel="noopener">저장소 이슈</a>로 남겨 주세요. 학생 정보나 개인 정보가 담긴 내용은 이슈에 쓰지 말아 주세요.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:10px">
+                <a class="btn btn--primary" href="apps/tools/index.html">무설치 도구 열기</a>
+                <a class="btn" href="articles/index.html">실무 칼럼 보기</a>
+                <a class="btn btn--ghost" href="index.html#apps">웹앱 허브로</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="index.html#apps">앱 허브</a>
+                <a href="about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

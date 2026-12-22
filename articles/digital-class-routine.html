@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기 · 다온파파 허브</title>
+    <meta name="description" content="아침 조회, 타이머, 번호 추첨, QR 자료실까지. 새 학기 첫 한 달 동안 초등 교실에 디지털 습관을 자리 잡게 하는 4주 실전 일정과 학부모 안내 문구.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../index.html">홈</a>
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html" class="is-active" aria-current="page">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="page-head__inner">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">실무 칼럼</a>
+                    <span aria-hidden="true">/</span>
+                    <span>새 학기 첫 달 디지털 루틴</span>
+                </nav>
+                <div class="tool-head__badges" style="margin:0 0 8px">
+                    <span class="badge badge--amber">학급경영</span>
+                </div>
+                <h1>새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기</h1>
+                <p class="lead">전자칠판과 태블릿은 규칙을 백 개 정하는 것보다, 매일 같은 순서로 쓰는 습관 하나를 만드는 게 빠릅니다. 첫 4주 동안 교실에 자리 잡을 디지털 루틴을 주별로 정리했습니다.</p>
+                <div class="article-card__meta" style="margin-top:12px">
+                    <span>다온파파 · 17년차 초등교사</span><span class="dot" aria-hidden="true">·</span>
+                    <span>2026.12.23</span><span class="dot" aria-hidden="true">·</span>
+                    <span>약 7분</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="article-layout">
+            <article class="article-body">
+                <p>3월 첫 주 교실은 늘 어수선합니다. 이때 “디지털 기기를 바르게 쓰자”는 큰 규칙을 길게 설명해도, 아이들은 한 주만 지나면 잊습니다. 대신 <strong>매일 같은 순간에 같은 도구를 같은 방식으로 쓰는 루틴</strong>을 하나씩 심으면, 규칙을 말하지 않아도 교실이 스스로 돌아갑니다.</p>
+
+                <h2 id="s1"><span class="num">1</span>첫 달은 ‘규칙’보다 ‘루틴’</h2>
+                <p>루틴의 핵심은 세 가지입니다. <strong>언제(시간), 무엇을(도구), 어떻게(순서)</strong>가 정해져 있어야 아이들이 스스로 움직입니다. 예를 들어 “아침 조회 전 3분 타이머를 켜고 어제 배운 것을 오늘의 3줄에 적는다”처럼 말입니다.</p>
+                <div class="callout callout--tip">
+                    <span class="callout__icon" aria-hidden="true">💡</span>
+                    <div>
+                        <p><strong>도구는 전자칠판 하나로 시작</strong> — 태블릿을 한꺼번에 나누면 관리가 어렵습니다. 첫 달은 전자칠판에 띄우는 타이머·좌석표·QR 정도로 충분합니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s2"><span class="num">2</span>1주차 — 디지털 약속 세우기</h2>
+                <p>첫 주에는 도구를 쓰기 전에 <strong>세 가지 약속</strong>을 함께 정합니다.</p>
+                <ul class="check-list">
+                    <li><strong>도구는 ‘수업을 위한 것’</strong> — 게임·영상은 선생님이 열어 줄 때만 봅니다.</li>
+                    <li><strong>친구의 얼굴·이름은 올리지 않는다</strong> — 사진·영상·글에 친구가 나오면 먼저 물어봅니다.</li>
+                    <li><strong>모르면 손부터 든다</strong> — 화면이 이상하거나 모르는 창이 뜨면 혼자 누르지 말고 손을 듭니다.</li>
+                </ul>
+                <p>약속은 아이들과 함께 만들어 종이에 적어 전자칠판 옆에 붙여 둡니다. 교사가 만든 규칙보다 <strong>아이들이 직접 말한 문장</strong>이 오래 남습니다.</p>
+
+                <h2 id="s3"><span class="num">3</span>2주차 — 아침·수업 시작 루틴</h2>
+                <p>2주차에는 하루의 시작을 정해 봅니다. 수업 시작 전 3분이면 충분합니다.</p>
+                <ol class="steps">
+                    <li><strong>전자칠판에 ‘오늘의 3줄’을 띄웁니다.</strong> 오늘 할 일 세 가지만 크게 적습니다.</li>
+                    <li><strong>집중 타이머를 3분으로 켭니다.</strong> 그동안 아이들은 어제 배운 것 한 줄을 공책에 씁니다.</li>
+                    <li><strong>알림음이 울리면 손을 내려놓고 시작합니다.</strong> “3분 끝”이라는 말을 교사가 하지 않아도 됩니다.</li>
+                </ol>
+                <p>타이머는 <a href="../apps/tools/timer.html">교실 집중 타이머</a>처럼 <strong>전체화면</strong>으로 띄워 숫자만 크게 보여 주세요. 남은 시간이 눈에 보이면 시간을 지키는 일이 아이들 일이 됩니다.</p>
+
+                <h2 id="s4"><span class="num">4</span>3주차 — 모둠·발표 루틴</h2>
+                <p>3주차에는 <strong>공평하게 기회를 주는 도구</strong>를 루틴에 넣습니다. 아이들이 “왜 또 저 친구야?”라고 말하지 않게 만드는 가장 쉬운 방법입니다.</p>
+                <ul>
+                    <li><strong>발표자는 추첨으로</strong> — <a href="../apps/tools/seat-random.html">자리 배치·랜덤 추첨기</a>로 한 번에 2~3명을 뽑습니다. 뽑힌 학생은 다음 순서에서 제외 옵션을 켜 두면 한 번 뽑힌 친구는 빠집니다.</li>
+                    <li><strong>자리 바꾸기는 월요일 아침</strong> — 한 달에 한 번은 자리를 섞습니다. “자리 섞기” 버튼 한 번이면 끝나고, 좌석표를 인쇄해서 칠판에 붙입니다.</li>
+                    <li><strong>결석·제외 학생은 미리 빼기</strong> — 추첨 전에 오늘 쉬는 학생을 ‘제외’로 표시합니다.</li>
+                </ul>
+
+                <h2 id="s5"><span class="num">5</span>4주차 — 자료·정리 루틴</h2>
+                <p>4주차에는 자료를 주고받는 방식을 정리합니다. 첫 달의 마무리는 ‘화려한 기능’이 아니라 <strong>찾기 쉬운 구조</strong>입니다.</p>
+                <ul>
+                    <li><strong>수업 자료실은 QR로</strong> — 활동지·영상 링크는 <a href="../apps/tools/qr-maker.html">수업용 QR 생성기</a>로 만들어 칠판이나 배부 자료에 붙입니다. 링크를 직접 타이핑하느라 줄이 서는 일이 없어집니다.</li>
+                    <li><strong>파일 이름 규칙</strong> — <code>학년_교과_단원_이름</code>처럼 정해 두면 찾기가 쉬워집니다. 학생 이름이 들어간 파일은 공유하지 않습니다.</li>
+                    <li><strong>금요일 5분 돌아보기</strong> — “이번 주에 디지털 도구로 가장 도움이 된 순간 한 가지”를 짧게 적어 냅니다. 다음 달 루틴을 다듬는 재료가 됩니다.</li>
+                </ul>
+
+                <h2 id="s6"><span class="num">6</span>4주 루틴 한눈에 보기</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>주</th><th>핵심</th><th>쓰는 도구</th><th>교사가 하는 일</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1주</td><td>디지털 약속 세우기</td><td>전자칠판 · 종이 약속판</td><td>아이들과 문장 함께 만들기</td></tr>
+                            <tr><td>2주</td><td>아침·수업 시작 루틴</td><td>집중 타이머 · 오늘의 3줄</td><td>매일 같은 3분 반복</td></tr>
+                            <tr><td>3주</td><td>모둠·발표 루틴</td><td>랜덤 추첨기 · 자리 배치</td><td>월 1회 자리 섞기, 발표자 추첨</td></tr>
+                            <tr><td>4주</td><td>자료·정리 루틴</td><td>QR 생성기 · 공유 폴더</td><td>파일 이름 규칙 안내, QR 게시</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="s7"><span class="num">7</span>학부모에게 알리기</h2>
+                <p>학기 초 가정통신문에 디지털 도구 사용을 짧게 안내해 두면 오해가 줄어듭니다. 아래 문구를 참고해 우리 반 상황에 맞게 고쳐 쓰세요.</p>
+                <div class="callout">
+                    <span class="callout__icon" aria-hidden="true">✉️</span>
+                    <div>
+                        <p><strong>안내 문구 예시</strong></p>
+                        <p>“학급에서는 수업 시작 타이머, 발표자 추첨, 활동 자료 QR 안내 등 수업을 돕는 도구를 전자칠판에서 활용합니다. 이 도구들은 학생 이름·사진 등을 서버에 저장하지 않으며, 브라우저 안에서만 동작합니다. 학생 사진이나 작품을 학급 소식으로 공유할 때는 사전에 별도로 안내드리겠습니다.”</p>
+                    </div>
+                </div>
+
+                <h2 id="s8"><span class="num">8</span>자주 겪는 문제와 대처</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>상황</th><th>대처</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>전자칠판 소리가 안 들림</td><td>브라우저 알림음은 ‘시작’ 버튼을 누른 뒤에만 재생됩니다. 수업 전에 한 번 시험 재생해 두세요.</td></tr>
+                            <tr><td>인터넷이 끊김</td><td>타이머·바이트 계산기·QR·자리 배치·도장 도구는 오프라인에서도 동작합니다. 페이지를 미리 열어 두면 됩니다.</td></tr>
+                            <tr><td>아이들이 화면에 정신이 팔림</td><td>도구 화면은 ‘할 일’이 끝나면 바로 닫습니다. 전자칠판은 수업 시작 전에 미리 준비해 두고, 설명할 때만 켭니다.</td></tr>
+                            <tr><td>추첨에 불만이 나옴</td><td>뽑은 학생 기록을 화면에 보여 주고, ‘다시 뽑지 않기’ 옵션으로 기회를 공평하게 돌립니다.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="s9"><span class="num">9</span>시작 전 체크리스트</h2>
+                <ul class="check-list">
+                    <li>1주차에 정할 <strong>디지털 약속 세 가지</strong>를 준비했습니다.</li>
+                    <li>‘오늘의 3줄’ Slides 템플릿을 만들었습니다.</li>
+                    <li>전자칠판에서 <strong>집중 타이머</strong>를 전체화면으로 시험해 봤습니다.</li>
+                    <li><strong>랜덤 추첨기</strong>에 명렬을 넣고 한 번 뽑아 봤습니다.</li>
+                    <li>학부모 안내 문구를 가정통신문에 넣을 초안을 준비했습니다.</li>
+                </ul>
+                <p>첫 달에 만든 루틴은 1년 내내 선생님의 말을 아껴 줍니다. 거창하지 않아도, 매일 같은 순서로 반복되는 세 가지면 충분합니다.</p>
+            </article>
+
+            <aside class="toc" aria-label="목차">
+                <strong>목차</strong>
+                <ol>
+                    <li><a href="#s1">규칙보다 루틴</a></li>
+                    <li><a href="#s2">1주 · 디지털 약속</a></li>
+                    <li><a href="#s3">2주 · 아침 루틴</a></li>
+                    <li><a href="#s4">3주 · 모둠·발표 루틴</a></li>
+                    <li><a href="#s5">4주 · 자료·정리 루틴</a></li>
+                    <li><a href="#s6">4주 루틴 표</a></li>
+                    <li><a href="#s7">학부모 안내 문구</a></li>
+                    <li><a href="#s8">자주 겪는 문제</a></li>
+                    <li><a href="#s9">시작 전 체크리스트</a></li>
+                </ol>
+                <a class="toc__back" href="index.html">← 칼럼 목록</a>
+            </aside>
+        </div>
+
+        <div class="article-foot">
+            <div class="article-foot__box">
+                <p>
+                    <strong>이 글과 함께 쓰는 도구</strong>
+                    타이머, QR, 자리 배치·추첨기를 로그인 없이 바로 열어 쓰세요.
+                </p>
+                <div class="article-foot__actions">
+                    <a class="btn btn--sm" href="../apps/tools/timer.html">집중 타이머</a>
+                    <a class="btn btn--sm" href="../apps/tools/qr-maker.html">수업용 QR</a>
+                    <a class="btn btn--sm" href="../apps/tools/seat-random.html">자리 배치·추첨기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

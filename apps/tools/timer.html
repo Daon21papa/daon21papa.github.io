@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교실 전자칠판 집중 타이머 · 다온파파 허브</title>
+    <meta name="description" content="전자칠판에 띄워 쓰는 교실 집중 타이머. 1·3·5·10·25분 프리셋, 전체화면 모드, Web Audio 알림음, 진행률 막대를 제공합니다. 설치·로그인 없이 브라우저에서 동작합니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="tools.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../../index.html">홈</a>
+                <a href="index.html" class="is-active" aria-current="page">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="tool-wrap">
+            <div class="tool-head">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">무설치 도구</a>
+                    <span aria-hidden="true">/</span>
+                    <span>교실 집중 타이머</span>
+                </nav>
+                <h1>교실 전자칠판 집중 타이머</h1>
+                <p>모둠 활동, 자율 학습, 발표 준비 시간을 전자칠판에 크게 띄워 관리하세요. 전체화면과 알림음, 진행률 막대가 함께 있습니다. 로그인 없이 바로 쓸 수 있습니다.</p>
+                <div class="tool-head__badges">
+                    <span class="badge badge--green">서버 미저장</span>
+                    <span class="badge badge--teal">전체화면</span>
+                    <span class="badge">Web Audio 알림음</span>
+                </div>
+            </div>
+
+            <div class="timer-stage" id="timer-stage">
+                <div class="timer-stage__label" id="timer-label">집중 시간</div>
+                <div class="timer-display" id="timer-display" role="timer" aria-live="off" aria-atomic="true">25:00</div>
+                <div class="meter" id="timer-meter" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="meter__bar" id="timer-meter-bar"></div>
+                </div>
+                <p class="timer-stage__hint" id="timer-hint">시작을 누르면 카운트다운이 시작됩니다. 전체화면에서는 ESC로 빠져나옵니다.</p>
+                <div class="timer-presets no-print" id="timer-presets" role="group" aria-label="빠른 시간 설정">
+                    <button class="preset-btn" type="button" data-minutes="1">1분</button>
+                    <button class="preset-btn" type="button" data-minutes="3">3분</button>
+                    <button class="preset-btn" type="button" data-minutes="5">5분</button>
+                    <button class="preset-btn" type="button" data-minutes="10">10분</button>
+                    <button class="preset-btn" type="button" data-minutes="25" aria-pressed="true">25분</button>
+                </div>
+            </div>
+
+            <div class="tool-panel no-print" style="margin-top:16px">
+                <h2>시간 설정</h2>
+                <div class="field-row" style="margin-bottom:14px">
+                    <div class="field" style="flex:0 1 140px">
+                        <label for="timer-min">분</label>
+                        <input class="inp" id="timer-min" type="number" min="0" max="180" step="1" inputmode="numeric" value="25">
+                    </div>
+                    <div class="field" style="flex:0 1 140px">
+                        <label for="timer-sec">초</label>
+                        <input class="inp" id="timer-sec" type="number" min="0" max="59" step="1" inputmode="numeric" value="0">
+                    </div>
+                    <div class="field" style="flex:1 1 220px">
+                        <label for="timer-caption">화면에 표시할 활동 이름 (선택)</label>
+                        <input class="inp" id="timer-caption" type="text" maxlength="40" placeholder="예: 모둠 활동, 생각 정리, 자율 독서">
+                    </div>
+                </div>
+                <div class="tool-actions">
+                    <button class="btn btn--primary" id="timer-toggle" type="button">시작</button>
+                    <button class="btn" id="timer-reset" type="button">초기화</button>
+                    <button class="btn btn--teal" id="timer-fs" type="button">전체화면</button>
+                </div>
+                <p class="status-msg" id="timer-status" role="status" aria-live="polite" style="margin:14px 0 0">25분으로 준비되어 있습니다.</p>
+            </div>
+
+            <div class="tool-panel" style="margin-top:16px">
+                <h2>이렇게 쓰세요</h2>
+                <ol class="steps">
+                    <li><strong>시간 고르기</strong> — 프리셋(1·3·5·10·25분)을 누르면 그 시간으로 바로 시작됩니다. 분·초를 직접 입력한 뒤 ‘시작’을 눌러도 됩니다.</li>
+                    <li><strong>전체화면</strong> — 전자칠판에 띄울 때 ‘전체화면’을 누르면 숫자와 진행률 막대만 크게 보입니다.</li>
+                    <li><strong>알림음</strong> — 시간이 끝나면 브라우저가 세 번의 알림음을 냅니다. 소리는 시작 버튼을 누른 뒤에만 재생되므로 실제 수업 전에 한 번 시험해 보세요.</li>
+                </ol>
+                <div class="note-box">
+                    <strong>개인정보 안내</strong> — 타이머는 시간만 세는 도구로, 입력한 활동 이름도 서버로 전송·저장하지 않습니다. 새로고침하면 초기 상태로 돌아갑니다.
+                </div>
+                <div class="tool-links">
+                    <a class="btn btn--sm" href="../../articles/digital-class-routine.html">교실 디지털 루틴 읽기</a>
+                    <a class="btn btn--sm btn--ghost" href="index.html">다른 도구 보기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="index.html">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+    <script src="timer.js"></script>
+</body>
+</html>

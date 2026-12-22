@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수업용 QR 코드 생성기 · 다온파파 허브</title>
+    <meta name="description" content="URL이나 짧은 안내 문구를 QR 코드로 즉시 만들고 PNG로 내려받는 수업용 QR 코드 생성기. 오프라인에서도 동작하고 입력 내용은 서버로 전송되지 않습니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="tools.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../../index.html">홈</a>
+                <a href="index.html" class="is-active" aria-current="page">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="tool-wrap">
+            <div class="tool-head">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">무설치 도구</a>
+                    <span aria-hidden="true">/</span>
+                    <span>수업용 QR 코드 생성기</span>
+                </nav>
+                <h1>수업용 QR 코드 생성기</h1>
+                <p>활동지 링크, 영상 주소, 안내 문구를 붙여넣으면 바로 QR 코드가 만들어집니다. PNG로 내려받아 활동지·칠판·게시물에 붙이세요.</p>
+                <div class="tool-head__badges">
+                    <span class="badge badge--green">서버 미저장</span>
+                    <span class="badge badge--teal">완전 오프라인</span>
+                    <span class="badge">PNG 다운로드</span>
+                </div>
+            </div>
+
+            <div class="qr-layout">
+                <div class="tool-panel">
+                    <h2>QR에 담을 내용</h2>
+                    <div class="field">
+                        <label for="qr-text">URL 또는 문구</label>
+                        <textarea class="ta" id="qr-text" spellcheck="false" placeholder="예: https://www.youtube.com/watch?v=...&#10;또는 학생들이 볼 짧은 안내 문구를 입력하세요."></textarea>
+                        <small>한글·영문·숫자·URL 모두 지원합니다. 내용을 바꾸면 미리보기가 바로 갱신됩니다.</small>
+                    </div>
+                    <div class="field-row" style="margin-bottom:14px">
+                        <div class="field" style="flex:1 1 130px">
+                            <label for="qr-size">PNG 크기</label>
+                            <select class="sel" id="qr-size">
+                                <option value="256">256 × 256</option>
+                                <option value="512" selected>512 × 512</option>
+                                <option value="1024">1024 × 1024</option>
+                            </select>
+                        </div>
+                        <div class="field" style="flex:1 1 130px">
+                            <label for="qr-ec">오류 정정 수준</label>
+                            <select class="sel" id="qr-ec">
+                                <option value="L">L · 7% 복원</option>
+                                <option value="M" selected>M · 15% 복원</option>
+                                <option value="Q">Q · 25% 복원</option>
+                                <option value="H">H · 30% 복원</option>
+                            </select>
+                        </div>
+                        <div class="field" style="flex:0 1 110px">
+                            <label for="qr-margin">여백 (모듈)</label>
+                            <input class="inp" id="qr-margin" type="number" min="0" max="10" step="1" value="4">
+                        </div>
+                    </div>
+                    <p class="status-msg" id="qr-status" role="status" aria-live="polite">내용을 입력하면 QR 코드가 만들어집니다.</p>
+                    <div class="tool-actions">
+                        <button class="btn btn--primary" id="qr-download" type="button" disabled>PNG 다운로드</button>
+                        <button class="btn btn--ghost" id="qr-clear" type="button">내용 지우기</button>
+                        <button class="btn btn--ghost" id="qr-sample" type="button">예시 넣기</button>
+                    </div>
+                </div>
+
+                <div class="tool-panel">
+                    <h2>미리보기</h2>
+                    <div class="qr-preview">
+                        <div class="qr-preview__empty" id="qr-empty">아직 만든 QR 코드가 없습니다.<br>왼쪽에 내용을 입력해 보세요.</div>
+                        <canvas id="qr-canvas" aria-label="QR 코드 미리보기" hidden></canvas>
+                    </div>
+                    <p class="qr-meta" id="qr-meta">512 × 512 px · 오류 정정 M · 여백 4</p>
+                    <div class="note-box" style="margin-top:14px">
+                        <strong>수업 활용 팁</strong>
+                        <ul>
+                            <li>긴 주소는 <a href="https://www.youtube.com" target="_blank" rel="noopener" style="color:var(--accent)">유튜브</a> 등의 ‘공유 → 짧은 링크’를 쓰면 QR이 더 촘촘하지 않게 나옵니다.</li>
+                            <li>인쇄할 활동지에는 <strong>512px 이상</strong>을 고르고, 작게 인쇄할수록 오류 정정 수준을 <strong>Q</strong>로 올려 주세요.</li>
+                            <li>QR에는 공개해도 되는 주소만 넣으세요. 개인 구글 드라이브 문서 링크에는 접근 권한을 꼭 확인합니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-panel" style="margin-top:16px">
+                <h2>이 도구의 동작 방식</h2>
+                <p>QR 인코딩은 이 페이지에 포함된 오픈소스 라이브러리(<strong>qrcode-generator</strong>, MIT License)가 브라우저 안에서 직접 처리합니다. 네트워크 요청이 전혀 없으므로 지하철·교실 와이파이가 없어도 동작하며, 입력한 내용은 어디에도 저장·전송되지 않습니다.</p>
+                <div class="tool-links">
+                    <a class="btn btn--sm" href="../../articles/digital-class-routine.html">교실 디지털 루틴 읽기</a>
+                    <a class="btn btn--sm btn--ghost" href="index.html">다른 도구 보기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="index.html">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+    <script src="vendor/qrcode.min.js"></script>
+    <script src="qr-maker.js"></script>
+</body>
+</html>

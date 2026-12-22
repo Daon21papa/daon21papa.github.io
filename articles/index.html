@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실무 칼럼 · 교직 실무 가이드 · 다온파파 허브</title>
+    <meta name="description" content="현직 초등교사 다온파파가 직접 쓴 교직 실무 칼럼. 생활기록부 마감 점검, 나이스 바이트 계산, AI·Google 워크스페이스 수업 활용, 학생 개인정보 Zero-DB 원칙, 학급 디지털 루틴, 공문서·PDF 실무 팁.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../index.html">홈</a>
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html" class="is-active" aria-current="page">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="page-head__inner">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <span>실무 칼럼</span>
+                </nav>
+                <h1>교직 실무 칼럼</h1>
+                <p class="lead">생활기록부 마감, 나이스 분량 계산, 교실에서의 AI·Google 워크스페이스 활용, 학생 개인정보 보호, 학급 디지털 루틴, 공문서·PDF 정리까지. 현직 초등교사가 매년 반복되는 일을 차분히 정리했습니다.</p>
+                <div class="tool-head__badges">
+                    <span class="badge">총 6편</span>
+                    <span class="badge badge--teal">현직 초등교사 집필</span>
+                    <span class="badge badge--green">로그인 없이 열람</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="section section--tight">
+            <div class="chips" id="article-chips" role="group" aria-label="칼럼 주제 필터"></div>
+
+            <div class="article-grid">
+                <article class="article-card" data-article-card data-category="AI·수업">
+                    <div class="article-card__top">
+                        <span class="badge badge--teal">AI·수업</span>
+                        <span class="badge badge--new">NEW</span>
+                    </div>
+                    <h3><a href="google-ai-classroom-guide.html">교실에 Google 워크스페이스와 AI 더하기</a></h3>
+                    <p>Drive·Docs·Slides·Forms로 수업 준비를 가볍게 줄이고, NotebookLM과 생성형 AI를 안전하게 교실 업무에 붙이는 실전 안내입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 9분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="생활기록부">
+                    <div class="article-card__top">
+                        <span class="badge">생활기록부</span>
+                    </div>
+                    <h3><a href="year-end-saenggibu-check.html">학년말 초등 생활기록부 마감 전 교차 점검 체크리스트</a></h3>
+                    <p>출결·창체 날짜 충돌, 기재 금지어, 다른 학생 성명 오기, 전출입생 누락까지. 마감 직전 두 사람이 서로 확인하는 항목을 정리했습니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 8분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="생활기록부">
+                    <div class="article-card__top">
+                        <span class="badge">생활기록부</span>
+                    </div>
+                    <h3><a href="neis-byte-and-haengteuk.html">초등 행특·창체 작성법과 나이스 바이트(Byte) 계산 원리</a></h3>
+                    <p>한글 3B·영숫자 1B·줄바꿈 2B로 계산되는 나이스 분량 규칙과 1500B 한도, 행특과 창체를 관찰–행동–성장 구조로 쓰는 법을 다룹니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="개인정보">
+                    <div class="article-card__top">
+                        <span class="badge badge--green">개인정보</span>
+                    </div>
+                    <h3><a href="student-privacy-zero-db.html">교사가 웹앱·AI를 쓸 때 지키는 학생 개인정보 Zero-DB 원칙</a></h3>
+                    <p>학생 이름·사진·상담 기록이 서버로 가는 것을 막는 기준과 AI 프롬프트에 넣으면 안 되는 정보, 공용 PC에서 꼭 지킬 수칙을 정리했습니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 8분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="학급경영">
+                    <div class="article-card__top">
+                        <span class="badge badge--amber">학급경영</span>
+                    </div>
+                    <h3><a href="digital-class-routine.html">새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기</a></h3>
+                    <p>아침 조회, 타이머, 번호 추첨, QR 자료실까지. 4주 단위로 교실 디지털 습관을 자리 잡게 하는 실전 일정입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="행정·문서">
+                    <div class="article-card__top">
+                        <span class="badge">행정·문서</span>
+                    </div>
+                    <h3><a href="hwp-pdf-admin-tips.html">공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁</a></h3>
+                    <p>매번 다시 찍던 도장·서명 PNG를 투명하게 만들어 넣는 방법과 PDF 파일 이름·용량·보관을 정리하는 실무 팁입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+            </div>
+            <p class="empty" id="article-empty" hidden>이 주제의 칼럼이 아직 없습니다. 다른 주제를 골라 보세요.</p>
+
+            <div class="tool-links">
+                <a class="btn" href="../apps/tools/index.html">무설치 도구 보기</a>
+                <a class="btn btn--ghost" href="../index.html#apps">웹앱 허브로</a>
+                <a class="btn btn--ghost" href="../about.html">소개·보안원칙</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

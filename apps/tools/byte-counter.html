@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나이스 바이트·글자수 계산기 · 다온파파 허브</title>
+    <meta name="description" content="행동특성 및 종합의견, 창의적 체험활동, 교과 세부능력 특기사항 입력 전 분량을 확인하는 나이스(NEIS) 바이트·글자수 계산기. 한글 3B·영숫자 1B·줄바꿈 2B, 1500B 프리셋과 초과 경고.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="tools.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../../index.html">홈</a>
+                <a href="index.html" class="is-active" aria-current="page">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="tool-wrap">
+            <div class="tool-head">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">무설치 도구</a>
+                    <span aria-hidden="true">/</span>
+                    <span>나이스 바이트 계산기</span>
+                </nav>
+                <h1>나이스 바이트·글자수 계산기</h1>
+                <p>행동특성 및 종합의견, 창의적 체험활동, 교과 세부능력 및 특기사항을 입력하기 전에 분량을 확인하세요. 한글 3B·영숫자 1B·줄바꿈 2B 규칙으로 실시간 계산합니다.</p>
+                <div class="tool-head__badges">
+                    <span class="badge badge--green">서버 미저장</span>
+                    <span class="badge badge--teal">실시간 계산</span>
+                    <span class="badge">원클릭 복사</span>
+                </div>
+            </div>
+
+            <div class="tool-panel">
+                <h2>영역별 한도 프리셋</h2>
+                <div class="preset-row" id="limit-presets" role="group" aria-label="영역별 한도 프리셋">
+                    <button class="preset-btn" type="button" data-limit="1500" data-label="행동특성 및 종합의견" aria-pressed="true">행특 · 1500B</button>
+                    <button class="preset-btn" type="button" data-limit="1500" data-label="창의적 체험활동" aria-pressed="false">창체 · 1500B</button>
+                    <button class="preset-btn" type="button" data-limit="1500" data-label="교과 세부능력 및 특기사항" aria-pressed="false">교과 세특 · 1500B</button>
+                    <button class="preset-btn" type="button" data-limit="1000" data-label="기타 기록 (1000B)" aria-pressed="false">기타 · 1000B</button>
+                    <button class="preset-btn" type="button" data-limit="500" data-label="기타 기록 (500B)" aria-pressed="false">기타 · 500B</button>
+                </div>
+
+                <div class="field-row" style="margin-bottom:14px">
+                    <div class="field" style="flex:0 1 170px">
+                        <label for="custom-limit">한도 직접 입력 (Byte)</label>
+                        <input class="inp" id="custom-limit" type="number" min="1" step="100" inputmode="numeric" value="1500">
+                    </div>
+                    <div class="field" style="flex:1 1 260px">
+                        <span class="field__label">현재 기준</span>
+                        <small id="limit-label" style="font-size:0.88rem;color:var(--text-soft)">행동특성 및 종합의견 · 1500 Byte 한도</small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="text-input">입력 내용</label>
+                    <textarea class="ta ta--tall" id="text-input" spellcheck="false" placeholder="여기에 생활기록부 문구를 붙여넣거나 입력하세요. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다."></textarea>
+                </div>
+
+                <div class="meter" id="meter" role="progressbar" aria-label="한도 사용률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="meter__bar" id="meter-bar"></div></div>
+
+                <div class="stat-grid">
+                    <div class="stat" id="stat-bytes">
+                        <span class="stat__label">현재 바이트</span>
+                        <span class="stat__value" id="out-bytes">0</span>
+                        <span class="stat__sub" id="out-bytes-sub">/ 1500 B</span>
+                    </div>
+                    <div class="stat" id="stat-remain">
+                        <span class="stat__label" id="out-remain-label">남은 분량</span>
+                        <span class="stat__value" id="out-remain">1500</span>
+                        <span class="stat__sub">Byte</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__label">글자 수</span>
+                        <span class="stat__value" id="out-chars">0</span>
+                        <span class="stat__sub" id="out-chars-sub">공백 포함 · 공백 제외 0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__label">줄 수</span>
+                        <span class="stat__value" id="out-lines">0</span>
+                        <span class="stat__sub">줄바꿈 2B 포함</span>
+                    </div>
+                </div>
+
+                <p class="status-msg" id="status-msg" role="status" aria-live="polite">내용을 입력하면 한도와 비교해 알려 드립니다.</p>
+
+                <div class="tool-actions">
+                    <button class="btn btn--primary" id="copy-btn" type="button">내용 복사</button>
+                    <button class="btn" id="sample-btn" type="button">예시 문구 넣기</button>
+                    <button class="btn btn--ghost" id="clear-btn" type="button">지우기</button>
+                </div>
+            </div>
+
+            <div class="tool-panel" style="margin-top:16px">
+                <h2>바이트 계산 규칙</h2>
+                <div class="table-wrap" style="overflow-x:auto;margin-bottom:12px">
+                    <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;padding:10px 13px;border-bottom:1px solid var(--border);background:var(--surface-3)">글자 종류</th>
+                                <th style="text-align:left;padding:10px 13px;border-bottom:1px solid var(--border);background:var(--surface-3)">바이트</th>
+                                <th style="text-align:left;padding:10px 13px;border-bottom:1px solid var(--border);background:var(--surface-3)">예</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="padding:10px 13px;border-bottom:1px solid var(--border)">한글·한자</td><td style="padding:10px 13px;border-bottom:1px solid var(--border)">3 Byte</td><td style="padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-soft)">가, 나, 學</td></tr>
+                            <tr><td style="padding:10px 13px;border-bottom:1px solid var(--border)">영문·숫자·공백·문장부호</td><td style="padding:10px 13px;border-bottom:1px solid var(--border)">1 Byte</td><td style="padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-soft)">A, 1, 공백, . ,</td></tr>
+                            <tr><td style="padding:10px 13px;border-bottom:1px solid var(--border)">줄바꿈 (Enter)</td><td style="padding:10px 13px;border-bottom:1px solid var(--border)">2 Byte</td><td style="padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-soft)">\n (CRLF)</td></tr>
+                            <tr><td style="padding:10px 13px">그 밖의 유니코드 문자</td><td style="padding:10px 13px">3 Byte</td><td style="padding:10px 13px;color:var(--text-soft)">①, ★ 등</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="note-box">
+                    <strong>확인해 주세요</strong>
+                    <ul>
+                        <li>이 계산기는 일반적인 나이스(NEIS) 분량 산정 규칙을 따릅니다. 실제 저장 시점의 기관 양식·시스템 기준과 다를 수 있으니 마지막에는 나이스 입력 화면에서 한 번 더 확인하세요.</li>
+                        <li>입력한 글은 어디에도 저장·전송되지 않습니다. 탭을 닫으면 바로 사라집니다.</li>
+                        <li>이모지처럼 NEIS에 입력되지 않는 문자는 3B로 계산되므로 초과 여유를 조금 남겨 두는 것이 안전합니다.</li>
+                    </ul>
+                </div>
+                <div class="tool-links">
+                    <a class="btn btn--sm" href="../../articles/neis-byte-and-haengteuk.html">행특·창체 작성법 읽기</a>
+                    <a class="btn btn--sm btn--ghost" href="index.html">다른 도구 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="index.html">무설치 도구</a>
+                <a href="../../articles/index.html">실무 칼럼</a>
+                <a href="../../index.html#apps">앱 허브</a>
+                <a href="../../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+    <script src="byte-counter.js"></script>
+</body>
+</html>

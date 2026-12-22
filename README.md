@@ -1,26 +1,62 @@
-# 다온파파의 AI융합교육 웹앱 허브
+# 다온파파 허브 · 교실에 Google과 AI를 더하는 초등교사 실무 노트
 
-17년차 초등교사 **다온파파**(GitHub [@Daon21papa](https://github.com/Daon21papa))의 교실 웹앱 아카이브입니다.
-GitHub Pages로 배포되며 주소는 **https://daon21papa.github.io/** 입니다.
+17년차 초등교사 **다온파파**([@Daon21papa](https://github.com/Daon21papa) · AI융합교육)의 교직 실무 칼럼, 무설치 브라우저 도구, AI융합교육 웹앱 허브입니다.
+GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니다.
 
-## 구조
+## 허브 바로가기
 
-```
-.
-├── index.html          # 허브 화면 (헤더 · 검색 · 카테고리 필터 · 카드 목록)
-├── style.css           # 허브 스타일 (라이트/다크, 반응형)
-├── script.js           # apps.json을 읽어 카드를 그리고 검색·필터 처리
-├── apps.json           # ★ 앱 목록 (여기만 고치면 허브가 바뀝니다)
-└── apps/
-    ├── prompt-studio/  # AI 수업 프롬프트 스튜디오
-    ├── research-log/   # 연수·연구 기록장
-    ├── class-desk/     # 다온파파의 학급경영 (Teacher's Desk)
-    └── tetris/         # 테트리스
-```
+| 페이지 | 주소 | 내용 |
+| --- | --- | --- |
+| 홈 | https://daon21papa.github.io/ | 소개 · 도구 · 칼럼 · 앱 허브 한눈에 보기 |
+| 무설치 도구 | https://daon21papa.github.io/apps/tools/ | 로그인 없이 브라우저에서만 동작하는 5개 도구 |
+| 실무 칼럼 | https://daon21papa.github.io/articles/ | 교직 실무 가이드 6편 |
+| 앱 허브 | https://daon21papa.github.io/#apps | `apps.json`으로 그리는 웹앱 목록 |
+| 소개·보안원칙 | https://daon21papa.github.io/about.html | 운영자 소개 · Zero-DB 원칙 · FAQ |
 
-## 새 웹앱 추가하기
+## 무설치 브라우저 도구 (`apps/tools/`)
 
-1. 앱 파일을 `apps/<앱이름>/index.html` 형태로 올립니다.
+설치·회원가입·서버 저장 없이 브라우저 안에서만 계산합니다. 입력값은 외부로 전송되지 않습니다.
+
+| 도구 | 파일 | 기능 |
+| --- | --- | --- |
+| 나이스 바이트·글자수 계산기 | `apps/tools/byte-counter.html` | 한글 3B·영숫자 1B·줄바꿈 2B 계산, 행특·창체·교과 세특 1500B 프리셋, 초과 경고, 원클릭 복사 |
+| 교실 전자칠판 집중 타이머 | `apps/tools/timer.html` | 1·3·5·10·25분 프리셋, 분·초 직접 설정, 전체화면, Web Audio 알림음, 진행률 막대 |
+| 수업용 QR 코드 생성기 | `apps/tools/qr-maker.html` | URL·문구 → QR 즉시 생성, 크기·오류 정정·여백 조절, PNG 다운로드 (오프라인 동작) |
+| 학급 자리 배치 & 랜덤 추첨기 | `apps/tools/seat-random.html` | 명렬 붙여넣기, 행·열 설정, 자리 섞기, 발표자 랜덤 추첨, 제외 옵션, 좌석표 인쇄·복사 |
+| 투명 도장 & 자필 서명 PNG | `apps/tools/stamp-sign.html` | 성명으로 원형·사각·타원 도장 생성, 마우스·터치 서명, 투명 배경 PNG 다운로드 |
+
+- QR 인코딩은 자체 호스팅한 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)(MIT, `apps/tools/vendor/qrcode.min.js`)를 사용합니다.
+- 명렬·타이머 설정 등 편의 값은 이 브라우저의 `localStorage`에만 저장됩니다.
+
+## 교직 실무 칼럼 (`articles/`)
+
+| 제목 | 파일 | 주제 |
+| --- | --- | --- |
+| 교실에 Google 워크스페이스와 AI 더하기 | `articles/google-ai-classroom-guide.html` | AI·수업 |
+| 학년말 초등 생활기록부 마감 전 교차 점검 체크리스트 | `articles/year-end-saenggibu-check.html` | 생활기록부 |
+| 초등 행특·창체 작성법과 나이스 바이트(Byte) 계산 원리 | `articles/neis-byte-and-haengteuk.html` | 생활기록부 |
+| 교사가 웹앱·AI를 쓸 때 지키는 학생 개인정보 Zero-DB 원칙 | `articles/student-privacy-zero-db.html` | 개인정보 |
+| 새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기 | `articles/digital-class-routine.html` | 학급경영 |
+| 공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁 | `articles/hwp-pdf-admin-tips.html` | 행정·문서 |
+
+## 웹앱 목록 (`apps.json`)
+
+현재 카드 8개가 등록되어 있습니다. `apps.json`의 `apps` 배열만 고치면 카드·카테고리 필터·검색·개수가 자동으로 바뀝니다.
+
+| 앱 | 주소 |
+| --- | --- |
+| 🎓 제101회 금천초 졸업식 업무 안내 및 관리 | https://daon21papa.github.io/geumcheon-graduation-101/ (별도 저장소 [Daon21papa/geumcheon-graduation-101](https://github.com/Daon21papa/geumcheon-graduation-101)) |
+| ✨ AI 수업 프롬프트 스튜디오 | `apps/prompt-studio/` |
+| 📋 학급 행정·관리 데스크 | `apps/class-desk/dashboard.html#efficiency` |
+| 💚 학생 케어 데스크 | `apps/class-desk/dashboard.html#care` |
+| 📣 학급 소통 데스크 | `apps/class-desk/dashboard.html#connection` |
+| 🎲 학급 문화 데스크 | `apps/class-desk/dashboard.html#culture` |
+| 🗂️ 연수·연구 기록장 | `apps/research-log/` |
+| 🎮 테트리스 | `apps/tetris/` |
+
+### 새 웹앱 추가하기
+
+1. 앱 파일을 `apps/<앱이름>/index.html` 형태로 올리거나, 이미 배포된 외부 주소를 준비합니다.
 2. `apps.json`의 `apps` 배열에 항목을 하나 추가합니다.
 
 ```json
@@ -40,14 +76,41 @@ GitHub Pages로 배포되며 주소는 **https://daon21papa.github.io/** 입니�
 | --- | --- |
 | `id` | 고유 이름(영문·하이픈) |
 | `url` | 앱 주소. `apps/...` 하위 경로나 외부 `https://` 주소 모두 가능 |
-| `categories` | 카테고리. `categoryOrder`에 적힌 순서대로 필터 칩이 만들어지고, 새 이름을 쓰면 자동으로 칩이 늘어납니다 |
+| `categories` | 카테고리. `categoryOrder` 순서대로 필터 칩이 만들어지고, 새 이름을 쓰면 자동으로 칩이 늘어납니다 |
 | `tags` | 검색에 걸리는 낱말 |
 | `badge` | `NEW` 등 짧은 표식 (선택) |
 
 3. 커밋 후 `main`에 푸시하면 1분 안에 GitHub Pages에 반영됩니다.
 
+## Zero-DB 보안 원칙
+
+- **서버 데이터베이스 없음** — 도구와 웹앱은 브라우저 안에서만 계산·저장합니다.
+- **기록은 내 기기에만** — 저장이 필요한 앱은 `localStorage`를 쓰며 다른 기기와 동기화되지 않습니다.
+- **외부 요청은 공개 급식 데이터만** — 학급경영 데스크의 오늘의 급식 위젯은 NEIS 공개 API(`open.neis.go.kr`)를 학교 코드만으로 조회합니다.
+- **공개 저장소에 개인정보 없음** — 운영자의 연락처·주소·생년월일, 학생 명렬·상담 자료는 저장소에 올리지 않습니다.
+
+## 구조
+
+```
+.
+├── index.html            # 허브 홈 (히어로 · 도구 · 칼럼 · 앱 허브 · Zero-DB 배너)
+├── about.html            # 소개·보안원칙 · FAQ
+├── 404.html              # 없는 페이지 안내
+├── style.css             # 공용 디자인 시스템 (라이트/다크, 반응형)
+├── script.js             # 테마 · 모바일 메뉴 · 칼럼 필터 · apps.json 렌더링
+├── apps.json             # ★ 앱 목록
+├── articles/             # 교직 실무 칼럼 6편 + index.html
+├── apps/
+│   ├── tools/            # 무설치 도구 5개 + tools.css + vendor/qrcode.min.js
+│   ├── prompt-studio/    # AI 수업 프롬프트 스튜디오
+│   ├── research-log/     # 연수·연구 기록장
+│   ├── class-desk/       # 다온파파의 학급경영 (Teacher's Desk)
+│   └── tetris/           # 테트리스
+└── .nojekyll
+```
+
 ## 메모
 
-- 각 앱은 서버 없이 브라우저에서만 동작합니다. 저장이 필요한 앱(연수·연구 기록장, 졸업식 업무 관리)은 `localStorage`를 쓰므로 기기마다 따로 보관됩니다.
-- 「제101회 금천초 졸업식 업무 안내 및 관리」는 별도 저장소 [Daon21papa/geumcheon-graduation-101](https://github.com/Daon21papa/geumcheon-graduation-101)에서 배포되며, `apps.json`의 `url`에 전체 주소(`https://daon21papa.github.io/geumcheon-graduation-101/`)를 적어 연결했습니다. 그 저장소를 고치면 허브 카드는 그대로 두어도 최신 내용이 열립니다.
+- 「제101회 금천초 졸업식 업무 안내 및 관리」는 별도 저장소 [Daon21papa/geumcheon-graduation-101](https://github.com/Daon21papa/geumcheon-graduation-101)에서 배포하며, `apps.json`의 `url`에 전체 주소를 적어 연결했습니다. 그 저장소를 고치면 허브 카드는 그대로 두어도 최신 내용이 열립니다.
+- 학급경영 앱의 `오늘의 급식` 위젯 기본 학교는 금천초등학교(전남 나주, 교육청 코드 `Q10` / 학교 코드 `8532033`)이며, 카드의 ‘학교 변경’ 버튼으로 다른 학교 코드를 이 브라우저에만 저장해 바꿀 수 있습니다.
 - 2026-12-15 이전의 메인 페이지(테트리스)와 `daonpapa.github.io` 저장소의 학급경영 앱은 각각 `apps/tetris/`, `apps/class-desk/`로 옮겨 보존했습니다.

@@ -1,6 +1,7 @@
 /* ============================================================
-   다온파파의 AI융합교육 웹앱 허브 — script.js
-   apps.json 하나만 고치면 카드·필터·검색이 모두 따라 바뀝니다.
+   다온파파 허브 — script.js
+   공용: 테마 전환 · 모바일 메뉴 · 칼럼 필터
+   허브: apps.json을 읽어 앱 카드 · 카테고리 필터 · 검색을 그림
    ============================================================ */
 
 const DATA_URL = 'apps.json';
@@ -9,7 +10,8 @@ const state = {
     apps: [],
     categoryOrder: [],
     category: 'ALL',
-    query: ''
+    query: '',
+    articleCategory: 'ALL'
 };
 
 const el = {
@@ -19,8 +21,15 @@ const el = {
     empty: document.getElementById('empty'),
     error: document.getElementById('load-error'),
     statApps: document.getElementById('stat-apps'),
+    appsTotal: document.getElementById('apps-total'),
     updated: document.getElementById('updated'),
-    themeToggle: document.getElementById('theme-toggle')
+    themeToggle: document.getElementById('theme-toggle'),
+    navToggle: document.getElementById('nav-toggle'),
+    siteNav: document.getElementById('site-nav'),
+    articleChips: document.getElementById('article-chips'),
+    articleCards: Array.from(document.querySelectorAll('[data-article-card]')),
+    articleEmpty: document.getElementById('article-empty'),
+    year: document.getElementById('year')
 };
 
 /* ---------- 테마 ---------- */
@@ -32,33 +41,107 @@ function currentTheme() {
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     if (el.themeToggle) {
-        const isDark = theme === 'dark';
+        var isDark = theme === 'dark';
         el.themeToggle.setAttribute('aria-pressed', String(isDark));
         el.themeToggle.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
     }
-    try { localStorage.setItem('hub-theme', theme); } catch (e) { /* 저장 불가 시 무시 */ }
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0e16' : '#f6f7fb');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f8fafc');
 }
 
 if (el.themeToggle) {
-    el.themeToggle.addEventListener('click', () => {
-        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+    el.themeToggle.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('hub-theme', next); } catch (e) { /* 무시 */ }
     });
 }
-applyTheme(currentTheme());
 
-/* ---------- 데이터 ---------- */
+/* ---------- 모바일 메뉴 ---------- */
+
+if (el.navToggle && el.siteNav) {
+    el.navToggle.addEventListener('click', function () {
+        var open = el.siteNav.classList.toggle('is-open');
+        el.navToggle.setAttribute('aria-expanded', String(open));
+        el.navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    el.siteNav.addEventListener('click', function (ev) {
+        if (ev.target.closest('a')) {
+            el.siteNav.classList.remove('is-open');
+            el.navToggle.setAttribute('aria-expanded', 'false');
+            el.navToggle.setAttribute('aria-label', '메뉴 열기');
+        }
+    });
+    document.addEventListener('click', function (ev) {
+        if (!el.siteNav.classList.contains('is-open')) return;
+        if (el.siteNav.contains(ev.target) || el.navToggle.contains(ev.target)) return;
+        el.siteNav.classList.remove('is-open');
+        el.navToggle.setAttribute('aria-expanded', 'false');
+        el.navToggle.setAttribute('aria-label', '메뉴 열기');
+    });
+}
+
+if (el.year) el.year.textContent = String(new Date().getFullYear());
+
+/* ---------- 홈: 칼럼 필터 ---------- */
+
+function renderArticleFilter() {
+    if (!el.articleChips || el.articleCards.length === 0) return;
+    var cats = [];
+    el.articleCards.forEach(function (card) {
+        var c = card.dataset.category || '';
+        if (c && cats.indexOf(c) === -1) cats.push(c);
+    });
+
+    var make = function (label, value, count) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.dataset.value = value;
+        btn.setAttribute('aria-pressed', String(state.articleCategory === value));
+        btn.innerHTML = escapeHtml(label) + '<span class="chip__count">' + count + '</span>';
+        btn.addEventListener('click', function () {
+            state.articleCategory = value;
+            el.articleChips.querySelectorAll('.chip').forEach(function (c) {
+                c.setAttribute('aria-pressed', String(c.dataset.value === value));
+            });
+            applyArticleFilter();
+        });
+        return btn;
+    };
+
+    el.articleChips.textContent = '';
+    el.articleChips.appendChild(make('전체', 'ALL', el.articleCards.length));
+    cats.forEach(function (cat) {
+        var count = el.articleCards.filter(function (c) { return c.dataset.category === cat; }).length;
+        el.articleChips.appendChild(make(cat, cat, count));
+    });
+    applyArticleFilter();
+}
+
+function applyArticleFilter() {
+    var visible = 0;
+    el.articleCards.forEach(function (card) {
+        var show = state.articleCategory === 'ALL' || card.dataset.category === state.articleCategory;
+        card.hidden = !show;
+        if (show) visible += 1;
+    });
+    if (el.articleEmpty) el.articleEmpty.hidden = visible > 0;
+}
+
+/* ---------- 앱 허브 데이터 ---------- */
 
 async function loadApps() {
+    if (!el.grid) return;
     try {
-        const res = await fetch(DATA_URL, { cache: 'no-cache' });
+        var res = await fetch(DATA_URL, { cache: 'no-cache' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        var data = await res.json();
         state.apps = Array.isArray(data.apps) ? data.apps : [];
         state.categoryOrder = Array.isArray(data.categoryOrder) ? data.categoryOrder : [];
 
         if (el.statApps) el.statApps.textContent = String(state.apps.length);
+        if (el.appsTotal) el.appsTotal.textContent = String(state.apps.length);
         if (el.updated && data.updated) {
             el.updated.textContent = data.updated;
             el.updated.setAttribute('datetime', data.updated);
@@ -71,30 +154,30 @@ async function loadApps() {
     }
 }
 
-/* ---------- 필터 칩 ---------- */
+/* ---------- 앱 필터 칩 ---------- */
 
 function categoriesInUse() {
-    const used = new Set();
-    state.apps.forEach(app => (app.categories || []).forEach(c => used.add(c)));
+    var used = new Set();
+    state.apps.forEach(function (app) { (app.categories || []).forEach(function (c) { used.add(c); }); });
 
-    const ordered = state.categoryOrder.filter(c => used.has(c));
-    const extra = [...used].filter(c => !ordered.includes(c));
+    var ordered = state.categoryOrder.filter(function (c) { return used.has(c); });
+    var extra = Array.from(used).filter(function (c) { return !ordered.includes(c); });
     return ordered.concat(extra);
 }
 
 function renderChips() {
     if (!el.chips) return;
-    const cats = categoriesInUse();
-    const makeChip = (label, value, count) => {
-        const btn = document.createElement('button');
+    var cats = categoriesInUse();
+    var makeChip = function (label, value, count) {
+        var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'chip';
         btn.dataset.value = value;
         btn.setAttribute('aria-pressed', String(state.category === value));
-        btn.innerHTML = `${escapeHtml(label)}<span class="chip__count">${count}</span>`;
-        btn.addEventListener('click', () => {
+        btn.innerHTML = escapeHtml(label) + '<span class="chip__count">' + count + '</span>';
+        btn.addEventListener('click', function () {
             state.category = value;
-            el.chips.querySelectorAll('.chip').forEach(c => {
+            el.chips.querySelectorAll('.chip').forEach(function (c) {
                 c.setAttribute('aria-pressed', String(c.dataset.value === value));
             });
             render();
@@ -104,58 +187,56 @@ function renderChips() {
 
     el.chips.textContent = '';
     el.chips.appendChild(makeChip('전체', 'ALL', state.apps.length));
-    cats.forEach(cat => {
-        const count = state.apps.filter(a => (a.categories || []).includes(cat)).length;
+    cats.forEach(function (cat) {
+        var count = state.apps.filter(function (a) { return (a.categories || []).includes(cat); }).length;
         el.chips.appendChild(makeChip(cat, cat, count));
     });
 }
 
-/* ---------- 카드 ---------- */
+/* ---------- 앱 카드 ---------- */
 
 function matches(app) {
-    const inCategory = state.category === 'ALL' || (app.categories || []).includes(state.category);
+    var inCategory = state.category === 'ALL' || (app.categories || []).includes(state.category);
     if (!inCategory) return false;
 
-    const q = state.query.trim().toLowerCase();
+    var q = state.query.trim().toLowerCase();
     if (!q) return true;
 
-    const haystack = [app.title, app.desc, app.badge, ...(app.tags || []), ...(app.categories || [])]
+    var haystack = [app.title, app.desc, app.badge].concat(app.tags || [], app.categories || [])
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
     return haystack.includes(q);
 }
 
-const OPEN_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+var OPEN_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
 function cardFor(app) {
-    const card = document.createElement('article');
-    card.className = 'card';
+    var card = document.createElement('article');
+    card.className = 'app-card';
 
-    const isNew = (app.badge || '').toUpperCase() === 'NEW';
-    const badge = app.badge
-        ? `<span class="card__badge${isNew ? ' card__badge--new' : ''}">${escapeHtml(app.badge)}</span>`
+    var isNew = (app.badge || '').toUpperCase() === 'NEW';
+    var badge = app.badge
+        ? '<span class="badge' + (isNew ? ' badge--new' : '') + '">' + escapeHtml(app.badge) + '</span>'
         : '';
 
-    const tagHtml = (app.categories || [])
-        .map(c => `<span class="is-category">${escapeHtml(c)}</span>`)
+    var tagHtml = (app.categories || [])
+        .map(function (c) { return '<span class="is-category">' + escapeHtml(c) + '</span>'; })
         .join('') +
-        (app.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('');
+        (app.tags || []).map(function (t) { return '<span>' + escapeHtml(t) + '</span>'; }).join('');
 
-    card.innerHTML = `
-        <div class="card__top">
-            <span class="card__icon" aria-hidden="true">${escapeHtml(app.icon || '📄')}</span>
-            ${badge}
-        </div>
-        <h3><a href="${encodeURI(app.url || '#')}" target="_blank" rel="noopener">${escapeHtml(app.title || '이름 없는 앱')}</a></h3>
-        <p>${escapeHtml(app.desc || '')}</p>
-        <div class="card__tags">${tagHtml}</div>
-        <span class="card__open">열기 ${OPEN_ICON}</span>
-    `;
+    card.innerHTML =
+        '<div class="app-card__top">' +
+            '<span class="app-card__icon" aria-hidden="true">' + escapeHtml(app.icon || '📄') + '</span>' +
+            badge +
+        '</div>' +
+        '<h3><a href="' + encodeURI(app.url || '#') + '" target="_blank" rel="noopener">' + escapeHtml(app.title || '이름 없는 앱') + '</a></h3>' +
+        '<p>' + escapeHtml(app.desc || '') + '</p>' +
+        '<div class="app-card__tags">' + tagHtml + '</div>' +
+        '<span class="app-card__open">열기 ' + OPEN_ICON + '</span>';
 
-    const link = card.querySelector('a');
-    // 카드 어디를 눌러도 앱이 열리도록 (새 창에서 열어 허브는 그대로 둡니다)
-    card.addEventListener('click', ev => {
+    var link = card.querySelector('a');
+    card.addEventListener('click', function (ev) {
         if (ev.target.closest('a')) return;
         window.open(link.href, '_blank', 'noopener');
     });
@@ -165,29 +246,31 @@ function cardFor(app) {
 
 function render() {
     if (!el.grid) return;
-    const visible = state.apps.filter(matches);
+    var visible = state.apps.filter(matches);
 
     el.grid.textContent = '';
-    visible.forEach(app => el.grid.appendChild(cardFor(app)));
+    visible.forEach(function (app) { el.grid.appendChild(cardFor(app)); });
 
     if (el.empty) el.empty.hidden = visible.length > 0;
 }
 
 /* ---------- 검색 ---------- */
 
-let searchTimer = null;
+var searchTimer = null;
 if (el.search) {
-    el.search.addEventListener('input', () => {
+    el.search.addEventListener('input', function () {
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => {
+        searchTimer = setTimeout(function () {
             state.query = el.search.value;
             render();
         }, 90);
     });
 }
 
-document.addEventListener('keydown', ev => {
-    if (ev.key === '/' && document.activeElement !== el.search) {
+document.addEventListener('keydown', function (ev) {
+    if (!el.search) return;
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    if (ev.key === '/' && !typing) {
         ev.preventDefault();
         el.search.focus();
     }
@@ -202,9 +285,13 @@ document.addEventListener('keydown', ev => {
 /* ---------- 유틸 ---------- */
 
 function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[ch]);
+    return String(value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
 }
 
+/* ---------- 시작 ---------- */
+
+applyTheme(currentTheme());
+renderArticleFilter();
 loadApps();

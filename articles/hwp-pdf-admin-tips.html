@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁 · 다온파파 허브</title>
+    <meta name="description" content="매번 다시 찍던 도장·서명 PNG를 투명하게 만들어 한글(HWP)·PDF 문서에 깔끔하게 넣는 방법과 PDF 파일 이름·용량·보관을 정리하는 교사 행정 실무 팁.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../index.html">홈</a>
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html" class="is-active" aria-current="page">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="page-head__inner">
+                <nav class="breadcrumb" aria-label="현재 위치">
+                    <a href="../index.html">홈</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="index.html">실무 칼럼</a>
+                    <span aria-hidden="true">/</span>
+                    <span>공문서·가정통신문 PDF와 도장·서명</span>
+                </nav>
+                <div class="tool-head__badges" style="margin:0 0 8px">
+                    <span class="badge">행정·문서</span>
+                </div>
+                <h1>공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁</h1>
+                <p class="lead">서류 한 장 내려고 도장을 다시 찍고 스캔하던 시간을 줄여 봅시다. 배경이 투명한 도장·서명 PNG를 만들어 문서에 깔끔하게 넣고, PDF 파일 이름과 보관 규칙을 정리하는 실무 팁입니다.</p>
+                <div class="article-card__meta" style="margin-top:12px">
+                    <span>다온파파 · 17년차 초등교사</span><span class="dot" aria-hidden="true">·</span>
+                    <span>2026.12.23</span><span class="dot" aria-hidden="true">·</span>
+                    <span>약 7분</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="article-layout">
+            <article class="article-body">
+                <p>학교 행정에서 가장 자주 반복되는 일 중 하나가 ‘서명·도장 넣기’입니다. 종이에 출력해 도장을 찍고 다시 스캔하면, 스캔 파일에는 회색 그림자와 약간 기울어진 테두리가 따라옵니다. 처음 한 번만 제대로 만들어 두면, 이후 1년 내내 깔끔한 서명을 1초 만에 넣을 수 있습니다.</p>
+
+                <h2 id="s1"><span class="num">1</span>종이 도장·스캔 서명을 쓰지 않는 이유</h2>
+                <ul>
+                    <li><strong>스캔 배경이 흰 박스로 남습니다</strong> — 문서 위에 이미지를 얹으면 주변 흰색이 그대로 보여 표가 어색해집니다. 배경이 투명하면 원래 문서 위에 자연스럽게 얹힙니다.</li>
+                    <li><strong>매번 찍고 스캔할 필요가 없습니다</strong> — PNG 파일 하나면 언제든 같은 모양으로 넣을 수 있습니다.</li>
+                    <li><strong>기울기·크기를 맞추기 쉽습니다</strong> — 투명 PNG는 문서 안에서 크기 조절만 하면 됩니다.</li>
+                </ul>
+                <div class="callout callout--warn">
+                    <span class="callout__icon" aria-hidden="true">⚠️</span>
+                    <div>
+                        <p>도장·서명 이미지는 <strong>본인만 쓸 수 있게</strong> 관리해야 합니다. 공유 드라이브나 공용 PC 바탕화면에 두면 다른 사람이 내 이름으로 서류를 만들 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s2"><span class="num">2</span>투명 도장·서명 PNG 만들기</h2>
+                <p>이 사이트의 <a href="../apps/tools/stamp-sign.html">투명 도장·자필 서명 PNG 생성기</a>를 쓰면 브라우저 안에서 바로 만들 수 있습니다. 성명과 서명 획은 어디에도 전송·저장되지 않습니다.</p>
+                <h3>도장 만들기</h3>
+                <ol class="steps">
+                    <li><strong>‘도장 만들기’ 탭</strong>에서 성명을 입력합니다. 한글 2~4자를 권장합니다.</li>
+                    <li><strong>모양</strong>(원형·사각·타원)과 <strong>글자 배치</strong>(자동·가로·세로)를 고릅니다. 2자는 가로, 3자는 세로, 4자는 2×2가 기본입니다.</li>
+                    <li><strong>인주 색</strong>은 ‘인주 빨강’이 기본이고, 결재·검인 용도라면 청색·검정을 씁니다.</li>
+                    <li>미리보기의 체크무늬(투명 배경)를 확인하고 <strong>‘투명 PNG 다운로드’</strong>를 누릅니다.</li>
+                </ol>
+                <h3>서명 그리기</h3>
+                <ol class="steps">
+                    <li><strong>‘서명 그리기’ 탭</strong>으로 바꾸고, 펜 색(남색·검정·파랑)과 굵기를 고릅니다.</li>
+                    <li>서명 칸에 마우스나 손가락으로 서명을 그립니다. 마음에 들지 않으면 <strong>되돌리기</strong>를 누릅니다.</li>
+                    <li><strong>‘투명 PNG 다운로드’</strong>를 누르면 여백이 자동으로 잘린 PNG가 저장됩니다.</li>
+                </ol>
+
+                <h2 id="s3"><span class="num">3</span>한글(HWP)에서 깔끔하게 넣기</h2>
+                <p>한글 문서에 넣을 때는 ‘글자처럼 취급’ 설정을 아는 것이 핵심입니다.</p>
+                <ol class="steps">
+                    <li><strong>[입력 → 그림]</strong>으로 만든 PNG를 불러옵니다. (또는 클립보드에 복사한 뒤 붙여넣기)</li>
+                    <li>그림을 클릭한 뒤 <strong>‘글자처럼 취급’을 해제</strong>합니다. 그러면 그림을 원하는 위치에 자유롭게 옮길 수 있습니다.</li>
+                    <li>서명란 칸에 맞춰 크기를 줄이고, 필요하면 <strong>‘글 앞으로 / 글 뒤로’</strong> 배치를 고릅니다.</li>
+                    <li>여백이 보이면 그림을 우클릭 → <strong>개체 속성</strong>에서 ‘글자와의 간격’을 0으로 맞춥니다.</li>
+                </ol>
+                <div class="callout callout--tip">
+                    <span class="callout__icon" aria-hidden="true">💡</span>
+                    <div>
+                        <p><strong>크기 기준</strong> — 도장은 실제 크기 2cm 안팎, 서명은 이름 줄 높이에 맞춰 3~4cm 정도가 자연스럽습니다. 너무 크면 결재란을 넘어가니 미리보기에서 확인합니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s4"><span class="num">4</span>PDF로 내보내기 전 확인</h2>
+                <ul class="check-list">
+                    <li>도장·서명이 <strong>표 칸 안에</strong> 들어가고 다른 글자와 겹치지 않습니다.</li>
+                    <li>출력 기준으로 봤을 때 글자 크기가 지나치게 작지 않습니다.</li>
+                    <li>글꼴이 깨진 글자(□) 없이 표시됩니다. PDF 저장 시 ‘글꼴 포함’ 설정을 확인합니다.</li>
+                    <li>한글 프로그램에서 PDF로 내보낸 뒤, <strong>PDF를 다시 열어</strong> 서명 위치와 장수를 확인합니다.</li>
+                </ul>
+
+                <h2 id="s5"><span class="num">5</span>PDF 파일 이름과 폴더 규칙</h2>
+                <p>학기 말에 “그 파일이 어디 있더라”를 줄이는 가장 쉬운 방법은 이름 규칙입니다.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>요소</th><th>예</th><th>설명</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>날짜(6자리)</td><td>260318</td><td>년·월·일 순서로 앞에 둡니다.</td></tr>
+                            <tr><td>구분</td><td>가정통신문 / 공문 / 내부결재</td><td>폴더와 맞추면 찾기 쉽습니다.</td></tr>
+                            <tr><td>제목</td><td>봄현장체험학습_안내</td><td>공백 대신 밑줄을 씁니다.</td></tr>
+                            <tr><td>버전</td><td>v1 / v2 / 최종</td><td>수정본은 버전을 올리고 이전 파일은 보관 폴더로 옮깁니다.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>예: <code>260318_가정통신문_봄현장체험학습_안내_v2.pdf</code>. 폴더는 <code>01_공문</code>, <code>02_가정통신문</code>, <code>03_내부결재</code>, <code>04_증빙</code> 정도면 충분합니다.</p>
+
+                <h2 id="s6"><span class="num">6</span>가정통신문 발송과 개인정보</h2>
+                <ul>
+                    <li><strong>받는 사람은 비공개(숨은참조)로</strong> — 여러 가정에 한꺼번에 보낼 때는 숨은참조 또는 발송 시스템을 씁니다. 참조 칸에 이메일을 나열하면 다른 학부모의 주소가 모두 보입니다.</li>
+                    <li><strong>첨부에 다른 학생 정보가 없는지</strong> — 명렬·개별 성적·상담을 첨부하지 않습니다. 개별 안내는 개별 발송합니다.</li>
+                    <li><strong>회수·확인서 파일</strong> — 이름이 들어간 회수 파일은 공용 공유 폴더에 두지 않고, 본인만 접근 가능한 저장소에 둡니다.</li>
+                    <li><strong>링크 공유 권한</strong> — 가정통신문을 링크로 안내할 때는 ‘보기 전용’으로 설정합니다.</li>
+                </ul>
+
+                <h2 id="s7"><span class="num">7</span>자주 겪는 문제 해결</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>증상</th><th>원인</th><th>해결</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>도장 둘레에 흰 네모가 보임</td><td>배경이 투명하지 않은 이미지를 넣음</td><td>투명 PNG로 다시 만들어 넣습니다.</td></tr>
+                            <tr><td>그림이 글 사이에 끼어 줄이 밀림</td><td>‘글자처럼 취급’이 켜져 있음</td><td>그림 클릭 → ‘글자처럼 취급’ 해제.</td></tr>
+                            <tr><td>PDF 용량이 커서 첨부가 어려움</td><td>스캔 사진을 고해상도 그대로 넣음</td><td>문서는 PDF로 내보내고, 사진은 ‘웹용’ 해상도로 줄여 다시 넣습니다.</td></tr>
+                            <tr><td>인쇄하면 서명이 오른쪽으로 밀림</td><td>여백·용지 크기 설정이 다름</td><td>인쇄 미리보기에서 ‘실제 크기’를 켜고, 한글 문서 여백을 확인합니다.</td></tr>
+                            <tr><td>다른 PC에서 글꼴이 바뀜</td><td>글꼴이 해당 PC에 없음</td><td>PDF로 배포하거나 흔한 글꼴(맑은 고딕 등)을 사용합니다.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="s8"><span class="num">8</span>마무리 체크리스트</h2>
+                <ul class="check-list">
+                    <li>투명 도장·서명 PNG를 <strong>개인 전용 폴더</strong>에 보관했습니다.</li>
+                    <li>한글 문서에서 ‘글자처럼 취급’ 해제 후 서명·도장 위치를 맞췄습니다.</li>
+                    <li>PDF를 다시 열어 글자 깨짐·위치 어긋남이 없는지 확인했습니다.</li>
+                    <li>파일 이름을 <code>날짜_구분_제목_버전</code> 규칙으로 저장했습니다.</li>
+                    <li>가정통신문 발송 시 숨은참조·보기 전용 링크를 사용했습니다.</li>
+                    <li>공용 PC 다운로드 폴더에 남은 도장·서명 파일을 지웠습니다.</li>
+                </ul>
+                <p>작은 습관 몇 가지가 학기 말의 서류 정리 시간을 크게 줄여 줍니다.</p>
+            </article>
+
+            <aside class="toc" aria-label="목차">
+                <strong>목차</strong>
+                <ol>
+                    <li><a href="#s1">종이 도장을 쓰지 않는 이유</a></li>
+                    <li><a href="#s2">투명 도장·서명 만들기</a></li>
+                    <li><a href="#s3">한글(HWP)에 넣기</a></li>
+                    <li><a href="#s4">PDF 내보내기 확인</a></li>
+                    <li><a href="#s5">파일 이름·폴더 규칙</a></li>
+                    <li><a href="#s6">가정통신문과 개인정보</a></li>
+                    <li><a href="#s7">문제 해결</a></li>
+                    <li><a href="#s8">마무리 체크리스트</a></li>
+                </ol>
+                <a class="toc__back" href="index.html">← 칼럼 목록</a>
+            </aside>
+        </div>
+
+        <div class="article-foot">
+            <div class="article-foot__box">
+                <p>
+                    <strong>이 글과 함께 쓰는 도구</strong>
+                    성명만 입력하면 투명 도장이, 그리면 투명 서명이 바로 PNG로 저장됩니다.
+                </p>
+                <div class="article-foot__actions">
+                    <a class="btn btn--sm btn--primary" href="../apps/tools/stamp-sign.html">투명 도장·서명 만들기</a>
+                    <a class="btn btn--sm btn--ghost" href="student-privacy-zero-db.html">Zero-DB 원칙 읽기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html">실무 칼럼</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

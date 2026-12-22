@@ -50,10 +50,14 @@ export function render() {
 
                 <!-- Today's Menu Widget -->
                 <div class="card" style="background: linear-gradient(135deg, #fff7ed 0%, #fff 100%);">
-                    <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">🍱 오늘의 급식 (라온초)</h2>
-                    <p id="school-lunch-menu" style="color: var(--gray-500); font-size: 0.9rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <h2 style="font-size: 1.25rem; font-weight: 700;">🍱 오늘의 급식 (<span id="lunch-school-name">금천초등학교</span>)</h2>
+                        <button class="btn" style="background: var(--gray-100); font-size: 0.78rem;" onclick="window.features.efficiency.openSchoolSettings()">학교 변경</button>
+                    </div>
+                    <p id="school-lunch-menu" style="color: var(--gray-500); font-size: 0.9rem; white-space: pre-line;">
                         <span class="loading-spinner">급식 정보 불러오는 중...</span>
                     </p>
+                    <p id="lunch-meta" style="color: var(--gray-400); font-size: 0.78rem; margin-top: 0.4rem;"></p>
                 </div>
             </div>
         </div>
@@ -70,6 +74,27 @@ export function render() {
                     <!-- List -->
                 </ul>
                 <button class="btn" style="width: 100%; margin-top: 1rem; border: 1px solid var(--gray-300);" onclick="window.features.efficiency.closeManager()">닫기</button>
+            </div>
+        </div>
+
+        <!-- School Code Settings Modal -->
+        <div id="lunch-school-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 2rem; border-radius: 1rem; width: 90%; max-width: 420px;">
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem; font-weight: 700;">급식 학교 설정</h3>
+                <p style="font-size: 0.82rem; color: var(--gray-500); margin-bottom: 1rem; line-height: 1.5;">
+                    나이스 교육정보 공개 포털(open.neis.go.kr)의 학교정보에서 시도교육청 코드와 학교 코드를 확인할 수 있습니다. (예: 전남 Q10)<br>
+                    바꾼 설정은 이 브라우저에만 저장됩니다.
+                </p>
+                <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem;">시도교육청 코드</label>
+                <input type="text" id="lunch-office-code" placeholder="예: Q10" style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 0.75rem;">
+                <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem;">학교 코드 (SD_SCHUL_CODE)</label>
+                <input type="text" id="lunch-school-code" inputmode="numeric" placeholder="예: 8532033" style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 0.75rem;">
+                <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem;">표시할 학교 이름</label>
+                <input type="text" id="lunch-school-name-input" placeholder="예: 금천초등학교" style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 1rem;">
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-primary" style="flex: 1;" onclick="window.features.efficiency.saveSchoolSettings()">저장하고 다시 불러오기</button>
+                    <button class="btn" style="border: 1px solid var(--gray-300);" onclick="window.features.efficiency.closeSchoolSettings()">닫기</button>
+                </div>
             </div>
         </div>
     `;
@@ -127,6 +152,29 @@ export function init() {
                 renderManagerList();
                 renderAttendance();
             }
+        },
+        // Lunch School Settings
+        openSchoolSettings: () => {
+            const config = getSchoolConfig();
+            document.getElementById('lunch-office-code').value = config.officeCode;
+            document.getElementById('lunch-school-code').value = config.schoolCode;
+            document.getElementById('lunch-school-name-input').value = config.schoolName;
+            document.getElementById('lunch-school-modal').style.display = 'flex';
+        },
+        closeSchoolSettings: () => {
+            document.getElementById('lunch-school-modal').style.display = 'none';
+        },
+        saveSchoolSettings: () => {
+            const officeCode = document.getElementById('lunch-office-code').value.trim().toUpperCase();
+            const schoolCode = document.getElementById('lunch-school-code').value.trim();
+            const schoolName = document.getElementById('lunch-school-name-input').value.trim() || '우리 학교';
+            if (!officeCode || !/^[A-Z0-9]+$/.test(officeCode) || !/^[0-9]+$/.test(schoolCode)) {
+                alert('시도교육청 코드(예: Q10)와 학교 코드(숫자)를 확인해 주세요.');
+                return;
+            }
+            saveSchoolConfig({ officeCode, schoolCode, schoolName });
+            document.getElementById('lunch-school-modal').style.display = 'none';
+            fetchLunchMenu();
         }
     };
 
@@ -227,46 +275,81 @@ export function init() {
         if (window.lucide) lucide.createIcons();
     };
 
-    // Initial Render
-    renderChecklist();
-    renderAttendance();
-    fetchLunchMenu();
+    // --- Lunch School Config (public NEIS codes only, stored in this browser) ---
+    const SCHOOL_STORAGE_KEY = 'classDeskLunchSchool';
+    // 금천초등학교(전남 나주) — NEIS schoolInfo 기준: Q10 / 8532033
+    const DEFAULT_SCHOOL = { officeCode: 'Q10', schoolCode: '8532033', schoolName: '금천초등학교' };
+
+    function getSchoolConfig() {
+        try {
+            const stored = localStorage.getItem(SCHOOL_STORAGE_KEY);
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                if (parsed && parsed.officeCode && parsed.schoolCode) {
+                    return {
+                        officeCode: String(parsed.officeCode),
+                        schoolCode: String(parsed.schoolCode),
+                        schoolName: parsed.schoolName || '우리 학교'
+                    };
+                }
+            }
+        } catch (e) { /* 저장값이 손상되면 기본값 사용 */ }
+        return { ...DEFAULT_SCHOOL };
+    }
+
+    function saveSchoolConfig(config) {
+        try { localStorage.setItem(SCHOOL_STORAGE_KEY, JSON.stringify(config)); } catch (e) { /* 무시 */ }
+    }
 
     // Menu Fetcher Logic
-    function fetchLunchMenu() {
+    async function fetchLunchMenu() {
         const menuDisplay = document.getElementById('school-lunch-menu');
+        const metaDisplay = document.getElementById('lunch-meta');
+        const nameDisplay = document.getElementById('lunch-school-name');
+        if (!menuDisplay) return;
+
+        const config = getSchoolConfig();
+        if (nameDisplay) nameDisplay.textContent = config.schoolName;
+
         const now = new Date();
         const yyyy = now.getFullYear();
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
         const dateStr = `${yyyy}${mm}${dd}`;
+        const prettyDate = `${yyyy}. ${Number(mm)}. ${Number(dd)}.`;
 
-        // NEIS Open API
-        const ATPT_OFCDC_SC_CODE = 'Q10'; // Jeonnam
-        const SD_SCHUL_CODE = '8531075'; // Raon Elementary
-        const API_URL = `https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=${ATPT_OFCDC_SC_CODE}&SD_SCHUL_CODE=${SD_SCHUL_CODE}&MLSV_YMD=${dateStr}`;
+        if (metaDisplay) metaDisplay.textContent = `${config.schoolName} · ${prettyDate} · 교육청 코드 ${config.officeCode} / 학교 코드 ${config.schoolCode}`;
+        menuDisplay.innerHTML = '<span class="loading-spinner">급식 정보 불러오는 중...</span>';
 
-        fetch(API_URL)
-            .then(response => response.json())
-            .then(data => {
-                try {
-                    if (data.mealServiceDietInfo) {
-                        const rawMenu = data.mealServiceDietInfo[1].row[0].DDISH_NM;
-                        // Clean up the string: remove <br/> and (1.2.3...) detail info
-                        const cleanMenu = rawMenu.replace(/<br\/>/g, ', ').replace(/\([0-9\.]+\)/g, '');
-                        menuDisplay.innerText = cleanMenu;
-                    } else {
-                        menuDisplay.innerText = "오늘은 급식 정보가 없습니다. (휴일/방학)";
-                    }
-                } catch (e) {
-                    console.error("Menu Parse Error", e);
-                    menuDisplay.innerText = "메뉴 정보를 불러올 수 없습니다.";
-                }
-            })
-            .catch(err => {
-                console.error("Menu Fetch Error", err);
-                menuDisplay.innerText = "네트워크 오류로 정보를 가져오지 못했습니다.";
-            });
+        // NEIS Open API (public meal data only)
+        const API_URL = `https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=${encodeURIComponent(config.officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(config.schoolCode)}&MLSV_YMD=${dateStr}`;
+
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const data = await response.json();
+            const block = data && data.mealServiceDietInfo;
+
+            if (block && block[1] && block[1].row && block[1].row.length > 0) {
+                const rows = block[1].row;
+                const lunch = rows.find(r => r.MMEAL_SC_NM === '중식') || rows[0];
+                const cleanMenu = String(lunch.DDISH_NM || '')
+                    .replace(/<br\s*\/?>/gi, ', ')
+                    .replace(/\([0-9\.]+\)/g, '')
+                    .replace(/\s+/g, ' ')
+                    .replace(/,\s*,/g, ',')
+                    .replace(/,\s*$/, '')
+                    .trim();
+                const calories = lunch.CAL_INFO ? String(lunch.CAL_INFO).split('\n')[0].trim() : '';
+                menuDisplay.innerText = cleanMenu || '오늘은 급식 정보가 없습니다. (휴일·방학)';
+                if (calories && metaDisplay) metaDisplay.textContent += ` · ${calories}`;
+            } else {
+                menuDisplay.innerText = '오늘은 급식 정보가 없습니다. (주말·휴일·방학일 수 있습니다)\n학교가 다르면 위의 ‘학교 변경’에서 학교 코드를 확인해 주세요.';
+            }
+        } catch (err) {
+            console.error('Menu Fetch Error', err);
+            menuDisplay.innerText = '급식 정보를 불러오지 못했습니다. 인터넷 연결을 확인하거나 위의 ‘학교 변경’에서 학교 코드를 확인해 주세요.';
+        }
     }
 
     // Event Listeners
@@ -278,4 +361,9 @@ export function init() {
             renderChecklist();
         }
     });
+
+    // Initial Render (정의가 모두 끝난 뒤에 실행)
+    renderChecklist();
+    renderAttendance();
+    fetchLunchMenu();
 }

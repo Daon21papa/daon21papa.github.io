@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>다온파파의 AI융합교육 웹앱 허브</title>
-    <meta name="description" content="17년차 초등교사 다온파파의 AI융합교육 연구와 교실 웹앱 아카이브. 수업·학급 도구를 한곳에서 열어 쓰는 허브페이지입니다.">
-    <meta name="theme-color" content="#4f46e5">
-    <meta property="og:title" content="다온파파의 AI융합교육 웹앱 허브">
-    <meta property="og:description" content="17년차 초등교사 · AI융합교육 연구 & 교실 웹앱 아카이브">
+    <title>다온파파 허브 · 교실에 Google과 AI를 더하는 초등교사 실무 노트</title>
+    <meta name="description" content="현직 초등교사 다온파파가 직접 만들고 나누는 교직 실무 칼럼, 로그인 없이 바로 쓰는 브라우저 도구, AI융합교육 웹앱 허브입니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <meta property="og:title" content="다온파파 허브 · 교실에 Google과 AI를 더하는 초등교사 실무 노트">
+    <meta property="og:description" content="교직 실무 칼럼 · 무설치 브라우저 도구 · AI융합교육 웹앱 허브">
     <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="style.css">
     <script>
         // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 막습니다.
@@ -26,65 +25,291 @@
     </script>
 </head>
 <body>
-    <a class="skip-link" href="#apps">앱 목록으로 바로가기</a>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
 
-    <header class="topbar">
-        <div class="topbar__inner">
-            <a class="brand" href="./">
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="다온파파 허브 홈">
                 <span class="brand__mark" aria-hidden="true">다</span>
                 <span class="brand__text">
                     <strong>다온파파 허브</strong>
-                    <small>AI융합교육 웹앱 아카이브</small>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
                 </span>
             </a>
-            <div class="topbar__actions">
-                <a class="ghost-btn" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa 열기">
-                    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                    <span>GitHub</span>
-                </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="index.html" class="is-active" aria-current="page">홈</a>
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="index.html#apps">앱 허브</a>
+                <a href="about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
                 <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
                     <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
                     <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
                 </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="hero">
-            <div class="hero__glow" aria-hidden="true"></div>
             <div class="hero__inner">
-                <p class="hero__eyebrow">TEACHER'S WEB APP HUB</p>
-                <h1>다온파파의 <span class="grad">AI융합교육</span><br>웹앱 허브</h1>
-                <p class="hero__lead">
-                    17년차 초등교사 · AI융합교육 전공.<br>
-                    교실에서 바로 켜서 쓰는 수업·학급 도구를 한곳에 모았습니다.
-                </p>
-                <ul class="hero__meta">
-                    <li><span aria-hidden="true">🧑‍🏫</span> 17년차 초등교사</li>
-                    <li><span aria-hidden="true">🤖</span> AI융합교육 연구</li>
-                    <li><span aria-hidden="true">🧩</span> <strong id="stat-apps">–</strong>개의 웹앱</li>
-                </ul>
+                <div>
+                    <p class="hero__eyebrow">현직 초등교사의 교실 기술 노트</p>
+                    <h1>교실에 <span class="grad">Google과 AI</span>를<br>더하는 실무 허브</h1>
+                    <p class="hero__lead">
+                        현직 초등교사 <strong>다온파파</strong>가 직접 만들고 나누는
+                        <strong>교직 실무 칼럼</strong> · <strong>로그인 없는 브라우저 도구</strong> · <strong>AI융합교육 웹앱 허브</strong>입니다.
+                        학생 이름과 사진은 서버에 저장하지 않습니다.
+                    </p>
+                    <div class="hero__cta">
+                        <a class="btn btn--primary" href="apps/tools/index.html">
+                            무설치 도구 열기
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <a class="btn" href="articles/index.html">실무 칼럼 보기</a>
+                        <a class="btn btn--ghost" href="#apps">웹앱 허브로</a>
+                    </div>
+                    <ul class="hero__stats">
+                        <li><strong>6</strong>편 실무 칼럼</li>
+                        <li><strong>5</strong>개 무설치 도구</li>
+                        <li><strong id="stat-apps">8</strong>개 웹앱</li>
+                        <li><strong>Zero-DB</strong> 서버 미저장</li>
+                    </ul>
+                </div>
+
+                <aside class="hero-card" aria-label="빠른 시작">
+                    <div class="hero-card__head">
+                        <strong>오늘 바로 열어 쓰는 도구</strong>
+                        <small>로그인 없음</small>
+                    </div>
+                    <div class="quick-list">
+                        <a class="quick-link" href="apps/tools/byte-counter.html">
+                            <span class="quick-link__icon" aria-hidden="true">📐</span>
+                            <span class="quick-link__body">
+                                <strong>나이스 바이트 계산기</strong>
+                                <span>행특·창체·세특 분량 확인</span>
+                            </span>
+                            <span class="quick-link__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="quick-link" href="apps/tools/timer.html">
+                            <span class="quick-link__icon" aria-hidden="true">⏱️</span>
+                            <span class="quick-link__body">
+                                <strong>교실 집중 타이머</strong>
+                                <span>1·3·5·10·25분 · 전체화면</span>
+                            </span>
+                            <span class="quick-link__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="quick-link" href="apps/tools/qr-maker.html">
+                            <span class="quick-link__icon" aria-hidden="true">🔳</span>
+                            <span class="quick-link__body">
+                                <strong>수업용 QR 코드</strong>
+                                <span>링크를 QR로 · PNG 저장</span>
+                            </span>
+                            <span class="quick-link__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="quick-link" href="apps/tools/seat-random.html">
+                            <span class="quick-link__icon" aria-hidden="true">🎲</span>
+                            <span class="quick-link__body">
+                                <strong>자리 배치 · 랜덤 추첨</strong>
+                                <span>좌석표 섞기 · 발표자 뽑기</span>
+                            </span>
+                            <span class="quick-link__arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                    <div class="hero-card__foot">
+                        <span>무설치 도구 5개</span>
+                        <a href="apps/tools/index.html">모두 보기 →</a>
+                    </div>
+                </aside>
             </div>
         </section>
 
-        <section class="apps" id="apps" aria-labelledby="apps-title">
-            <div class="apps__head">
-                <h2 id="apps-title">웹앱 모음</h2>
-                <div class="search">
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-                    <input type="search" id="search-input" placeholder="앱 이름이나 기능으로 찾기 (예: 출결, 프롬프트)" autocomplete="off" aria-label="웹앱 검색">
-                    <kbd>/</kbd>
+        <!-- 1. 로그인 없이 바로 쓰는 브라우저 도구 -->
+        <section class="section" id="tools" aria-labelledby="tools-title">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">No-login tools</p>
+                    <h2 class="section__title" id="tools-title">로그인 없이 바로 쓰는 브라우저 도구</h2>
+                    <p class="section__desc">설치·회원가입·서버 저장 없이 브라우저 안에서만 계산합니다. 전자칠판·교무실 PC에서 주소만 열면 바로 실행됩니다.</p>
                 </div>
+                <a class="section__more" href="apps/tools/index.html">도구 디렉터리 →</a>
             </div>
 
-            <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+            <div class="tool-grid">
+                <a class="tool-card" href="apps/tools/byte-counter.html">
+                    <span class="tool-card__icon" aria-hidden="true">📐</span>
+                    <h3>나이스 바이트 계산기</h3>
+                    <p>행특·창체·교과 세특 입력 전 분량을 확인합니다. 한글 3B·영숫자 1B·줄바꿈 2B 규칙과 1500B 프리셋, 초과 경고.</p>
+                    <span class="tool-card__meta"><span>1500B 프리셋</span><span>초과 경고</span><span>원클릭 복사</span></span>
+                    <span class="tool-card__link">열기</span>
+                </a>
+                <a class="tool-card" href="apps/tools/timer.html">
+                    <span class="tool-card__icon" aria-hidden="true">⏱️</span>
+                    <h3>교실 집중 타이머</h3>
+                    <p>전자칠판에 띄워 쓰는 집중 타이머. 1·3·5·10·25분 프리셋, 전체화면, 알림음, 진행률 막대를 갖췄습니다.</p>
+                    <span class="tool-card__meta"><span>전체화면</span><span>알림음</span><span>진행률</span></span>
+                    <span class="tool-card__link">열기</span>
+                </a>
+                <a class="tool-card" href="apps/tools/qr-maker.html">
+                    <span class="tool-card__icon" aria-hidden="true">🔳</span>
+                    <h3>수업용 QR 코드 생성기</h3>
+                    <p>URL이나 안내 문구를 QR 코드로 만들고 PNG로 내려받습니다. 활동지·영상 링크를 칠판에 바로 띄우세요.</p>
+                    <span class="tool-card__meta"><span>PNG 저장</span><span>오프라인</span><span>한글 지원</span></span>
+                    <span class="tool-card__link">열기</span>
+                </a>
+                <a class="tool-card" href="apps/tools/seat-random.html">
+                    <span class="tool-card__icon" aria-hidden="true">🎲</span>
+                    <h3>학급 자리 배치 · 랜덤 추첨기</h3>
+                    <p>명렬을 붙여넣으면 자리를 섞어 좌석표를 만들고, 발표자를 무작위로 뽑습니다. 뽑은 학생 제외 옵션 포함.</p>
+                    <span class="tool-card__meta"><span>좌석표 인쇄</span><span>발표자 추첨</span><span>서버 미저장</span></span>
+                    <span class="tool-card__link">열기</span>
+                </a>
+                <a class="tool-card" href="apps/tools/stamp-sign.html">
+                    <span class="tool-card__icon" aria-hidden="true">🖋️</span>
+                    <h3>투명 도장 · 자필 서명 PNG</h3>
+                    <p>한글 성명으로 붉은 인주 도장을 만들고, 마우스·터치로 서명을 그려 배경이 투명한 PNG로 저장합니다.</p>
+                    <span class="tool-card__meta"><span>투명 PNG</span><span>원형·사각</span><span>전송 0%</span></span>
+                    <span class="tool-card__link">열기</span>
+                </a>
+            </div>
+        </section>
 
-            <div class="grid" id="grid" aria-live="polite"></div>
+        <!-- 2. 교직 실무 칼럼 -->
+        <section class="section" id="columns" aria-labelledby="columns-title">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Teacher's columns</p>
+                    <h2 class="section__title" id="columns-title">교직 실무 칼럼</h2>
+                    <p class="section__desc">교실에서 바로 참고하는 생활기록부·나이스·학급경영·문서 실무 가이드. 현직 교사가 직접 쓰고 정리했습니다.</p>
+                </div>
+                <a class="section__more" href="articles/index.html">칼럼 전체 보기 →</a>
+            </div>
+
+            <div class="chips" id="article-chips" role="group" aria-label="칼럼 주제 필터"></div>
+
+            <div class="article-grid" id="article-grid">
+                <article class="article-card" data-article-card data-category="AI·수업">
+                    <div class="article-card__top">
+                        <span class="badge badge--teal">AI·수업</span>
+                        <span class="badge badge--new">NEW</span>
+                    </div>
+                    <h3><a href="articles/google-ai-classroom-guide.html">교실에 Google 워크스페이스와 AI 더하기</a></h3>
+                    <p>Drive·Docs·Forms·Slides로 수업 준비를 가볍게 줄이고, NotebookLM과 생성형 AI를 안전하게 교실 업무에 붙이는 실전 안내입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 9분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="생활기록부">
+                    <div class="article-card__top">
+                        <span class="badge">생활기록부</span>
+                    </div>
+                    <h3><a href="articles/year-end-saenggibu-check.html">학년말 초등 생활기록부 마감 전 교차 점검 체크리스트</a></h3>
+                    <p>출결·창체 날짜 충돌, 기재 금지어, 다른 학생 성명 오기, 전출입생 누락까지. 마감 직전 두 사람이 서로 확인하는 항목을 정리했습니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 8분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="생활기록부">
+                    <div class="article-card__top">
+                        <span class="badge">생활기록부</span>
+                    </div>
+                    <h3><a href="articles/neis-byte-and-haengteuk.html">초등 행특·창체 작성법과 나이스 바이트(Byte) 계산 원리</a></h3>
+                    <p>한글 3B·영숫자 1B·줄바꿈 2B로 계산되는 나이스 분량 규칙과 1500B 한도, 행특과 창체를 관찰–행동–성장 구조로 쓰는 법을 다룹니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="개인정보">
+                    <div class="article-card__top">
+                        <span class="badge badge--green">개인정보</span>
+                    </div>
+                    <h3><a href="articles/student-privacy-zero-db.html">교사가 웹앱·AI를 쓸 때 지키는 학생 개인정보 Zero-DB 원칙</a></h3>
+                    <p>학생 이름·사진·상담 기록이 서버로 가는 것을 막는 기준과 AI 프롬프트에 넣으면 안 되는 정보, 공용 PC에서 꼭 지킬 수칙을 정리했습니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 8분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="학급경영">
+                    <div class="article-card__top">
+                        <span class="badge badge--amber">학급경영</span>
+                    </div>
+                    <h3><a href="articles/digital-class-routine.html">새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기</a></h3>
+                    <p>아침 조회, 타이머, 번호 추첨, QR 자료실까지. 4주 단위로 교실 디지털 습관을 자리 잡게 하는 실전 일정입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+
+                <article class="article-card" data-article-card data-category="행정·문서">
+                    <div class="article-card__top">
+                        <span class="badge">행정·문서</span>
+                    </div>
+                    <h3><a href="articles/hwp-pdf-admin-tips.html">공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁</a></h3>
+                    <p>매번 다시 찍던 도장·서명 PNG를 투명하게 만들어 넣는 방법과 PDF 파일 이름·용량·보관을 정리하는 실무 팁입니다.</p>
+                    <div class="article-card__meta">
+                        <span>다온파파</span><span class="dot" aria-hidden="true">·</span>
+                        <span>약 7분</span><span class="dot" aria-hidden="true">·</span>
+                        <span>2026.12.23</span>
+                    </div>
+                    <span class="article-card__more">읽기 →</span>
+                </article>
+            </div>
+            <p class="empty" id="article-empty" hidden>이 주제의 칼럼이 아직 없습니다. 다른 주제를 골라 보세요.</p>
+        </section>
+
+        <!-- 3. 만든 웹앱 허브 -->
+        <section class="section" id="apps" aria-labelledby="apps-title">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Web app hub</p>
+                    <h2 class="section__title" id="apps-title">만든 웹앱 허브</h2>
+                    <p class="section__desc">수업·학급·연구에 쓰는 웹앱을 한곳에 모았습니다. 카테고리로 고르거나 이름·기능으로 찾아 바로 여세요.</p>
+                </div>
+                <p class="apps-count">총 <strong id="apps-total">8</strong>개 앱 · 최신 업데이트 <time id="updated">–</time></p>
+            </div>
+
+            <div class="apps-toolbar">
+                <label class="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                    <input type="search" id="search-input" placeholder="앱 이름이나 기능으로 찾기 (예: 출결, 프롬프트, 졸업식)" autocomplete="off" aria-label="웹앱 검색">
+                    <kbd>/</kbd>
+                </label>
+            </div>
+
+            <div class="chips" id="chips" role="group" aria-label="앱 카테고리 필터"></div>
+
+            <div class="app-grid" id="grid" aria-live="polite"></div>
 
             <p class="empty" id="empty" hidden>
-                <span aria-hidden="true">🔍</span>
-                찾는 앱이 없습니다. 다른 낱말로 검색해 보세요.
+                🔍 찾는 앱이 없습니다. 다른 낱말로 검색해 보세요.
             </p>
 
             <p class="load-error" id="load-error" hidden>
@@ -92,44 +317,46 @@
             </p>
         </section>
 
-        <section class="howto" aria-labelledby="howto-title">
-            <details>
-                <summary>
-                    <span class="howto__badge" aria-hidden="true">＋</span>
-                    <span>
-                        <strong id="howto-title">새 웹앱은 이렇게 추가합니다</strong>
-                        <small>apps.json에 한 줄만 더하면 카드가 생깁니다</small>
-                    </span>
-                </summary>
-                <div class="howto__body">
-                    <ol>
-                        <li>새 앱의 파일을 <code>apps/앱이름/</code> 폴더에 올립니다.</li>
-                        <li>아래 <code>apps.json</code>의 <code>apps</code> 배열에 항목을 하나 추가합니다.</li>
-                        <li>커밋하고 푸시하면 GitHub Pages가 1분 안에 새 카드를 보여 줍니다.</li>
-                    </ol>
-<pre><code>{
-  "id": "my-app",
-  "title": "앱 이름",
-  "desc": "한 줄 소개",
-  "url": "apps/my-app/",
-  "icon": "🧪",
-  "categories": ["AI융합교육"],
-  "tags": ["검색에 걸릴 낱말"],
-  "badge": "NEW"
-}</code></pre>
+        <!-- Zero-DB 신뢰 배너 -->
+        <section class="trust" aria-labelledby="trust-title">
+            <div class="trust__panel">
+                <div>
+                    <p class="trust__eyebrow">ZERO-DB PRINCIPLE</p>
+                    <h2 id="trust-title">학생 이름과 사진은<br>서버로 가지 않습니다</h2>
+                    <p>이곳의 무설치 도구와 웹앱은 브라우저 안에서만 계산·저장됩니다. 교사가 쓴 글은 정리해 두었지만, 학생을 식별할 수 있는 자료는 애초에 받지 않습니다.</p>
+                    <ul class="trust__list">
+                        <li>서버 데이터베이스 없이 브라우저에서만 계산·저장</li>
+                        <li>웹앱 기록은 내 기기의 <code>localStorage</code>에만 남음</li>
+                        <li>급식 정보 외에는 외부 서버로 보내는 개인정보 없음</li>
+                    </ul>
+                    <a class="trust__cta" href="about.html">Zero-DB 원칙 자세히 보기 →</a>
                 </div>
-            </details>
+                <div class="trust__cards" aria-hidden="true">
+                    <div class="trust__stat"><b>0</b><span>서버에 저장하는 학생 데이터</span></div>
+                    <div class="trust__stat"><b>100%</b><span>브라우저 안에서 처리</span></div>
+                    <div class="trust__stat"><b>로그인 없음</b><span>주소만 열면 바로 사용</span></div>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer__inner">
-            <p><strong>다온파파</strong> · 초등교사의 교실 웹앱 아카이브</p>
-            <p class="footer__links">
-                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">@Daon21papa</a>
-                <span aria-hidden="true">·</span>
-                <span>마지막 업데이트 <time id="updated">–</time></span>
-            </p>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="index.html#apps">앱 허브</a>
+                <a href="about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
         </div>
     </footer>
 
