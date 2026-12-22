@@ -1,6 +1,6 @@
 # 다온파파 허브 · 교실에 Google과 AI를 더하는 초등교사 실무 노트
 
-17년차 초등교사 **다온파파**([@Daon21papa](https://github.com/Daon21papa) · AI융합교육)의 교직 실무 칼럼, 무설치 브라우저 도구, AI융합교육 웹앱 허브입니다.
+현직 초등교사 **다온파파**([@Daon21papa](https://github.com/Daon21papa) · AI융합교육)의 교직 실무 칼럼, 무설치 브라우저 도구, AI융합교육 웹앱 허브입니다.
 GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니다.
 
 ## 허브 바로가기
@@ -10,6 +10,7 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 홈 | https://daon21papa.github.io/ | 소개 · 도구 · 칼럼 · 앱 허브 한눈에 보기 |
 | 무설치 도구 | https://daon21papa.github.io/apps/tools/ | 로그인 없이 브라우저에서만 동작하는 5개 도구 |
 | 실무 칼럼 | https://daon21papa.github.io/articles/ | 교직 실무 가이드 6편 |
+| 블로그 아카이브 | https://daon21papa.github.io/blog.html | 네이버 블로그 「다온파파의 행복한 학급 만들기」 공개 글 28편 주제별 정리 |
 | 앱 허브 | https://daon21papa.github.io/#apps | `apps.json`으로 그리는 웹앱 목록 |
 | 소개·보안원칙 | https://daon21papa.github.io/about.html | 운영자 소개 · Zero-DB 원칙 · FAQ |
 
@@ -38,6 +39,23 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 교사가 웹앱·AI를 쓸 때 지키는 학생 개인정보 Zero-DB 원칙 | `articles/student-privacy-zero-db.html` | 개인정보 |
 | 새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기 | `articles/digital-class-routine.html` | 학급경영 |
 | 공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁 | `articles/hwp-pdf-admin-tips.html` | 행정·문서 |
+
+## 네이버 블로그 아카이브 (`blog.html`)
+
+네이버 블로그 **[다온파파의 행복한 학급 만들기](https://blog.naver.com/kithkyh)** — “다온파파의 행복한 학급을 만들기 위한 에듀테크를 비롯한 다양한 꿀팁 적응기” — 에 공개된 글을 주제별로 정리한 아카이브입니다.
+
+- 블로그 주소: https://blog.naver.com/kithkyh · 모바일 https://m.blog.naver.com/kithkyh · RSS https://rss.blog.naver.com/kithkyh.xml
+- 2026-12-23 기준 공개 글 28편 · 블로그 카테고리 5개
+
+| 블로그 카테고리 | 공개 글 수 | 아카이브 대표 주제 |
+| --- | --- | --- |
+| ZEPSchool | 17편 | ZEP School · ZEP QUIZ 수업과 계기교육, 교사 연수 |
+| 갤럭시 티처랩 | 4편 | 갤럭시 AI 수업·평가 활용, 교무·행정 꿀팁 |
+| 키위티키위런 | 3편 | 키위티-키위런 AI 글쓰기와 과정 중심 평가 |
+| 세심교실 | 3편 | 한국조세재정연구원 [함께하는 세심교실] 학급 경제 프로젝트 1~3차시 (+ 연수 현장 글 1편) |
+| 여러가지 교육소식 | 1편 | 지능형 과학실 ON 공동탐구 전국대회 |
+
+아카이브 페이지(`blog.html`)의 필터 칩은 `전체 / 세심교실 / 에듀테크 수업 / ZEP School·퀴즈 / AI 글쓰기 / 갤럭시 티처랩 / 교무·행정 / 교육소식`이며, `blog.html?cat=sesim`처럼 주소로 바로 특정 주제를 열 수 있습니다. 카드의 제목을 누르면 해당 네이버 블로그 원문으로 이동합니다.
 
 ## 웹앱 목록 (`apps.json`)
 
@@ -93,11 +111,12 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 
 ```
 .
-├── index.html            # 허브 홈 (히어로 · 도구 · 칼럼 · 앱 허브 · Zero-DB 배너)
+├── index.html            # 허브 홈 (히어로 · 도구 · 칼럼 · 블로그 · 앱 허브 · Zero-DB 배너)
+├── blog.html             # 네이버 블로그 아카이브 (글 28편 · 주제 필터)
 ├── about.html            # 소개·보안원칙 · FAQ
 ├── 404.html              # 없는 페이지 안내
 ├── style.css             # 공용 디자인 시스템 (라이트/다크, 반응형)
-├── script.js             # 테마 · 모바일 메뉴 · 칼럼 필터 · apps.json 렌더링
+├── script.js             # 테마 · 모바일 메뉴 · 칼럼·블로그 필터 · apps.json 렌더링
 ├── apps.json             # ★ 앱 목록
 ├── articles/             # 교직 실무 칼럼 6편 + index.html
 ├── apps/

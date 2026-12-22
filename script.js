@@ -282,6 +282,91 @@ document.addEventListener('keydown', function (ev) {
     }
 });
 
+/* ---------- 블로그 아카이브 필터 ---------- */
+
+var BLOG_FILTERS = [
+    { slug: 'sesim', value: '세심교실' },
+    { slug: 'edutech', value: '에듀테크 수업' },
+    { slug: 'zep', value: 'ZEP School·퀴즈' },
+    { slug: 'ai-writing', value: 'AI 글쓰기' },
+    { slug: 'galaxy', value: '갤럭시 티처랩' },
+    { slug: 'admin', value: '교무·행정' },
+    { slug: 'news', value: '교육소식' }
+];
+
+var blogState = { category: 'ALL' };
+var blogCards = Array.from(document.querySelectorAll('[data-blog-card]'));
+var blogChips = document.getElementById('blog-chips');
+var blogCount = document.getElementById('blog-count');
+var blogEmpty = document.getElementById('blog-empty');
+
+function blogCardCategories(card) {
+    return (card.dataset.categories || '').split('|').filter(Boolean);
+}
+
+function applyBlogFilter() {
+    if (!blogCards.length) return;
+    var visible = 0;
+    blogCards.forEach(function (card) {
+        var show = blogState.category === 'ALL' || blogCardCategories(card).indexOf(blogState.category) !== -1;
+        card.hidden = !show;
+        if (show) visible += 1;
+    });
+    if (blogCount) blogCount.textContent = String(visible);
+    if (blogEmpty) blogEmpty.hidden = visible > 0;
+}
+
+function setBlogCategory(value) {
+    blogState.category = value;
+    if (blogChips) {
+        blogChips.querySelectorAll('.chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', String(c.dataset.value === value));
+        });
+    }
+    applyBlogFilter();
+}
+
+function renderBlogFilter() {
+    if (!blogChips || !blogCards.length) return;
+
+    var makeChip = function (label, value, count) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.dataset.value = value;
+        btn.setAttribute('aria-pressed', String(blogState.category === value));
+        btn.innerHTML = escapeHtml(label) + '<span class="chip__count">' + count + '</span>';
+        btn.addEventListener('click', function () {
+            setBlogCategory(value);
+            var slug = 'all';
+            BLOG_FILTERS.forEach(function (f) { if (f.value === value) slug = f.slug; });
+            try {
+                var url = location.pathname + (value === 'ALL' ? '' : '?cat=' + slug) + location.hash;
+                history.replaceState(null, '', url);
+            } catch (e) { /* 무시 */ }
+        });
+        return btn;
+    };
+
+    blogChips.textContent = '';
+    blogChips.appendChild(makeChip('전체', 'ALL', blogCards.length));
+    BLOG_FILTERS.forEach(function (f) {
+        var count = blogCards.filter(function (c) { return blogCardCategories(c).indexOf(f.value) !== -1; }).length;
+        if (count > 0) blogChips.appendChild(makeChip(f.value, f.value, count));
+    });
+
+    try {
+        var slugParam = new URLSearchParams(location.search).get('cat');
+        if (slugParam) {
+            BLOG_FILTERS.forEach(function (f) {
+                if (f.slug === slugParam) blogState.category = f.value;
+            });
+        }
+    } catch (e) { /* 무시 */ }
+
+    setBlogCategory(blogState.category);
+}
+
 /* ---------- 유틸 ---------- */
 
 function escapeHtml(value) {
@@ -294,4 +379,5 @@ function escapeHtml(value) {
 
 applyTheme(currentTheme());
 renderArticleFilter();
+renderBlogFilter();
 loadApps();

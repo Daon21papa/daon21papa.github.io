@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>소개·보안원칙 · 다온파파 허브</title>
-    <meta name="description" content="다온파파 허브를 운영하는 다온파파(17년차 초등교사·AI융합교육)의 소개, Zero-DB 서버 미저장 원칙, 공공데이터·오픈소스 안내와 자주 묻는 질문입니다.">
+    <meta name="description" content="다온파파 허브를 운영하는 다온파파(현직 초등교사·AI융합교육)의 소개, Zero-DB 서버 미저장 원칙, 공공데이터·오픈소스 안내와 자주 묻는 질문입니다.">
     <meta name="theme-color" content="#f8fafc">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,6 +40,7 @@
                 <a href="apps/tools/index.html">무설치 도구</a>
                 <a href="articles/index.html">실무 칼럼</a>
                 <a href="index.html#apps">앱 허브</a>
+                <a href="blog.html">블로그</a>
                 <a href="about.html" class="is-active" aria-current="page">소개·보안원칙</a>
             </nav>
             <div class="site-header__actions">
@@ -76,19 +77,24 @@
                     <span class="author-card__avatar" aria-hidden="true">다</span>
                     <div class="author-card__body">
                         <strong>다온파파 (Daon21papa)</strong>
-                        <span>17년차 초등교사 · AI융합교육 전공</span>
+                        <span>현직 초등교사 · AI융합교육 전공</span>
                         <div class="author-card__tags">
                             <span class="badge">초등 교직 실무</span>
                             <span class="badge badge--teal">AI융합교육</span>
                             <span class="badge badge--amber">교실 웹앱 제작</span>
+                            <span class="badge badge--green">네이버 블로그 운영</span>
                         </div>
                     </div>
-                    <a class="btn btn--sm" href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <a class="btn btn--primary btn--sm" href="blog.html">블로그 아카이브</a>
+                        <a class="btn btn--sm" href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                    </div>
                 </div>
                 <p style="margin:16px 0 0;color:var(--text-soft);font-size:0.95rem;line-height:1.8">
-                    초등학교에서 17년째 아이들을 만나고 있으며, AI융합교육을 전공하고 있습니다.
+                    현직 초등학교 교사로 아이들을 만나고 있으며, AI융합교육을 전공하고 있습니다.
                     수업 준비와 학급 행정에서 반복되던 작은 번거로움을 직접 웹앱과 문서로 해결해 왔고,
                     같은 고민을 하는 선생님들과 나누고자 이 허브를 열었습니다. 공개된 칼럼과 도구에는 특정 학교를 식별할 수 있는 정보나 학생의 개인정보를 담지 않습니다.
+                    교실 수업과 학급경영 기록은 네이버 블로그 <a href="https://blog.naver.com/kithkyh" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">「다온파파의 행복한 학급 만들기」</a>에 이어 쓰고 있으며, 공개 글 28편은 <a href="blog.html" style="color:var(--accent);font-weight:700">블로그 아카이브</a>에서 주제별로 볼 수 있습니다.
                 </p>
             </section>
 
@@ -96,8 +102,8 @@
             <section style="margin-top:64px" aria-labelledby="composition-title">
                 <p class="section__eyebrow">What's inside</p>
                 <h2 class="section__title" id="composition-title">제작 배경 &amp; 주요 구성</h2>
-                <p class="section__desc" style="margin-bottom:18px">선생님이 바쁜 순간에 “바로 열어서 쓸 수 있는 것”을 기준으로 세 갈래로 정리했습니다.</p>
-                <div class="about-grid">
+                <p class="section__desc" style="margin-bottom:18px">선생님이 바쁜 순간에 “바로 열어서 쓸 수 있는 것”을 기준으로 네 갈래로 정리했습니다.</p>
+                <div class="about-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
                     <div class="about-card">
                         <span class="about-card__icon" aria-hidden="true">📝</span>
                         <h3>교직 실무 칼럼</h3>
@@ -112,6 +118,11 @@
                         <span class="about-card__icon" aria-hidden="true">🧩</span>
                         <h3>웹앱 허브</h3>
                         <p>프롬프트 스튜디오, 연수·연구 기록장, 학급경영 데스크, 졸업식 업무 관리, 테트리스까지. 직접 만든 앱을 한곳에서 엽니다.</p>
+                    </div>
+                    <div class="about-card">
+                        <span class="about-card__icon" aria-hidden="true">📘</span>
+                        <h3>네이버 블로그</h3>
+                        <p>「다온파파의 행복한 학급 만들기」에 세심교실 학급 경제 프로젝트, ZEP School·ZEP QUIZ, 키위티-키위런 AI 글쓰기, 갤럭시 티처랩 수업 기록을 연재합니다. <a href="blog.html" style="color:var(--accent);font-weight:700">블로그 아카이브 보기 →</a></p>
                     </div>
                 </div>
             </section>
@@ -257,6 +268,7 @@
             <div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:10px">
                 <a class="btn btn--primary" href="apps/tools/index.html">무설치 도구 열기</a>
                 <a class="btn" href="articles/index.html">실무 칼럼 보기</a>
+                <a class="btn" href="blog.html">네이버 블로그 아카이브</a>
                 <a class="btn btn--ghost" href="index.html#apps">웹앱 허브로</a>
             </div>
         </div>
@@ -267,7 +279,7 @@
             <div class="site-footer__brand">
                 <span class="brand__mark" aria-hidden="true">다</span>
                 <p>
-                    <strong>다온파파 · 17년차 초등교사 · AI융합교육</strong>
+                    <strong>다온파파 · 현직 초등교사 · AI융합교육</strong>
                     교실에 Google과 AI를 더하는 실무 노트
                 </p>
             </div>
@@ -275,6 +287,7 @@
                 <a href="apps/tools/index.html">무설치 도구</a>
                 <a href="articles/index.html">실무 칼럼</a>
                 <a href="index.html#apps">앱 허브</a>
+                <a href="blog.html">블로그</a>
                 <a href="about.html">소개·보안원칙</a>
                 <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
                 <span>© <span id="year">2026</span> 다온파파</span>
