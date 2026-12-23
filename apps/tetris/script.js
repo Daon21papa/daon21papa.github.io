@@ -123,7 +123,7 @@
     let currentShape = SHAPES[1];
     let px = 3;
     let py = 0;
-    let nextType = 1;
+    let nextType = 0;
     let holdType = null;
     let canHold = true;
     let bag = [];
