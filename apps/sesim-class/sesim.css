@@ -878,7 +878,7 @@ input[type='range'] {
     }
     html, body { background: #fff !important; color: #000 !important; }
     .app-bar, .step-tabs, .app-footer, .toast, .skip-link, .step-nav, .lawbook__actions,
-    .panel:not(#panel-step-10), #panel-step-10 .panel__head { display: none !important; }
+    .panel:not(#panel-step-10), #panel-step-10 > *:not(#lawbook) { display: none !important; }
     .app-main { max-width: none; padding: 0; margin: 0; }
     #panel-step-10 { display: block !important; }
     .lawbook {
