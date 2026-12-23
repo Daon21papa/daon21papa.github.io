@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>새 학급 홈페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --board:#1e4d3f; --board2:#173d31; --chalk:#f4f1e4; --chalk-dim:#cfe0d4;
+    --yellow:#f2c94c; --coral:#e8734a; --sky:#4a90c2;
+    --bg:#f7f5ee; --card:#ffffff; --ink:#22302a; --sub:#63736a; --line:#e3ded0;
+    --chip:#eef3ec; --shadow:0 2px 10px rgba(30,60,45,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141a17; --card:#1e2622; --ink:#e8ece7; --sub:#9fb0a5; --line:#303b35;
+      --chip:#27322c; --shadow:0 2px 10px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+    line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,summary{min-height:2.25rem;font:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* 칠판 배너 */
+  header.board{background:
+      radial-gradient(circle at 85% 15%,rgba(255,255,255,.07),transparent 40%),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.035) 27px 28px),
+      linear-gradient(160deg,var(--board),var(--board2));
+    color:var(--chalk);padding:34px 0 26px;border-bottom:6px solid #8a6b45}
+  .board .school{font-size:.85rem;letter-spacing:.14em;color:var(--chalk-dim);margin:0 0 6px}
+  .board h1{margin:0;font-size:clamp(1.9rem,6vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+  .board h1 .hl{color:var(--yellow)}
+  .board .motto{margin:10px 0 0;font-size:clamp(1rem,3.4vw,1.2rem);color:var(--chalk)}
+  .board .motto::before{content:"“ "}.board .motto::after{content:" ”"}
+  .board .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .board .meta span{border:1.5px dashed rgba(244,241,228,.45);border-radius:999px;
+    padding:4px 13px;font-size:.88rem;color:var(--chalk)}
+  .board .meta .today{border-style:solid;background:rgba(242,201,76,.16);border-color:var(--yellow);color:#ffe9a8}
+
+  /* 메뉴 */
+  nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav .wrap{display:flex;gap:2px;flex-wrap:wrap}
+  nav a{flex:0 0 auto;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:12px 13px;border-bottom:3px solid transparent}
+  @media(max-width:640px){nav a{padding:10px 9px;font-size:.9rem}}
+  nav a:hover{border-bottom-color:var(--yellow)}
+
+  main{padding:22px 0 10px}
+  section{margin:0 0 30px;scroll-margin-top:64px}
+  h2{font-size:1.3rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+  .lead{color:var(--sub);margin:0 0 14px;font-size:.94rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .empty{color:var(--sub)}
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{padding:9px 2px;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+  ul.plain li:last-child{border-bottom:none}
+  .tag{flex:0 0 auto;font-size:.78rem;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--chip)}
+  .tag.hot{background:#fde8df;color:#b64a22}
+  @media(prefers-color-scheme:dark){.tag.hot{background:#4a2c1e;color:#ffb894}}
+  .date{margin-left:auto;flex:0 0 auto;color:var(--sub);font-size:.85rem}
+
+  /* 시간표 */
+  .tt{width:100%;border-collapse:collapse;font-size:.95rem;text-align:center}
+  .tt th,.tt td{border:1px solid var(--line);padding:9px 2px;min-width:0}
+  .tt thead th{background:var(--chip);font-weight:700}
+  .tt tbody th{background:var(--chip);width:44px;font-size:.85rem;color:var(--sub)}
+  .tt td{color:var(--sub)}
+  .tt .is-today{background:rgba(242,201,76,.22);color:var(--ink);font-weight:700}
+  @media(max-width:480px){.tt{font-size:.85rem}.tt th,.tt td{padding:7px 1px}}
+
+  /* 자료·과제 */
+  .mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .mat .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .mat .item b{display:block;margin-bottom:4px}
+  .mat .item p{margin:0;color:var(--sub);font-size:.88rem}
+  .dday{display:inline-block;background:var(--coral);color:#fff;font-weight:800;
+    border-radius:8px;padding:2px 10px;font-size:.85rem}
+  .dday-tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;
+    background:var(--chip);border-radius:12px;padding:12px 14px}
+  .dday-tool label{font-weight:600;font-size:.92rem}
+  .dday-tool input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+    background:var(--card);color:var(--ink)}
+  .dday-tool output{font-weight:800;color:var(--coral)}
+
+  /* 사진 */
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--card);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--sub);font-size:.88rem}
+  .ph svg{width:34px;height:34px;opacity:.55}
+
+  /* 선생님 도구 */
+  .tools{background:var(--card);border:1.5px dashed var(--sky);border-radius:16px;padding:18px}
+  .tools h2{font-size:1.1rem}
+  .tools p{color:var(--sub);font-size:.93rem;margin:6px 0 14px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  button.act{border:none;border-radius:11px;padding:10px 18px;font-weight:700;cursor:pointer;
+    background:var(--board);color:#fff}
+  button.act.alt{background:var(--yellow);color:#4a3a05}
+  button.act[aria-pressed="true"]{background:var(--coral);color:#fff}
+  body.editing [data-edit]{outline:2px dashed var(--sky);outline-offset:2px;border-radius:4px;cursor:text}
+  details{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+  summary{cursor:pointer;font-weight:700;padding:8px 0}
+  details ol{margin:6px 0 10px;padding-left:22px;color:var(--ink)}
+  details li{margin:7px 0}
+  code{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.9em;word-break:break-all}
+  .warn{background:#fdf3e3;border:1px solid #f0d9a8;border-radius:12px;padding:12px 14px;font-size:.92rem;color:#6b5510}
+  @media(prefers-color-scheme:dark){.warn{background:#3a3018;border-color:#6b5510;color:#f0d9a8}}
+  footer{color:var(--sub);font-size:.88rem;text-align:center;padding:8px 16px 34px}
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="wrap">
+    <p class="school" data-edit>○○초등학교</p>
+    <h1><span data-edit>○학년 ○반</span> <span class="hl">우리 학급</span></h1>
+    <p class="motto" data-edit>학급 구호를 여기에 적어 주세요</p>
+    <div class="meta">
+      <span class="today" id="today">오늘</span>
+      <span data-edit>담임 ○○○ 선생님</span>
+      <span data-edit>교실 ○층 ○○호</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="학급 메뉴">
+  <div class="wrap">
+    <a href="#today-sec">오늘의 수업</a>
+    <a href="#notice">공지</a>
+    <a href="#timetable">시간표</a>
+    <a href="#materials">수업 자료</a>
+    <a href="#homework">과제 안내</a>
+    <a href="#photos">학급 사진</a>
+    <a href="#teacher">선생님 도구</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="today-sec">
+    <h2><span class="dot" style="background:var(--yellow)"></span>오늘의 수업</h2>
+    <p class="lead">오늘 배울 내용과 준비물을 한눈에 확인해요.</p>
+    <div class="grid2">
+      <div class="card">
+        <b>오늘 배울 것</b>
+        <ul class="plain">
+          <li><span class="tag">1교시</span><span data-edit>과목 · 학습 주제를 적어 주세요</span></li>
+          <li><span class="tag">2교시</span><span data-edit>과목 · 학습 주제를 적어 주세요</span></li>
+          <li><span class="tag">3교시</span><span data-edit>과목 · 학습 주제를 적어 주세요</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>준비물 · 알림</b>
+        <ul class="plain">
+          <li><span data-edit>내일 준비물을 적어 주세요</span></li>
+          <li><span data-edit>가정통신문 회신 여부를 적어 주세요</span></li>
+          <li><span data-edit>기타 알림을 적어 주세요</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="notice">
+    <h2><span class="dot" style="background:var(--coral)"></span>공지</h2>
+    <p class="lead">학급 공지와 가정통신문 안내를 올려요.</p>
+    <div class="card">
+      <ul class="plain">
+        <li><span class="tag hot">중요</span><span data-edit>첫 공지를 적어 주세요</span><span class="date" data-edit>○/○</span></li>
+        <li><span class="tag">안내</span><span data-edit>공지 내용을 적어 주세요</span><span class="date" data-edit>○/○</span></li>
+        <li><span class="tag">안내</span><span data-edit>공지 내용을 적어 주세요</span><span class="date" data-edit>○/○</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="timetable">
+    <h2><span class="dot" style="background:var(--sky)"></span>시간표</h2>
+    <p class="lead">오늘 요일은 노란색으로 표시돼요. 과목 이름을 눌러 채울 수 있어요(선생님 편집 모드).</p>
+    <div class="card" style="padding:8px">
+      <table class="tt" id="tt">
+        <thead><tr><th>교시</th><th data-day="1">월</th><th data-day="2">화</th><th data-day="3">수</th><th data-day="4">목</th><th data-day="5">금</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="materials">
+    <h2><span class="dot" style="background:#7a9e43"></span>수업 자료</h2>
+    <p class="lead">수업에 쓴 자료와 링크를 모아 둬요.</p>
+    <div class="mat">
+      <div class="item"><b data-edit>자료 제목</b><p data-edit>설명과 링크를 적어 주세요</p></div>
+      <div class="item"><b data-edit>자료 제목</b><p data-edit>설명과 링크를 적어 주세요</p></div>
+      <div class="item"><b data-edit>자료 제목</b><p data-edit>설명과 링크를 적어 주세요</p></div>
+      <div class="item"><b data-edit>자료 제목</b><p data-edit>설명과 링크를 적어 주세요</p></div>
+    </div>
+  </section>
+
+  <section id="homework">
+    <h2><span class="dot" style="background:#9b6bc3"></span>과제 안내</h2>
+    <p class="lead">과제 내용과 마감일을 확인해요.</p>
+    <div class="card">
+      <ul class="plain">
+        <li><span class="dday" data-edit>D-○</span><span data-edit>과제 내용을 적어 주세요</span><span class="date" data-edit>마감 ○/○</span></li>
+        <li><span class="dday" data-edit>D-○</span><span data-edit>과제 내용을 적어 주세요</span><span class="date" data-edit>마감 ○/○</span></li>
+      </ul>
+      <div class="dday-tool">
+        <label for="dday-date">마감일 D-day 계산</label>
+        <input type="date" id="dday-date">
+        <output id="dday-out" aria-live="polite">날짜를 고르면 계산해요</output>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2><span class="dot" style="background:#d18a2d"></span>학급 사진</h2>
+    <p class="lead">학급 활동 사진을 올려요. 공개 주소에서는 학생 얼굴·이름이 드러나는 사진은 올리지 않는 게 안전해요.</p>
+    <div class="photos">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg><span data-edit>사진 설명</span></div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg><span data-edit>사진 설명</span></div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg><span data-edit>사진 설명</span></div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg><span data-edit>사진 설명</span></div>
+    </div>
+  </section>
+
+  <section id="teacher" class="tools">
+    <h2>선생님 도구 — 채우고, GitHub에 올리기</h2>
+    <p>① <b>편집 모드</b>를 켜면 파란 점선 칸을 눌러 바로 고칠 수 있어요.
+       ② 다 채우면 <b>index.html 다운로드</b>로 파일을 받아요.
+       ③ 그 파일을 GitHub 저장소에 올리면 공개 주소가 생겨요. 운영비는 0원이에요.</p>
+    <div class="btns">
+      <button type="button" class="act" id="edit-btn" aria-pressed="false">편집 모드 켜기</button>
+      <button type="button" class="act alt" id="dl-btn">index.html 다운로드</button>
+    </div>
+    <p id="tool-msg" aria-live="polite" style="margin:12px 0 0"></p>
+
+    <details>
+      <summary>GitHub Pages로 공개 주소 만드는 법 (무료)</summary>
+      <ol>
+        <li>GitHub에서 새 저장소(repository)를 만들어요. 이름은 예: <code>class-home</code>, 공개(Public)로 설정해요.</li>
+        <li>위에서 받은 <code>index.html</code> 파일을 저장소에 업로드해요. (Add file → Upload files)</li>
+        <li>저장소의 <b>Settings → Pages</b>에서 Branch를 <code>main</code>, 폴더를 <code>/ (root)</code>로 골라 저장해요.</li>
+        <li>1~2분 뒤 <code>https://daon21papa.github.io/class-home/</code> 같은 주소가 생겨요. 학부모에게는 이 주소나 QR코드로 알려 주면 돼요.</li>
+        <li>내용을 바꿀 때는 이 페이지에서 다시 편집해 받은 파일로 저장소의 <code>index.html</code>을 교체하면 돼요.</li>
+      </ol>
+      <p class="warn">공개 주소는 링크를 아는 누구나 볼 수 있어요. 학생 이름, 얼굴 사진, 연락처 같은 개인정보는 올리지 마세요. 내 도메인(예: 우리학급.kr)을 붙이고 싶어질 때만 연 1~2만 원대 비용이 들어요.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <span data-edit>○○초등학교 ○학년 ○반</span> · GitHub Pages 업로드 준비용 틀 (운영비 0원)
+</footer>
+
+<script>
+(function(){
+  var days=["일","월","화","수","목","금","토"];
+  var now=new Date();
+  document.getElementById("today").textContent =
+    "오늘 " + (now.getMonth()+1) + "월 " + now.getDate() + "일 (" + days[now.getDay()] + ")";
+
+  // 시간표 1~6교시 생성 + 오늘 요일 강조
+  var tbody=document.querySelector("#tt tbody");
+  var todayCol=now.getDay(); // 1=월 ... 5=금
+  for(var p=1;p<=6;p++){
+    var tr=document.createElement("tr");
+    var th=document.createElement("th"); th.textContent=p; tr.appendChild(th);
+    for(var d=1;d<=5;d++){
+      var td=document.createElement("td");
+      td.textContent="·"; td.setAttribute("data-edit","");
+      if(d===todayCol) td.className="is-today";
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  var head=document.querySelector('#tt th[data-day="'+todayCol+'"]');
+  if(head) head.className="is-today";
+
+  // D-day 계산
+  var dateInput=document.getElementById("dday-date");
+  var out=document.getElementById("dday-out");
+  dateInput.addEventListener("change",function(){
+    if(!dateInput.value){ out.textContent="날짜를 고르면 계산해요"; return; }
+    var target=new Date(dateInput.value+"T00:00:00");
+    var base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var diff=Math.round((target-base)/86400000);
+    out.textContent = diff>0 ? "D-"+diff : (diff===0 ? "D-Day (오늘 마감!)" : "D+"+(-diff)+" (지났어요)");
+  });
+
+  // 편집 모드
+  var editBtn=document.getElementById("edit-btn");
+  var msg=document.getElementById("tool-msg");
+  var editing=false;
+  function setEditing(on){
+    editing=on;
+    document.body.classList.toggle("editing",on);
+    editBtn.setAttribute("aria-pressed",on?"true":"false");
+    editBtn.textContent=on?"편집 모드 끄기":"편집 모드 켜기";
+    var els=document.querySelectorAll("[data-edit]");
+    for(var i=0;i<els.length;i++){
+      if(on) els[i].setAttribute("contenteditable","true");
+      else els[i].removeAttribute("contenteditable");
+    }
+    msg.textContent=on?"파란 점선 칸을 눌러 내용을 고쳐 보세요. 다 고치면 index.html을 다운로드하세요.":"";
+  }
+  editBtn.addEventListener("click",function(){ setEditing(!editing); });
+
+  // 편집 내용을 담은 index.html 다운로드 (GitHub 업로드용)
+  document.getElementById("dl-btn").addEventListener("click",function(){
+    var wasEditing=editing;
+    if(wasEditing) setEditing(false);
+    var clone=document.documentElement.cloneNode(true);
+    var m=clone.querySelector("#tool-msg"); if(m) m.textContent="";
+    var html="<!doctype html>\n"+clone.outerHTML;
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="index.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    msg.textContent="index.html을 받았어요. GitHub 저장소에 이 파일을 올리면 공개 주소가 생겨요.";
+  });
+})();
+</script>
+</body>
+</html>
