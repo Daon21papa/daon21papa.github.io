@@ -10,6 +10,7 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 홈 | https://daon21papa.github.io/ | 소개 · 도구 · 칼럼 · 앱 허브 한눈에 보기 |
 | 무설치 도구 | https://daon21papa.github.io/apps/tools/ | 로그인 없이 브라우저에서만 동작하는 5개 도구 |
 | 실무 칼럼 | https://daon21papa.github.io/articles/ | 교직 실무 가이드 6편 |
+| 경제교실 | https://daon21papa.github.io/economics.html | 「함께하는 세심교실」 0~10차시 로드맵과 세심교실 구성하기 앱 |
 | 블로그 아카이브 | https://daon21papa.github.io/blog.html | 네이버 블로그 「다온파파의 행복한 학급 만들기」 공개 글 28편 주제별 정리 |
 | 앱 허브 | https://daon21papa.github.io/#apps | `apps.json`으로 그리는 웹앱 목록 |
 | 소개·보안원칙 | https://daon21papa.github.io/about.html | 운영자 소개 · Zero-DB 원칙 · FAQ |
@@ -40,6 +41,25 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 새 학기 첫 한 달, 초등 교실 디지털 루틴 만들기 | `articles/digital-class-routine.html` | 학급경영 |
 | 공문서·가정통신문 PDF 관리와 투명 서명·도장 실무 팁 | `articles/hwp-pdf-admin-tips.html` | 행정·문서 |
 
+## 경제교실 (`economics.html`) · 세심교실 구성하기 (`apps/sesim-class/`)
+
+한국조세재정연구원(KIPF) **「함께하는 세심교실」 초등 활동지**의 0~10차시 차시 구성과 활동 이름·사례·숫자를 교실에서 바로 쓸 수 있는 웹앱으로 재구성했습니다.
+
+- **경제교실 페이지** (`economics.html`): 세심교실 구성하기 소개, 0~10차시 로드맵(차시별 딥링크 `apps/sesim-class/#step-N`), 실제 수업 후기 4편, 함께 쓰는 도구, 출처 안내
+- **세심교실 구성하기** (`apps/sesim-class/`, 100% 브라우저 실행 · `localStorage` 자동 저장 · JSON 내보내기/불러오기 · 인쇄/PDF):
+  - 0차시 우리 반 국가 만들기 — 나라 이름·화폐 단위·기본 소득·정부 부서 편성
+  - 1차시 마을 속 숨은 공공 시설을 찾아라! — 마을 지도 시설 공공/민간 분류 카드, Q&amp;A, &lt;세금 브이로그&gt; 기획
+  - 2차시 세금 수정 제안서·세심회의 — 세심나라 5대 세법(통행세·소비세·교육세·소득세·화장실세) 유지·수정·폐지 투표, 세종·소인·무출·야미 의견 모으기, 첫 세금 조항, 납부확인증, 세법전 자동 초안
+  - 3차시 정액세 vs 비례세 계산 실험실 — A(연소득 9,500만)·B(500만), 인당 500만 정액세 vs 10% 비례세의 세금·부담률·남은 소득 자동 계산, Equality vs Equity 토론, 우리 반 소득세율·추가 세금(환경 보호세 등)
+  - 4차시 예산 배분 — 부서별 계획 활동과 예산 100% 슬라이더·막대 차트·예산안 발표 표
+  - 5차시 소비세 — 영수증 속 세금, 소비세율 계산기, 입도세·숙박세·항공환경세 퀴즈, 세금제안서(세심 신문고)
+  - 6차시 법인세 — 사업보고서(매출액·재료비·판매비와 관리비)로 이익·법인세·순이익 계산
+  - 7차시 취득세·재산세 — 세금왕 게임 규칙·재산 카드 예시, 취득세율·재산세율·납부주기 계산
+  - 8차시 성실 납세 — 절세 vs 탈세 퀴즈, 도와줘요 세금공무원!, 성실납세 서약서, 우리 반 납부 규칙
+  - 9차시 결산 — 세금이 더 걷힐까? 퀴즈, 세입·세출 계산기와 국고 잔액, 우리 반 세금왕, 결산 성찰 4문항
+  - 10차시 우리 반 세법전 — 0~9차시 내용을 세법전·헌법 요약으로 자동 정리, 인쇄/PDF 저장, 진도 체크리스트
+- **출처**: 한국조세재정연구원(KIPF) 「함께하는 세심교실」 초등 활동지 및 조세교육포털(https://kipf.re.kr/sesim/index.do · https://kipf.re.kr/sesim/Teacher_Board.do), 다온파파의 네이버 블로그 수업 기록(https://blog.naver.com/kithkyh?categoryNo=9). 활동지 원문은 저작물이므로 저장소에 올리지 않습니다.
+
 ## 네이버 블로그 아카이브 (`blog.html`)
 
 네이버 블로그 **[다온파파의 행복한 학급 만들기](https://blog.naver.com/kithkyh)** — “다온파파의 행복한 학급을 만들기 위한 에듀테크를 비롯한 다양한 꿀팁 적응기” — 에 공개된 글을 주제별로 정리한 아카이브입니다.
@@ -59,11 +79,12 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 
 ## 웹앱 목록 (`apps.json`)
 
-현재 카드 8개가 등록되어 있습니다. `apps.json`의 `apps` 배열만 고치면 카드·카테고리 필터·검색·개수가 자동으로 바뀝니다.
+현재 카드 9개가 등록되어 있습니다. `apps.json`의 `apps` 배열만 고치면 카드·카테고리 필터·검색·개수가 자동으로 바뀝니다.
 
 | 앱 | 주소 |
 | --- | --- |
 | 🎓 제101회 금천초 졸업식 업무 안내 및 관리 | https://daon21papa.github.io/geumcheon-graduation-101/ (별도 저장소 [Daon21papa/geumcheon-graduation-101](https://github.com/Daon21papa/geumcheon-graduation-101)) |
+| 🏛️ 세심교실 구성하기 | `apps/sesim-class/` |
 | ✨ AI 수업 프롬프트 스튜디오 | `apps/prompt-studio/` |
 | 📋 학급 행정·관리 데스크 | `apps/class-desk/dashboard.html#efficiency` |
 | 💚 학생 케어 데스크 | `apps/class-desk/dashboard.html#care` |
@@ -111,7 +132,8 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 
 ```
 .
-├── index.html            # 허브 홈 (히어로 · 도구 · 칼럼 · 블로그 · 앱 허브 · Zero-DB 배너)
+├── index.html            # 허브 홈 (히어로 · 도구 · 칼럼 · 블로그 · 경제교실 · 앱 허브 · Zero-DB 배너)
+├── economics.html        # 경제교실 — 「함께하는 세심교실」 0~10차시 로드맵 · 후기 · 출처
 ├── blog.html             # 네이버 블로그 아카이브 (글 28편 · 주제 필터)
 ├── about.html            # 소개·보안원칙 · FAQ
 ├── 404.html              # 없는 페이지 안내
@@ -121,6 +143,7 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 ├── articles/             # 교직 실무 칼럼 6편 + index.html
 ├── apps/
 │   ├── tools/            # 무설치 도구 5개 + tools.css + vendor/qrcode.min.js
+│   ├── sesim-class/      # 세심교실 구성하기 (경제교실 · 0~10차시 교실용 웹앱)
 │   ├── prompt-studio/    # AI 수업 프롬프트 스튜디오
 │   ├── research-log/     # 연수·연구 기록장
 │   ├── class-desk/       # 다온파파의 학급경영 (Teacher's Desk)
