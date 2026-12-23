@@ -181,6 +181,7 @@ code {
         position: sticky; top: var(--header-h); z-index: 40;
         background: var(--bg); padding-top: 10px;
         border-bottom: 1px solid var(--border); margin-bottom: 14px;
+        flex-wrap: wrap; overflow-x: visible;
     }
 }
 .step-tab {
