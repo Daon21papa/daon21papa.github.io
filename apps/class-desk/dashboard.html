@@ -32,6 +32,14 @@
                 <li><a href="#culture" class="nav-item"><i data-lucide="palette"></i> 학급 문화</a></li>
             </ul>
 
+            
+            <div class="backup-box" style="margin:16px;padding:12px;border:1px solid rgba(127,127,127,.35);border-radius:12px">
+                <strong>기록 백업</strong>
+                <p style="margin:6px 0;font-size:13px;opacity:.8">모든 기록은 이 브라우저에만 저장됩니다. 파일로 백업해 두세요.</p>
+                <button id="backup-export" type="button">백업 파일 받기</button>
+                <button id="backup-import" type="button">백업 복원하기</button>
+                <input id="backup-file" type="file" accept="application/json,.json" hidden>
+            </div>
             <div class="user-profile">
                 <div class="avatar">T</div>
                 <div class="info">
@@ -64,6 +72,34 @@
         window.addEventListener('DOMContentLoaded', () => {
             if(window.lucide) lucide.createIcons();
         });
+    </script>
+
+    <script>
+    (function(){
+      var KEYS=['currentUser','studentList','emotionLogs','classDeskLunchSchool'];
+      document.getElementById('backup-export').addEventListener('click',function(){
+        var data={app:'teachers-desk',version:1,exportedAt:new Date().toISOString(),items:{}};
+        KEYS.forEach(function(k){var v=localStorage.getItem(k); if(v!==null) data.items[k]=v;});
+        var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+        var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+        a.download='teachers-desk-backup-'+new Date().toISOString().slice(0,10)+'.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+      });
+      var file=document.getElementById('backup-file');
+      document.getElementById('backup-import').addEventListener('click',function(){file.click();});
+      file.addEventListener('change',function(){
+        var f=file.files[0]; if(!f) return;
+        f.text().then(function(t){
+          var data; try{data=JSON.parse(t);}catch(e){alert('백업 파일을 읽을 수 없습니다.');return;}
+          if(!data||data.app!=='teachers-desk'||!data.items){alert('티처스 데스크 백업 파일이 아닙니다.');return;}
+          if(!confirm('지금 기록을 백업 파일 내용으로 덮어쓸까요?')) return;
+          KEYS.forEach(function(k){ if(k in data.items) localStorage.setItem(k,data.items[k]); });
+          alert('복원했습니다. 새로고침합니다.'); location.reload();
+        });
+        file.value='';
+      });
+    })();
     </script>
 </body>
 </html>
