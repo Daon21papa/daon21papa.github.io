@@ -8,7 +8,7 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 페이지 | 주소 | 내용 |
 | --- | --- | --- |
 | 홈 | https://daon21papa.github.io/ | 소개 · 도구 · 칼럼 · 앱 허브 한눈에 보기 |
-| 무설치 도구 | https://daon21papa.github.io/apps/tools/ | 로그인 없이 브라우저에서만 동작하는 5개 도구 |
+| 무설치 도구 | https://daon21papa.github.io/apps/tools/ | 로그인 없이 브라우저에서만 동작하는 7개 도구 |
 | 실무 칼럼 | https://daon21papa.github.io/articles/ | 교직 실무 가이드 6편 |
 | 경제교실 | https://daon21papa.github.io/economics.html | 「함께하는 세심교실」 0~10차시 로드맵과 세심교실 구성하기 앱 |
 | 블로그 아카이브 | https://daon21papa.github.io/blog.html | 네이버 블로그 「다온파파의 행복한 학급 만들기」 공개 글 28편 주제별 정리 |
@@ -26,6 +26,8 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 | 수업용 QR 코드 생성기 | `apps/tools/qr-maker.html` | URL·문구 → QR 즉시 생성, 크기·오류 정정·여백 조절, PNG 다운로드 (오프라인 동작) |
 | 학급 자리 배치 & 랜덤 추첨기 | `apps/tools/seat-random.html` | 명렬 붙여넣기, 행·열 설정, 자리 섞기, 발표자 랜덤 추첨, 제외 옵션, 좌석표 인쇄·복사 |
 | 투명 도장 & 자필 서명 PNG | `apps/tools/stamp-sign.html` | 성명으로 원형·사각·타원 도장 생성, 마우스·터치 서명, 투명 배경 PNG 다운로드 |
+| 반편성 프로그램 | `apps/tools/class-assign.html` | 명단 붙여넣기·표 입력, 분리/함께 쌍(모순 검사), 배려 유형·성별·수준·전년도 겹침 분산, 특수학생 정원 감축, 고정(📌), 가명 보기, 게시용/내부 협의용 인쇄, 게시용/내부용 복사·CSV·JSON 백업 |
+| 새 학급 홈페이지 | `class-home.html` | 공지·시간표·수업 자료·과제 안내를 한곳에 모은 새 학급 홈페이지 틀 |
 
 - QR 인코딩은 자체 호스팅한 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)(MIT, `apps/tools/vendor/qrcode.min.js`)를 사용합니다.
 - 명렬·타이머 설정 등 편의 값은 이 브라우저의 `localStorage`에만 저장됩니다.
@@ -142,7 +144,7 @@ GitHub Pages로 배포하며 주소는 **https://daon21papa.github.io/** 입니�
 ├── apps.json             # ★ 앱 목록
 ├── articles/             # 교직 실무 칼럼 6편 + index.html
 ├── apps/
-│   ├── tools/            # 무설치 도구 5개 + tools.css + vendor/qrcode.min.js
+│   ├── tools/            # 무설치 도구 7개 + tools.css + vendor/qrcode.min.js
 │   ├── sesim-class/      # 세심교실 구성하기 (경제교실 · 0~10차시 교실용 웹앱)
 │   ├── prompt-studio/    # AI 수업 프롬프트 스튜디오
 │   ├── research-log/     # 연수·연구 기록장
