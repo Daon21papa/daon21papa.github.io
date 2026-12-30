@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="앱 허브">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="680" cy="70" r="150" fill="#ffffff" opacity="0.14"/><circle cx="730" cy="390" r="110" fill="#ffffff" opacity="0.10"/>
+<circle cx="130" cy="150" r="72" fill="#ffffff" opacity="0.92"/>
+<text x="130" y="178" font-size="72" font-weight="800" text-anchor="middle" fill="#1d4ed8" font-family="Pretendard, sans-serif">앱</text>
+<text x="60" y="305" font-size="58" font-weight="800" fill="#ffffff" font-family="Pretendard, sans-serif">앱 허브</text>
+<text x="62" y="355" font-size="30" fill="#ffffff" opacity="0.92" font-family="Pretendard, sans-serif">수업·학급 운영 웹앱 모음</text>
+<text x="62" y="410" font-size="22" font-weight="700" fill="#ffffff" opacity="0.75" font-family="Pretendard, sans-serif">다온파파 허브</text>
+</svg>
