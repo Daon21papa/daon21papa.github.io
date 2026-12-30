@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>앱 허브 · 다온파파 허브</title>
+    <meta name="description" content="현직 초등교사 다온파파가 직접 만들고 나누는 교직 실무 칼럼, 로그인 없이 바로 쓰는 브라우저 도구, AI융합교육 웹앱 허브, 세심교실과 에듀테크 수업을 기록한 네이버 블로그 아카이브입니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <meta property="og:title" content="앱 허브 · 다온파파 허브">
+    <meta property="og:description" content="교직 실무 칼럼 · 무설치 브라우저 도구 · AI융합교육 웹앱 허브">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css?v=20261223b">
+    <script>
+        // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 막습니다.
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { /* 저장소를 쓸 수 없으면 기본값 유지 */ }
+        })();
+    </script>
+<link rel="stylesheet" href="assets/hub-infographic.css">
+<style>
+.menu-home{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+.menu-home h1{font-size:clamp(28px,5vw,44px);margin:8px 0}
+.news{border:2px solid #f472b6;background:rgba(244,114,182,.08);border-radius:20px;padding:20px;margin:24px 0}
+.news h2{margin:0 0 8px}.news .date{opacity:.7;font-size:14px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.menu-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,127,.25);border-radius:20px;overflow:hidden;background:var(--card,#fff)}
+.menu-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.menu-card div{padding:16px}.menu-card h2{margin:0 0 6px;font-size:22px}.menu-card p{margin:0;opacity:.8}
+.thumb-banner{max-width:1120px;margin:20px auto 0;padding:0 20px}
+.thumb-banner img{width:100%;aspect-ratio:16/5;object-fit:cover;border-radius:20px;display:block}
+</style>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="index.html">홈</a>
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="worksheets.html">학습자료</a>
+                <a href="economics.html">경제교실</a>
+                <a href="apps.html" class="is-active" aria-current="page">앱 허브</a>
+                <a href="blog.html">블로그</a>
+                <a href="about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main"><div class="thumb-banner"><img src="assets/thumbs/apps.svg" alt="앱 허브 소개 썸네일"></div><!-- 4. 만든 웹앱 허브 -->
+        <section class="section" id="apps" aria-labelledby="apps-title">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Web app hub</p>
+                    <h2 class="section__title" id="apps-title">만든 웹앱 허브</h2>
+                    <p class="section__desc">수업·학급·연구에 쓰는 웹앱을 한곳에 모았습니다. 카테고리로 고르거나 이름·기능으로 찾아 바로 여세요.</p>
+                </div>
+                <p class="apps-count">총 <strong id="apps-total">9</strong>개 앱 · 최신 업데이트 <time id="updated">–</time></p>
+            </div>
+
+            <div class="apps-toolbar">
+                <label class="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                    <input type="search" id="search-input" placeholder="앱 이름이나 기능으로 찾기 (예: 출결, 프롬프트, 졸업식)" autocomplete="off" aria-label="웹앱 검색">
+                    <kbd>/</kbd>
+                </label>
+            </div>
+
+            <div class="chips" id="chips" role="group" aria-label="앱 카테고리 필터"></div>
+
+            <div class="app-grid" id="grid" aria-live="polite"></div>
+
+            <p class="empty" id="empty" hidden>
+                🔍 찾는 앱이 없습니다. 다른 낱말로 검색해 보세요.
+            </p>
+
+            <p class="load-error" id="load-error" hidden>
+                앱 목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.
+            </p>
+        </section>
+
+        </main>
+<footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 현직 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="apps/tools/index.html">무설치 도구</a>
+                <a href="articles/index.html">실무 칼럼</a>
+                <a href="worksheets.html">학습자료</a>
+                <a href="economics.html">경제교실</a>
+                <a href="apps.html">앱 허브</a>
+                <a href="blog.html">블로그</a>
+                <a href="about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js?v=23769e4"></script>
+</body>
+</html>
