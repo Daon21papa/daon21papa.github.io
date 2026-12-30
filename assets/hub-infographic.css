@@ -1,0 +1,19 @@
+/* 허브 공통 인포그래픽 블록: 각 페이지 제목 아래·본문 앞에 삽입 */
+.hub-infographic{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;margin:24px 0;padding:20px;border:1px solid #e2e8f0;border-radius:16px;background:linear-gradient(180deg,#f8fafc,#fff)}
+.hub-infographic .ig-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;text-transform:uppercase}
+.hub-infographic .ig-title{margin:6px 0 4px;font-size:22px;line-height:1.35;color:#0f172a}
+.hub-infographic .ig-lead{margin:0 0 16px;color:#475569;font-size:15px}
+.hub-infographic .ig-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hub-infographic .ig-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+.hub-infographic .ig-num{font-size:26px;font-weight:800;color:#2563eb;line-height:1}
+.hub-infographic .ig-card h3{margin:8px 0 4px;font-size:15px;color:#0f172a}
+.hub-infographic .ig-card p{margin:0;font-size:13px;color:#64748b;line-height:1.5}
+.hub-infographic .ig-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:#334155}
+.hub-infographic .ig-flow b{background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:5px 12px}
+.hub-infographic .ig-flow span{color:#94a3b8}
+.hub-download{margin:16px 0;padding:16px 20px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc}
+.hub-download h2{margin:0 0 6px;font-size:17px;color:#0f172a}
+.hub-download p{margin:0 0 12px;font-size:13px;color:#64748b}
+.hub-download button{margin:0 8px 8px 0;padding:9px 16px;border:1px solid #2563eb;border-radius:999px;background:#2563eb;color:#fff;font-size:14px;cursor:pointer}
+.hub-download button:hover{background:#1d4ed8}
+@media print{.hub-infographic{break-inside:avoid}.hub-download{display:none}}
