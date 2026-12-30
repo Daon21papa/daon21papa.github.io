@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교에서의 안전한 생성형 AI 활용 가이드 핵심 정리 · 다온파파 허브</title>
+    <meta name="description" content="교육부·과학기술정보통신부 「학교에서의 안전한 생성형 AI 활용 가이드」 3종(초등학생용·중고등학생용·교사용)의 핵심: 3대 원칙, 개인정보 입력 금지, 수업·수행평가 활용 기준, 문제 대응 절차를 정리했습니다.">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>다</text></svg>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../style.css?v=20261223b">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('hub-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            } catch (e) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html" aria-label="다온파파 허브 홈">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <span class="brand__text">
+                    <strong>다온파파 허브</strong>
+                    <small>교실에 Google과 AI를 더하는 교사 노트</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+                <a href="../index.html">홈</a>
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html" class="is-active" aria-current="page">실무 칼럼</a>
+                <a href="../economics.html">경제교실</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../blog.html">블로그</a>
+                <a href="../about.html">소개·보안원칙</a>
+            </nav>
+            <div class="site-header__actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+                </button>
+                <a class="gh-link" href="https://github.com/Daon21papa" target="_blank" rel="noopener" aria-label="GitHub @Daon21papa (새 창)">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="tool-head__badges" style="margin:0 0 8px">
+                    <span class="badge badge--teal">AI·수업</span>
+                    <span class="badge badge--new">NEW</span>
+                </div>
+                <h1>학교에서의 안전한 생성형 AI 활용 가이드 핵심 정리</h1>
+                <p class="lead">교육부와 과학기술정보통신부가 2026년 12월 30일 펴낸 가이드 3종(초등학생용 43쪽·중·고등학생용 40쪽·교사용 52쪽)은 “AI를 쓸 것인가”보다 “언제, 어떻게, 어디까지 쓸 것인가”를 묻습니다. 초등교실과 정보부 업무에 바로 닿는 핵심을 정리했습니다.</p>
+                <div class="article-card__meta" style="margin-top:12px">
+                    <span>다온파파 · 현직 초등교사</span><span class="dot" aria-hidden="true">·</span>
+                    <span>2026.12.30</span><span class="dot" aria-hidden="true">·</span>
+                    <span>약 8분</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="article-layout">
+            <article class="article-body">
+                <p>생성형 AI는 수업자료를 만들고 학습을 지원하고 평가를 돕는 데 쓸 수 있지만, 결과가 부정확하거나 편향될 수 있고 개인정보·저작권 침해와 과의존·오남용 위험이 따릅니다. 그래서 이 가이드는 활용 여부를 일률적으로 정하지 않습니다. <strong>언제, 어떻게, 어디까지 활용할지는 교육목표와 학생의 성장에 비추어 교사가 정하고, 수업과 평가의 최종 판단은 교사가 합니다.</strong> 활용하지 않기로 하는 것도 교사의 정당한 전문적 판단입니다.</p>
+
+                <div class="callout callout--warn">
+                    <span class="callout__icon" aria-hidden="true">⚠️</span>
+                    <div>
+                        <p><strong>먼저 기억할 것</strong> — 법령과 교육부·시도교육청 지침, 학교 규정이 먼저 적용되고, 이 가이드는 판단할 때 참고하는 예시 기준입니다. 영향이 크고 되돌리기 어려운 활용(평가, 개인정보 처리, 학생에 관한 중요 판단)일수록 더 엄격하게 확인합니다.</p>
+                    </div>
+                </div>
+
+                <h2 id="s1"><span class="num">1</span>3대 원칙: 인간 중심성·공공선·신뢰성</h2>
+                <p>교사용과 학생용 가이드는 같은 3대 원칙을 공통 기준으로 삼습니다. 교사용은 교사의 판단과 지도 기준을, 학생용은 같은 원칙을 학생이 실천할 행동으로 풀어 안내합니다.</p>
+                <ol>
+                    <li><strong>인간 중심성</strong> — 판단의 주체는 교사와 학생입니다. 학생이 AI를 쓰기 전에 스스로 생각을 정리하고 직접 수행하는 과정을 수업에 넣고, 결과의 사실·출처·관점은 학생이 직접 확인합니다.</li>
+                    <li><strong>교육공동체의 공공선</strong> — 성별·지역·장애·문화·가정환경·접근 조건과 관계없이 공정한 기회를 보장합니다. 편향·과의존·오남용을 살피고, 도움받은 범위를 결과물에 밝히게 합니다.</li>
+                    <li><strong>교육용 인공지능의 신뢰성</strong> — 작동 방식과 한계를 이해하고 결과는 교과서·공식 자료로 검증합니다. 식별정보와 민감정보는 허용 범위 안에서만 다루고, 저작권·초상권을 확인합니다.</li>
+                </ol>
+
+                <h2 id="s2"><span class="num">2</span>도입 전에 확인할 것</h2>
+                <p>서비스와 계정은 학교·교육청이 먼저 확인합니다. 최소 이용 연령, 개인 계정 가입 가능 여부, 보호자 허락 요건, 학교 관리 계정 조건은 서비스마다 다르며, ‘교육용’이라고 안내된 서비스라도 안전하다고 단정할 수 없습니다. 만 14세 미만 학생의 개인정보를 처리할 때는 법정대리인 동의가 필요하고, 학습데이터 활용 거부(옵트아웃)와 대화 기록 저장·삭제, 외부 서비스 연동 권한 설정도 학교·교육청이 확인해 안내합니다.</p>
+                <ul>
+                    <li><strong>직접 만든 프로그램</strong> — 교사가 개발한 프로그램이나 외부 API를 연결한 서비스를 학생에게 제공하려면 학습지원 소프트웨어 선정 절차(학교운영위원회 심의) 해당 여부를 먼저 확인합니다.</li>
+                    <li><strong>접근성</strong> — 장애·언어·기기·네트워크 여건으로 참여가 어려운 학생을 위한 지원과 대체 활동을 학교가 마련합니다.</li>
+                    <li><strong>공용기기</strong> — 사용 후 로그아웃하고, 쓰지 않는 외부 연동 권한은 해제합니다.</li>
+                </ul>
+
+                <h2 id="s3"><span class="num">3</span>개인정보는 빼고 입력하기</h2>
+                <p>외부 생성형 AI 서비스에는 개인정보를 빼고 입력하는 것이 원칙입니다. 이름을 ‘학생 A’로 바꿔도 학교·학년·반·가족관계·구체적 사건이 함께 드러나면 누구인지 알 수 있으므로, AI의 도움이 필요하면 특정 개인을 알아볼 수 없게 상황을 일반화해 따로 작성합니다.</p>
+                <ul>
+                    <li><strong>빼야 할 정보</strong> — 이름·학번·출석번호, 연락처·주소·이메일, 얼굴 사진·음성·영상, 보호자 정보와 가족관계, 계정 아이디·기기 식별번호, 건강정보 등 민감정보, 상담기록·성적·평가자료·진로 자료.</li>
+                    <li><strong>피해야 할 입력</strong> — 상담기록 정리, 이름과 수행평가 결과로 학생별 피드백 작성, 학생 사진 표정 분석. 대신 일반적인 지도 방법과 피드백 예시만 묻고, 학생별 최종 피드백은 교사가 관찰 사실과 성취기준으로 직접 작성합니다.</li>
+                    <li><strong>저작권</strong> — 수업 목적 이용이 가능할 수 있어도 타인 저작물 원본을 외부 AI에 입력하면 서버 저장·학습에 쓰일 수 있습니다. 홈페이지 게시·SNS 공개·공모전 제출은 별도로 이용 조건과 출처 표시를 확인합니다.</li>
+                </ul>
+
+                <h2 id="s4"><span class="num">4</span>수업 활용 수준 3단계</h2>
+                <p>‘학생이 AI를 사용한다’는 말은 여러 상황을 함께 아우릅니다. 서비스 특성과 수업 목적, 학생의 발달 단계를 고려해 수준을 정하고, 한 차시 안에서도 활동에 따라 달리 적용할 수 있습니다.</p>
+                <ol>
+                    <li><strong>교사 단독</strong> — 교사가 자료·발문·예시·평가문항 초안을 만들어 검토한 뒤 제공합니다. 초등 전 학년, 이용 연령을 충족하지 못하는 경우에 주로 적용됩니다.</li>
+                    <li><strong>교사 매개</strong> — 교사가 화면을 조작하고 학생은 질문 만들기, 답변 비교, 오류 찾기, 수정 제안처럼 검증 중심 활동에 참여합니다.</li>
+                    <li><strong>학생 직접 활용</strong> — 학교가 허용하고 연령·동의 절차를 충족한 환경에서만 사용하며, ‘자기 생각 → AI 도움 → 검증 → 수정’ 과정을 기록하게 합니다.</li>
+                </ol>
+                <p>초등학교는 주도적인 사고와 학습이 어려울 수 있어 교사 시연이나 실물 학습지 같은 대체활동을 우선 고려하고, 교육적 필요가 있을 때 창작·학습용 AI 위주로 활용합니다. 가능·조건부·제한의 기준은 성취기준과 관련된 핵심 활동을 AI가 대신하는지 여부입니다. 아이디어 확장과 표현 점검은 가능, 요약·번역·초안 검토는 핵심 활동을 먼저 수행하고 활용 사실을 표기할 때 조건부 가능, 결과물 그대로 제출과 자료 조작, 개인정보 입력은 제한됩니다.</p>
+
+                <h2 id="s5"><span class="num">5</span>수행평가에서는 핵심 수행을 학생이 직접</h2>
+                <p>평가 결과는 학생 성취의 근거이므로 편의성보다 타당성과 공정성을 먼저 봅니다. AI를 사용하더라도 교사가 학생의 실제 성취를 확인할 수 있어야 하고, 활용 단계와 범위를 명확히 구분해 과제를 내기 전에 미리 안내합니다.</p>
+                <ul>
+                    <li><strong>사전 안내</strong> — 학기 초 공통 안내와 개별 수행평가 직전 안내로 나누어, 허용 단계·도구, 학생이 직접 수행할 핵심 영역, AI 활용 표기 방법, 추가 확인 여부, 개인정보 보호를 알립니다. 학생·학부모 안내문 예시도 수록돼 있습니다.</li>
+                    <li><strong>활용 표기</strong> — 사용한 도구, 입력한 질문, 결과물에 반영한 방식을 적게 하고, 필요하면 수행 과정을 직접 설명하게 합니다.</li>
+                    <li><strong>교사 활용</strong> — 문항·채점 기준 초안, 답안 분류, 피드백 정리에 쓸 수 있으나 성취기준 적합성을 교사가 확인해 확정합니다. 채점 보조로 써도 최종 판단은 교사가 하고, 평가 결과를 교사 자신의 판단으로 설명할 수 있어야 합니다.</li>
+                </ul>
+
+                <h2 id="s6"><span class="num">6</span>대상별 안내와 문제 대응</h2>
+                <p>초등학생용은 만화와 친구들 이야기로 구성됐습니다. 큰 약속은 <strong>먼저 스스로 생각하기 → 결과가 맞는지 살펴보기 → 무엇을 쓸지 내가 정하기</strong>이고, 이름표가 보이는 사진 업로드, 친구 얼굴 장난 합성, AI에게만 속마음을 털어놓는 과의존, 틀린 내용과 편향, 도움받은 부분 숨기기 같은 사례를 다룹니다. 도움을 받았다면 사용한 AI 이름, 입력한 질문, 어떻게 썼는지를 적어 밝히는 방법도 안내합니다.</p>
+                <p>중·고등학생용은 인간 주도성, 개인정보·데이터 관리, 비판적 검증, 정직하고 투명한 사용, 저작권·초상권 존중, 다양성 존중과 안전의 6가지 실천 목표와 교과별 활용사례를 제시합니다.</p>
+                <p>문제가 생기면 초등학생은 <strong>멈추기 → 즉시 알리기 → 함께 해결하기</strong>, 중·고등학생은 여기에 기록하기가 더해집니다. 교사는 상황 인지·위험 분리, 상황 기록, 학교 보고, 도움 기관 연계 순으로 대응하되 학교폭력·개인정보 등 기존 매뉴얼과 담당 절차를 먼저 따릅니다. 성적인 허위영상물은 저장·전송하지 말고 화면을 닫고 알리는 것이 원칙입니다.</p>
+
+                <h2 id="s7"><span class="num">7</span>원문과 출처</h2>
+                <ul>
+                    <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795747" target="_blank" rel="noopener">대한민국 정책브리핑 보도자료</a> — 초등학생용·중·고등학생용·교사용 가이드 PDF와 마크다운 첨부파일을 내려받을 수 있습니다.</li>
+                    <li>가이드는 교육부·과학기술정보통신부·한국과학창의재단·에듀넷·에듀집 누리집에 게시되고, 시도교육청에는 전자파일로 배포됩니다. 공공누리 제1유형(출처표시) 자료입니다.</li>
+                </ul>
+                <p>이 가이드의 핵심은 AI를 막는 것도, 무조건 쓰는 것도 아닙니다. 학생이 먼저 생각하고 검증하며, 교사가 최종 판단을 내리는 구조를 수업과 평가에 설계하는 일입니다.</p>
+            </article>
+        </div>
+</main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">다</span>
+                <p>
+                    <strong>다온파파 · 현직 초등교사 · AI융합교육</strong>
+                    교실에 Google과 AI를 더하는 실무 노트
+                </p>
+            </div>
+            <nav class="site-footer__links" aria-label="바닥글 메뉴">
+                <a href="../apps/tools/index.html">무설치 도구</a>
+                <a href="index.html">실무 칼럼</a>
+                <a href="../economics.html">경제교실</a>
+                <a href="../index.html#apps">앱 허브</a>
+                <a href="../blog.html">블로그</a>
+                <a href="../about.html">소개·보안원칙</a>
+                <a href="https://github.com/Daon21papa" target="_blank" rel="noopener">GitHub @Daon21papa</a>
+                <span>© <span id="year">2026</span> 다온파파</span>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js?v=23769e4"></script>
+</body>
+</html>
