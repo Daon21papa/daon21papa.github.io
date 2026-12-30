@@ -113,10 +113,24 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   .print-head p{margin:0;font-size:12px;color:#4b5563}
 }
 </style>
+<link rel="stylesheet" href="../../assets/hub-infographic.css">
 </head>
 <body class="print-public">
 <header><div class="wrap">
 <h1>🏫 반편성 프로그램</h1>
+<section class="hub-infographic" aria-label="핵심 요약 인포그래픽">
+  <div class="ig-kicker">한눈에 보기</div>
+  <h2 class="ig-title">반편성 프로그램</h2>
+  <p class="ig-lead">인원·성별·수준 균형과 분리·함께 조건으로 반을 나눕니다.</p>
+  <div class="ig-cards">
+    <div class="ig-card"><div class="ig-num">입력</div><h3>자료 넣기</h3><p>필요한 내용만 입력</p></div>
+    <div class="ig-card"><div class="ig-num">브라우저</div><h3>기기 안에서 처리</h3><p>서버로 보내지 않고 이 기기에서 계산</p></div>
+    <div class="ig-card"><div class="ig-num">결과</div><h3>바로 사용</h3><p>복사·인쇄·저장으로 수업에 사용</p></div>
+    <div class="ig-card"><div class="ig-num">0</div><h3>서버 저장</h3><p>학생 정보는 서버에 저장하지 않음</p></div>
+  </div>
+  <div class="ig-flow"><b>입력</b><span>→</span><b>처리</b><span>→</span><b>결과</b></div>
+</section>
+
 <p>인원 · 성별 · 수준 · 배려 유형 · 전년도 겹침까지 자동으로 맞춰 주는 초등학교 반편성 도구 (수정판)</p>
 </div></header>
 <main>
@@ -238,6 +252,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 </div>
 <div class="privacy">🔒 <b>개인정보 보호 안내</b> — 이 프로그램은 서버로 어떤 정보도 전송하지 않으며(외부 전송 0), 인터넷 없이 동작합니다. 입력한 명단은 선택한 방식(브라우저 보관 또는 탭 닫을 때 자동 삭제)으로 이 기기의 저장소에만 저장됩니다. ‘전체 지우기’를 누르면 localStorage의 classAssignV1·classAssignV2와 sessionStorage의 classAssignV2가 모두 삭제됩니다. 공용 PC에서는 ‘탭 닫을 때 자동 삭제’와 ‘가명/번호 보기’를 권장합니다. 게시용 인쇄·내보내기에는 이름·번호만 포함되므로, 성별·수준·배려·비고가 담긴 내부용 자료는 외부에 게시하지 마세요.</div>
 <div class="notice" style="margin-top:10px">💡 자동 편성 결과는 참고안입니다. 학급 운영 사정은 담임·학년 협의로 최종 확인해 주세요. 분리·함께 제약이 너무 많으면 일부 제약이 지켜지지 않을 수 있으며, 그 경우 결과 화면에 위반 건수가 표시되고 해당 학생 카드에 빨간 표시가 붙습니다.</div>
+</section>
+<section class="hub-download" aria-label="자료 다운로드">
+  <h2>오프라인 사용본 다운로드</h2>
+  <p>인터넷 없이 쓰는 반편성 프로그램 단일 파일입니다. 암호를 입력하면 내려받을 수 있습니다.</p>
+  <button data-hub-download="../../downloads/class-assign.html.enc" data-filename="class-assign.html">반편성 프로그램 HTML</button>
 </section>
 </main>
 <footer>다온파파 도구 · 반편성 프로그램 수정판 — 브라우저에서만 동작합니다 (외부 전송 0)</footer>
@@ -1536,5 +1555,6 @@ document.addEventListener('keydown', function(e){
   }
 });
 </script>
+<script src="../../assets/hub-download.js"></script>
 </body>
 </html>
