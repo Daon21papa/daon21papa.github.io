@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공문 업무 정리 | 다온파파 도구</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent2:#0ea5e9;--ok:#059669;--warn:#d97706;--bad:#dc2626;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;padding:28px 20px 22px}
+header .wrap,main{max-width:1180px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:28px}
+header p{margin:0;opacity:.92;font-size:14px}
+main{padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+button:hover{border-color:#cbd5e1;background:#f8fafc}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.primary:hover{background:#1d4ed8}
+button.danger{color:var(--bad)}
+button.small{padding:4px 10px;font-size:12px;border-radius:8px}
+button.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+input,select,textarea{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:130px;resize:vertical}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+td select{border:none;padding:3px;background:transparent;max-width:170px}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:#e0e7ff;color:#3730a3;white-space:nowrap}
+.badge.need{background:#fef3c7;color:#92400e}
+.badge.repeat{background:#d1fae5;color:#065f46}
+.privacy{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;font-size:13px;color:#065f46}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:13px;color:#92400e}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+.hidden{display:none}
+.score{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.score .item{flex:1;min-width:130px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.score .v{font-size:24px;font-weight:800}
+.score .k{font-size:12px;color:var(--muted)}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.bar-track{background:#eef2f7;border-radius:999px;height:14px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;min-width:2px}
+.monthgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.monthbox{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:#fff}
+.monthbox h3{margin:0 0 4px;font-size:16px}
+.monthbox .cnt{color:var(--muted);font-size:12px;margin-bottom:8px}
+.monthbox ul{margin:0;padding-left:17px;font-size:13px}
+.monthbox li{margin:4px 0}
+.catlist details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fbfcfe}
+.catlist summary{cursor:pointer;font-weight:700;font-size:14px}
+.catlist textarea{min-height:56px;margin-top:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.printonly{display:none}
+@media print{
+  header,.noprint,#resultCard{display:none!important}
+  body{background:#fff} main{padding:0}
+  .card{border:none;box-shadow:none;padding:0;margin:0}
+  .printonly{display:block}
+  .monthgrid{grid-template-columns:repeat(2,1fr)}
+  .monthbox{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🗂️ 공문 업무 정리</h1>
+<p>공문 목록을 붙여넣으면 업무별·월별 할 일로 자동 분류해 인수인계 자료로 만들어 드립니다</p>
+</div></header>
+<main>
+
+<section class="card noprint">
+<h2>1. 공문 목록 붙여넣기</h2>
+<p class="desc">K-에듀파인 공문 목록을 복사해 붙여넣으세요. <b>날짜 · 제목 · 발신기관 · 담당</b> 열이 있는 엑셀 표(TSV/CSV)도 되고, 한 줄에 하나씩 <b>2026-03-04 공문 제목</b>처럼 적어도 됩니다. 날짜와 제목은 자동으로 인식하고, 머리글 행은 건너뜁니다. 이 도구는 에듀파인에 직접 접속하지 않습니다.</p>
+<textarea id="paste" placeholder="예)
+2026-03-04	2026학년도 신학기 4세대 나이스 교직원 사용자 등록 및 권한 정비 안내	전라남도교육청
+2026-03-10	학생용 스마트기기 보급 및 학급별 대여·관리 계획 안내
+2026. 4. 15. 사이버보안 진단의 날 운영 및 PC 내 개인정보 점검 결과 제출"></textarea>
+<div class="row" style="margin-top:10px">
+<button class="primary" id="btnParse">붙여넣은 목록 분류하기</button>
+<button id="btnSample">체험용 샘플 56건 넣기</button>
+<button id="btnClear" class="danger">전체 지우기</button>
+<label><input type="checkbox" id="appendMode"> 기존 목록에 이어 붙이기</label>
+</div>
+<div class="msg" id="msg"></div>
+<div class="privacy" style="margin-top:10px">🔒 입력한 공문 목록은 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 공문 제목에 학생 이름 등 개인정보가 있으면 붙여넣기 전에 지워 주세요.</div>
+</section>
+
+<section class="card noprint" id="statsCard">
+<h2>2. 한눈에 보기</h2>
+<p class="desc">분류 결과 통계입니다. ‘확인필요’는 키워드가 걸리지 않아 직접 분류가 필요한 공문입니다.</p>
+<div class="score" id="score"></div>
+<div class="bars">
+<div><h3 style="margin:0 0 6px;font-size:14px">업무별 건수</h3><div id="catBars"></div></div>
+<div><h3 style="margin:0 0 6px;font-size:14px">월별 건수 (학년도 3월→2월)</h3><div id="monthBars"></div></div>
+</div>
+</section>
+
+<section class="card noprint">
+<h2>3. 분류 규칙 다듬기</h2>
+<p class="desc">업무 분류와 키워드를 학교 실정에 맞게 고칠 수 있습니다. 키워드는 쉼표로 구분하고, 제목에 키워드가 많이 걸린 분류로 자동 배정됩니다. 고친 뒤 ‘다시 분류’를 누르세요. 직접 바꾼 분류는 다시 분류해도 유지됩니다.</p>
+<div class="catlist" id="catList"></div>
+<div class="row">
+<input id="newCatName" placeholder="새 분류 이름 (예: 드론·로봇교육)" style="flex:1;min-width:200px">
+<input id="newCatKw" placeholder="키워드 (쉼표 구분)" style="flex:2;min-width:220px">
+<button id="btnAddCat">분류 추가</button>
+<button class="primary" id="btnReclassify">다시 분류</button>
+<button id="btnResetCat">기본 분류로 되돌리기</button>
+</div>
+</section>
+
+<section class="card" id="resultCard">
+<h2 class="noprint">4. 정리 결과</h2>
+<p class="desc noprint">보기 방식을 고르고 검색·필터로 좁혀 보세요. 분류 칸에서 직접 바꾸면 그 공문은 수동 분류로 고정됩니다. ‘반복’ 표시는 매년 비슷한 시기에 돌아오는 업무로 추정되는 공문입니다.</p>
+<div class="row noprint" style="margin-bottom:10px">
+<button class="tab active" data-view="month">월별 보기</button>
+<button class="tab" data-view="cat">업무별 보기</button>
+<button class="tab" data-view="list">전체 목록</button>
+<input id="search" placeholder="제목·발신 검색" style="flex:1;min-width:160px">
+<select id="filterCat"><option value="">모든 업무</option></select>
+<select id="filterMonth"><option value="">모든 월</option></select>
+<label><input type="checkbox" id="onlyNeed"> 확인필요만</label>
+</div>
+<div id="viewArea"></div>
+<div class="row noprint" style="margin-top:14px">
+<button class="primary" id="btnPrint">월별 할 일 표 인쇄 (A4)</button>
+<button id="btnCopyTsv">엑셀 복사 (TSV)</button>
+<button id="btnCsv">CSV 다운로드</button>
+<button id="btnMd">마크다운 복사</button>
+</div>
+<div class="msg noprint" id="msg2"></div>
+</section>
+
+<section class="card printonly" id="printArea"></section>
+
+</main>
+<footer>다온파파 도구 · 공문 업무 정리 — 데이터는 이 브라우저에만 저장됩니다</footer>
+
+<script>
+"use strict";
+const LS_KEY="gongmun-tool-v1";
+const MONTH_ORDER=[3,4,5,6,7,8,9,10,11,12,1,2];
+const DEFAULT_CATS=[
+ {name:"정보화기기·네트워크",kw:"정보화기기,스마트기기,태블릿,디벗,노트북,전자칠판,무선망,무선AP,스쿨넷,유지보수,불용,충전보관함,프린터,컴퓨터실,네트워크,기자재"},
+ {name:"홈페이지·학급홈페이지",kw:"홈페이지,학급홈페이지,웹접근성,웹취약점,학교알리미,정보공시,팝업,배너,게시판,도메인"},
+ {name:"나이스·학적",kw:"나이스,NEIS,권한,인증서,EPKI,교육디지털원패스,K-에듀파인,에듀파인,과제카드,학적,생활기록부,생기부"},
+ {name:"개인정보·정보보안",kw:"개인정보,정보보안,정보보호,내부관리계획,사이버보안,내PC지키미,Privacy-i,처리방침,동의서,보안점검,저작권,정품,보안서약,파기"},
+ {name:"AI·SW교육",kw:"SW교육,AI교육,인공지능,코딩,디지털새싹,선도학교,중점학교,디지털튜터,정보통신윤리,디지털리터러시,정보윤리,소프트웨어교육"},
+ {name:"교원연수·디지털역량",kw:"교원연수,직무연수,원격연수,디지털역량,에듀테크,찾아가는연수,연수신청,연수,선도교사,전문적학습공동체,컨설팅"},
+ {name:"예산·품의·구독",kw:"예산,본예산,추경,품의,구독,라이선스,계약,정산,집행,수요조사,목적사업비,구입"},
+ {name:"행사·대회",kw:"대회,경진대회,정보올림피아드,해커톤,공모전,페스티벌,체험전,캠프,박람회,참가신청,공모"},
+ {name:"디지털교과서·플랫폼",kw:"디지털교과서,AIDT,에듀넷,e학습터,하이러닝,클래스팅,구글워크스페이스,웨일스페이스,계정,클라우드,플랫폼"},
+ {name:"6학년·졸업·진학",kw:"중학교배정,입학,배정,입학원서,배정통지서,졸업,졸업앨범,예비소집,수학여행,현장체험학습,기초학력,진단평가"},
+ {name:"기타·일반행정",kw:"협의회,설문조사,실태조사,현황파악,업무분장,인수인계,공람,홍보,자료공유,설문"}
+];
+const REPEAT_KW=["진단의 날","권한 정비","동의서","정보공시","예산 요구","정산","인수인계","계정","배부","점검","연수 신청","수요조사","불용","파기","처리방침","보안점검","웹접근성"];
+let state={cats:JSON.parse(JSON.stringify(DEFAULT_CATS)),docs:[],view:"month"};
+let uid=1;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({cats:state.cats,docs:state.docs,uid:uid}));}catch(e){}}
+function load(){
+ try{
+  const raw=localStorage.getItem(LS_KEY); if(!raw) return;
+  const d=JSON.parse(raw);
+  if(Array.isArray(d.cats)&&d.cats.length) state.cats=d.cats.filter(c=>c&&typeof c.name==="string");
+  if(Array.isArray(d.docs)) state.docs=d.docs.filter(x=>x&&typeof x.title==="string").map((x,i)=>({id:i+1,date:(x.date&&validDate(x.date.y,x.date.m,x.date.d))?x.date:null,title:x.title,sender:String(x.sender||""),owner:String(x.owner||""),cat:String(x.cat||"확인필요"),conf:x.conf||"",manual:!!x.manual,repeat:!!x.repeat}));
+  uid=Number(d.uid)||state.docs.length+1;
+ }catch(e){}
+}
+function norm(s){return String(s||"").toLowerCase().replace(/\s+/g,"");}
+function classify(title){
+ const t=norm(title); let best=null,bestScore=0,second=0;
+ for(const c of state.cats){
+  let score=0;
+  for(const k of String(c.kw||"").split(",").map(x=>x.trim()).filter(Boolean)){
+   const nk=norm(k); if(nk&&t.includes(nk)) score+=nk.length>=4?3:2;
+  }
+  if(score>bestScore){second=bestScore;bestScore=score;best=c.name;}
+  else if(score>second){second=score;}
+ }
+ if(!best||bestScore===0) return {cat:"확인필요",conf:"낮음"};
+ return {cat:best,conf:bestScore-second>=3?"높음":"보통"};
+}
+function isRepeat(title){const t=norm(title);return REPEAT_KW.some(k=>t.includes(norm(k)));}
+function validDate(y,m,d){return m>=1&&m<=12&&d>=1&&d<=31;}
+function parseDate(s){
+ if(!s) return null;
+ let m=String(s).match(/(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+ if(m&&validDate(+m[1],+m[2],+m[3])) return {y:+m[1],m:+m[2],d:+m[3]};
+ m=String(s).match(/^(20\d{2})(\d{2})(\d{2})$/);
+ if(m&&validDate(+m[1],+m[2],+m[3])) return {y:+m[1],m:+m[2],d:+m[3]};
+ m=String(s).trim().match(/^(\d{1,2})\s*[-./월]\s*(\d{1,2})일?(?:\s|$)/);
+ if(m&&validDate(null,+m[1],+m[2])) return {y:null,m:+m[1],d:+m[2]};
+ return null;
+}
+function fmtDate(d){if(!d) return "날짜 없음";return (d.y?d.y+"-":"")+String(d.m).padStart(2,"0")+"-"+String(d.d).padStart(2,"0");}
+function splitCsvLine(line){
+ const out=[];let cur="",q=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+  else if(ch==='"') q=true;
+  else if(ch===","){out.push(cur);cur="";}
+  else cur+=ch;
+ }
+ out.push(cur);return out;
+}
+function parseInput(text){
+ const lines=String(text||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ const docs=[];let skipped=0;
+ for(const line of lines){
+  let cells,isCsv=false;
+  if(line.includes("\t")) cells=line.split("\t").map(c=>c.trim());
+  else if((line.match(/,/g)||[]).length>=2&&parseDate(line.split(",")[0])){cells=splitCsvLine(line).map(c=>c.trim());isCsv=true;}
+  else cells=[line];
+  const joined=cells.join(" ");
+  if(/^(날짜|일자|시행일|접수일|문서번호|제목|공문)/.test(cells[0])&&/제목/.test(joined)&&!parseDate(joined)){skipped++;continue;}
+  let date=null,title="",sender="",owner="";
+  for(const c of cells){const d=parseDate(c);if(d&&!date){date=d;}}
+  const rest=cells.filter(c=>c&&!(date&&parseDate(c)&&c.replace(/[\d\s\-./년월일]/g,"")===""));
+  if(rest.length===1){
+   let t=rest[0];
+   const dm=t.match(/^(20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}일?|\d{1,2}\s*[-./월]\s*\d{1,2}일(?=\s)|\d{1,2}[-/]\d{1,2}(?=\s))/);
+   if(dm&&!date) date=parseDate(dm[1]);
+   if(dm) t=t.replace(dm[1],"").trim();
+   title=t.replace(/^[\s.\-·:]+/,"");
+  }else if(isCsv&&cells.length>=3&&parseDate(cells[0])){
+   title=cells.slice(1,-1).join(", ");sender=cells[cells.length-1]||"";
+  }else{
+   const sorted=rest.slice().sort((a,b)=>b.length-a.length);
+   title=sorted[0]||"";
+   const others=sorted.slice(1);
+   sender=others[0]||"";owner=others[1]||"";
+  }
+  title=title.trim();
+  if(title.length<3){skipped++;continue;}
+  const cl=classify(title);
+  docs.push({id:uid++,date:date,title:title,sender:sender,owner:owner,cat:cl.cat,conf:cl.conf,manual:false,repeat:isRepeat(title)});
+ }
+ return {docs:docs,skipped:skipped};
+}
+function monthOf(doc){return doc.date?doc.date.m:null;}
+function filtered(){
+ const q=norm(document.getElementById("search").value);
+ const fc=document.getElementById("filterCat").value;
+ const fm=document.getElementById("filterMonth").value;
+ const only=document.getElementById("onlyNeed").checked;
+ return state.docs.filter(d=>{
+  if(fc&&d.cat!==fc) return false;
+  if(fm&&String(monthOf(d))!==fm) return false;
+  if(only&&d.cat!=="확인필요") return false;
+  if(q&&!norm(d.title+" "+d.sender+" "+d.owner).includes(q)) return false;
+  return true;
+ });
+}
+function catOptions(sel){
+ const names=state.cats.map(c=>c.name).concat(["확인필요"]);
+ return names.map(n=>'<option value="'+esc(n)+'"'+(n===sel?" selected":"")+'>'+esc(n)+"</option>").join("");
+}
+function docRow(d){
+ return "<tr><td style='white-space:nowrap'>"+esc(fmtDate(d.date))+"</td><td>"+esc(d.title)+(d.repeat?' <span class="badge repeat">반복</span>':"")+"</td><td>"+esc(d.sender||"")+"</td><td><select data-doc='"+d.id+"' class='catSel'>"+catOptions(d.cat)+"</select>"+(d.cat==="확인필요"?' <span class="badge need">확인필요</span>':"")+(d.manual?' <span class="badge">수동</span>':"")+"</td><td><button class='small danger' data-del='"+d.id+"'>삭제</button></td></tr>";
+}
+function tableHtml(docs){
+ if(!docs.length) return "<p class='desc'>해당하는 공문이 없습니다.</p>";
+ return "<div class='tablewrap'><table><thead><tr><th>날짜</th><th>제목</th><th>발신</th><th>업무 분류</th><th></th></tr></thead><tbody>"+docs.map(docRow).join("")+"</tbody></table></div>";
+}
+function renderStats(){
+ const total=state.docs.length;
+ const need=state.docs.filter(d=>d.cat==="확인필요").length;
+ const rep=state.docs.filter(d=>d.repeat).length;
+ const months=new Set(state.docs.map(monthOf).filter(Boolean)).size;
+ document.getElementById("score").innerHTML=
+  [["전체 공문",total+"건"],["업무 분류",state.cats.length+"개"],["다룬 달",months+"개월"],["반복 업무 추정",rep+"건"],["확인필요",need+"건"]]
+  .map(x=>"<div class='item'><div class='v'>"+esc(x[1])+"</div><div class='k'>"+esc(x[0])+"</div></div>").join("");
+ const catCount={};state.docs.forEach(d=>catCount[d.cat]=(catCount[d.cat]||0)+1);
+ const catRows=Object.entries(catCount).sort((a,b)=>b[1]-a[1]);
+ const maxC=Math.max(1,...catRows.map(r=>r[1]));
+ document.getElementById("catBars").innerHTML=catRows.length?catRows.map(r=>"<div class='bar-row'><span>"+esc(r[0])+"</span><div class='bar-track'><div class='bar-fill' style='width:"+Math.round(r[1]/maxC*100)+"%'></div></div><b>"+r[1]+"</b></div>").join(""):"<p class='desc'>아직 공문이 없습니다.</p>";
+ const mCount={};state.docs.forEach(d=>{const m=monthOf(d);if(m)mCount[m]=(mCount[m]||0)+1;});
+ const maxM=Math.max(1,...Object.values(mCount));
+ document.getElementById("monthBars").innerHTML=MONTH_ORDER.map(m=>"<div class='bar-row'><span>"+m+"월</span><div class='bar-track'><div class='bar-fill' style='width:"+Math.round((mCount[m]||0)/maxM*100)+"%'></div></div><b>"+(mCount[m]||0)+"</b></div>").join("");
+}
+function renderCats(){
+ document.getElementById("catList").innerHTML=state.cats.map((c,i)=>
+  "<details><summary>"+esc(c.name)+" <span class='badge'>"+state.docs.filter(d=>d.cat===c.name).length+"건</span></summary>"+
+  "<label style='font-size:13px'>분류 이름 <input data-catname='"+i+"' value='"+esc(c.name)+"'></label>"+
+  "<textarea data-catkw='"+i+"' placeholder='키워드 (쉼표 구분)'>"+esc(c.kw)+"</textarea>"+
+  "<div class='row'><button class='small danger' data-delcat='"+i+"'>이 분류 삭제</button></div></details>").join("");
+ const fc=document.getElementById("filterCat");const cur=fc.value;
+ fc.innerHTML="<option value=''>모든 업무</option>"+state.cats.map(c=>c.name).concat(["확인필요"]).map(n=>"<option value='"+esc(n)+"'>"+esc(n)+"</option>").join("");
+ fc.value=cur;
+ const fm=document.getElementById("filterMonth");const curM=fm.value;
+ fm.innerHTML="<option value=''>모든 월</option>"+MONTH_ORDER.map(m=>"<option value='"+m+"'>"+m+"월</option>").join("");
+ fm.value=curM;
+}
+function renderView(){
+ const docs=filtered().slice().sort((a,b)=>{
+  const ma=monthOf(a),mb=monthOf(b);
+  const ia=ma?MONTH_ORDER.indexOf(ma):99, ib=mb?MONTH_ORDER.indexOf(mb):99;
+  if(ia!==ib) return ia-ib;
+  return (a.date?a.date.d:0)-(b.date?b.date.d:0);
+ });
+ const area=document.getElementById("viewArea");
+ if(!state.docs.length){area.innerHTML="<p class='desc'>아직 공문이 없습니다. 위에 목록을 붙여넣거나 샘플을 넣어 보세요.</p>";return;}
+ if(state.view==="list"){area.innerHTML=tableHtml(docs);}
+ else if(state.view==="cat"){
+  const names=state.cats.map(c=>c.name).concat(["확인필요"]);
+  area.innerHTML=names.map(n=>{
+   const ds=docs.filter(d=>d.cat===n); if(!ds.length) return "";
+   return "<h3 style='margin:16px 0 8px;font-size:15px'>"+esc(n)+" <span class='badge'>"+ds.length+"건</span></h3>"+tableHtml(ds);
+  }).join("")||"<p class='desc'>해당하는 공문이 없습니다.</p>";
+ }else{
+  area.innerHTML="<div class='monthgrid'>"+MONTH_ORDER.map(m=>{
+   const ds=docs.filter(d=>monthOf(d)===m);
+   return "<div class='monthbox'><h3>"+m+"월</h3><div class='cnt'>"+ds.length+"건"+(ds.some(d=>d.repeat)?" · 반복 업무 포함":"")+"</div>"+
+    (ds.length?"<ul>"+ds.map(d=>"<li>"+esc(d.title)+" <span class='badge"+(d.cat==="확인필요"?" need":"")+"'>"+esc(d.cat)+"</span></li>").join("")+"</ul>":"<p class='desc'>공문 없음</p>")+"</div>";
+  }).join("")+"</div>"+
+  (docs.some(d=>!monthOf(d))?"<h3 style='margin:16px 0 8px;font-size:15px'>날짜 없음</h3>"+tableHtml(docs.filter(d=>!monthOf(d))):"");
+ }
+ area.querySelectorAll(".catSel").forEach(sel=>sel.addEventListener("change",()=>{
+  const d=state.docs.find(x=>x.id===Number(sel.dataset.doc));
+  if(d){d.cat=sel.value;d.manual=true;save();renderAll();}
+ }));
+ area.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
+  state.docs=state.docs.filter(x=>x.id!==Number(b.dataset.del));save();renderAll();
+ }));
+}
+function renderAll(){const names=new Set(state.cats.map(c=>c.name).concat(["확인필요"]));state.docs.forEach(d=>{if(!names.has(d.cat)){d.cat="확인필요";d.manual=false;}});renderStats();renderCats();renderView();}
+function setMsg(id,text,ok){const el=document.getElementById(id);el.textContent=text;el.className="msg "+(ok?"ok":"err");}
+function exportRows(){
+ return filtered().slice().sort((a,b)=>{
+  const ia=monthOf(a)?MONTH_ORDER.indexOf(monthOf(a)):99, ib=monthOf(b)?MONTH_ORDER.indexOf(monthOf(b)):99;
+  return ia-ib||a.cat.localeCompare(b.cat,"ko");
+ }).map(d=>[monthOf(d)?monthOf(d)+"월":"",fmtDate(d.date),d.cat,d.title,d.sender||"",d.repeat?"반복":""]);
+}
+async function copyText(text,okMsg){
+ try{await navigator.clipboard.writeText(text);setMsg("msg2",okMsg,true);}
+ catch(e){
+  const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");setMsg("msg2",okMsg,true);}catch(e2){setMsg("msg2","복사에 실패했습니다. 브라우저 권한을 확인해 주세요.",false);}
+  ta.remove();
+ }
+}
+function safeCell(v){let s=String(v==null?"":v);if(/^\s*[=+\-@\t\r]/.test(s)||/^[＝＋－＠]/.test(s))s="'"+s;return s;}
+function csvCell(v){return '"'+safeCell(v).replace(/"/g,'""')+'"';}
+
+document.getElementById("btnParse").addEventListener("click",()=>{
+ const text=document.getElementById("paste").value;
+ if(!text.trim()){setMsg("msg","붙여넣은 내용이 없습니다.",false);return;}
+ const r=parseInput(text);
+ if(!r.docs.length){setMsg("msg","인식된 공문이 없습니다. 날짜와 제목이 한 줄에 있는지 확인해 주세요.",false);return;}
+ if(document.getElementById("appendMode").checked||!state.docs.length) state.docs=state.docs.concat(r.docs);
+ else{
+  if(!confirm("기존 공문 "+state.docs.length+"건을 새 목록 "+r.docs.length+"건으로 바꿀까요? 이어 붙이려면 취소 후 '기존 목록에 이어 붙이기'를 체크하세요.")) return;
+  state.docs=r.docs;
+ }
+ save();renderAll();
+ const need=r.docs.filter(d=>d.cat==="확인필요").length;
+ setMsg("msg",r.docs.length+"건을 분류했습니다."+(need?" 확인필요 "+need+"건은 직접 분류해 주세요.":"")+(r.skipped?" 머리글·짧은 줄 "+r.skipped+"개는 건너뛰었습니다.":""),true);
+});
+document.getElementById("btnClear").addEventListener("click",()=>{
+ if(!state.docs.length) return;
+ if(!confirm("공문 "+state.docs.length+"건을 모두 지울까요? 분류 규칙은 남습니다.")) return;
+ state.docs=[];document.getElementById("paste").value="";save();renderAll();setMsg("msg","모두 지웠습니다.",true);
+});
+document.getElementById("btnReclassify").addEventListener("click",()=>{
+ document.querySelectorAll("[data-catname]").forEach(inp=>{
+  const i=Number(inp.dataset.catname),old=state.cats[i].name,nw=inp.value.trim();
+  if(nw&&nw!==old&&nw!=="확인필요"&&!state.cats.some((c,j)=>j!==i&&c.name===nw)){state.docs.forEach(d=>{if(d.cat===old)d.cat=nw;});state.cats[i].name=nw;}
+ });
+ document.querySelectorAll("[data-catkw]").forEach(ta=>{state.cats[Number(ta.dataset.catkw)].kw=ta.value;});
+ let changed=0;
+ state.docs.forEach(d=>{if(!d.manual){const cl=classify(d.title);if(cl.cat!==d.cat)changed++;d.cat=cl.cat;d.conf=cl.conf;}});
+ save();renderAll();setMsg("msg","다시 분류했습니다. "+changed+"건의 분류가 바뀌었고, 수동 분류는 유지했습니다.",true);
+});
+document.getElementById("btnAddCat").addEventListener("click",()=>{
+ const name=document.getElementById("newCatName").value.trim();
+ const kw=document.getElementById("newCatKw").value.trim();
+ if(!name){setMsg("msg","새 분류 이름을 입력해 주세요.",false);return;}
+ if(state.cats.some(c=>c.name===name)||name==="확인필요"){setMsg("msg","이미 있는 분류 이름입니다.",false);return;}
+ state.cats.push({name:name,kw:kw});
+ document.getElementById("newCatName").value="";document.getElementById("newCatKw").value="";
+ save();renderAll();setMsg("msg","'"+name+"' 분류를 추가했습니다. '다시 분류'를 누르면 반영됩니다.",true);
+});
+document.getElementById("btnResetCat").addEventListener("click",()=>{
+ if(!confirm("분류 규칙을 기본값으로 되돌릴까요? 공문 목록은 남습니다.")) return;
+ state.cats=JSON.parse(JSON.stringify(DEFAULT_CATS));
+ state.docs.forEach(d=>{if(!d.manual)d.cat=classify(d.title).cat;});
+ save();renderAll();setMsg("msg","기본 분류로 되돌렸습니다.",true);
+});
+document.getElementById("catList").addEventListener("click",e=>{
+ const b=e.target.closest("[data-delcat]");if(!b)return;
+ const i=Number(b.dataset.delcat),name=state.cats[i].name;
+ if(!confirm("'"+name+"' 분류를 삭제할까요? 해당 공문은 확인필요로 옮겨집니다.")) return;
+ state.cats.splice(i,1);
+ state.docs.forEach(d=>{if(d.cat===name){d.cat="확인필요";d.manual=false;}});
+ save();renderAll();
+});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ t.classList.add("active");state.view=t.dataset.view;renderView();
+}));
+["search","filterCat","filterMonth","onlyNeed"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",renderView);
+ document.getElementById(id).addEventListener("change",renderView);
+});
+document.getElementById("btnCopyTsv").addEventListener("click",()=>{
+ const rows=[["월","날짜","업무 분류","제목","발신","반복"]].concat(exportRows());
+ copyText(rows.map(r=>r.map(safeCell).join("\t")).join("\n"),"엑셀에 붙여넣을 수 있게 복사했습니다. ("+(rows.length-1)+"건)");
+});
+document.getElementById("btnCsv").addEventListener("click",()=>{
+ const rows=[["월","날짜","업무 분류","제목","발신","반복"]].concat(exportRows());
+ const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="공문-업무정리.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ setMsg("msg2","CSV 파일을 내려받았습니다.",true);
+});
+document.getElementById("btnMd").addEventListener("click",()=>{
+ const docs=filtered();
+ let md="# 공문 업무 정리 (인수인계)\n\n전체 "+docs.length+"건\n";
+ for(const m of MONTH_ORDER){
+  const ds=docs.filter(d=>monthOf(d)===m); if(!ds.length) continue;
+  md+="\n## "+m+"월 ("+ds.length+"건)\n\n| 날짜 | 업무 | 제목 |\n|---|---|---|\n";
+  ds.forEach(d=>{md+="| "+fmtDate(d.date)+" | "+d.cat+" | "+d.title.replace(/\\/g,"\\\\").replace(/\|/g,"\\|").replace(/</g,"&lt;")+(d.repeat?" (반복)":"")+" |\n";});
+ }
+ copyText(md,"마크다운으로 복사했습니다. 인수인계 문서에 붙여넣으세요.");
+});
+document.getElementById("btnPrint").addEventListener("click",()=>{
+ const docs=filtered();
+ const area=document.getElementById("printArea");
+ area.innerHTML="<h2 style='font-size:20px;margin:0 0 4px'>공문 업무 정리 — 월별 할 일</h2><p style='color:#6b7280;font-size:12px;margin:0 0 14px'>현재 필터 기준 "+docs.length+"건 · 학년도 3월→2월 순서 · ‘반복’은 매년 돌아오는 업무 추정</p>"+
+  "<div class='monthgrid'>"+MONTH_ORDER.map(m=>{
+   const ds=docs.filter(d=>monthOf(d)===m);
+   return "<div class='monthbox'><h3>"+m+"월</h3><div class='cnt'>"+ds.length+"건</div>"+
+    (ds.length?"<ul>"+ds.map(d=>"<li>["+esc(d.cat)+"] "+esc(d.title)+(d.repeat?" (반복)":"")+"</li>").join("")+"</ul>":"<p>공문 없음</p>")+"</div>";
+  }).join("")+"</div>";
+ window.print();
+});
+document.getElementById("btnSample").addEventListener("click",()=>{
+ document.getElementById("paste").value=SAMPLE;
+ document.getElementById("btnParse").click();
+});
+const SAMPLE=[
+"2026-03-03\t2026학년도 신학기 4세대 나이스 교직원 사용자 등록 및 권한 정비 안내\t전라남도교육청",
+"2026-03-04\t학생용 스마트기기 보급 및 학급별 대여·관리 계획 안내\t나주교육지원청",
+"2026-03-05\t신학기 e학습터 및 구글 워크스페이스 학생 일괄 계정 생성 안내\t전라남도교육청",
+"2026-03-06\t2026학년도 개인정보 수집·이용 동의서 징구 안내\t학교 자체",
+"2026-03-09\t새 학기 학급홈페이지 개설·초기화 및 담임 관리자 권한 정비 안내\t나주교육지원청",
+"2026-03-11\tAI 디지털교과서 활용 학년 계정 발급 및 접속 점검 안내\t교육부",
+"2026-03-13\t2026학년도 SW·AI교육 선도학교 운영 계획서 제출 안내\t전라남도교육청",
+"2026-03-18\t교직원 정보보안 서약서 제출 및 보안점검 안내\t학교 자체",
+"2026-03-20\t상용 소프트웨어 라이선스 구독 품의 안내\t학교 자체",
+"2026-03-25\t학교 홈페이지 조직도 및 교육과정 게시물 갱신 협조 요청\t학교 자체",
+"2026-04-02\t교직원 개인정보보호·정보보안 법정 의무연수 실시 안내\t전라남도교육청",
+"2026-04-06\t학교정보공시 1차 정보화 항목 입력 안내\t교육부",
+"2026-04-08\t상반기 교원 디지털 역량 직무연수 신청 안내\t전라남도교육청",
+"2026-04-14\t정품 소프트웨어 사용 자체 점검 및 불법 SW 삭제 조치 안내\t전라남도교육청",
+"2026-04-15\t사이버보안 진단의 날 운영 및 PC 내 개인정보 점검 결과 제출\t전라남도교육청",
+"2026-04-20\t정보통신윤리 교육 및 디지털 리터러시 수업 자료 안내\t한국지능정보사회진흥원",
+"2026-04-22\t찾아가는 학교 컨설팅 신청 안내\t전라남도교육청",
+"2026-05-04\t정보화기기 현황 조사 및 노후 기자재 교체 수요조사 제출\t나주교육지원청",
+"2026-05-07\t상반기 학교 홈페이지 웹접근성 및 개인정보 노출 점검 안내\t전라남도교육청",
+"2026-05-12\t1회 추경 예산 요구서 제출 안내\t학교 자체",
+"2026-05-15\t초등학생 SW·AI 창의융합 경진대회 참가 신청 안내\t전라남도교육청",
+"2026-05-19\t디지털새싹 캠프 운영 학교 신청 안내\t교육부",
+"2026-05-21\t6학년 현장체험학습 안전계획 제출 안내\t나주교육지원청",
+"2026-06-03\t정보문화의 달 정보통신윤리 주간 운영 안내\t전라남도교육청",
+"2026-06-09\t상반기 개인정보 보유·처리 실태 자체 점검 결과 보고\t전라남도교육청",
+"2026-06-15\t여름방학 교원 디지털 직무연수 신청 안내\t전라남도교육청",
+"2026-06-22\t여름방학 정보화기기 유지보수 및 네트워크 정비 계획 안내\t학교 자체",
+"2026-07-01\t방학 중 스마트기기 관리 및 가정 대여 신청 안내\t학교 자체",
+"2026-07-08\t1학기 생활기록부 마감 및 나이스 오류 지원 안내\t전라남도교육청",
+"2026-07-13\t상반기 목적사업비 집행 점검 및 정산 안내\t나주교육지원청",
+"2026-07-20\t방학 중 코딩 캠프 운영 지원 안내\t나주교육지원청",
+"2026-08-10\t컴퓨터실 PC 점검 및 무선AP 정기 점검 안내\t학교 자체",
+"2026-08-17\t2학기 전입 교원 나이스 권한 및 EPKI 인증서 정비 안내\t학교 자체",
+"2026-08-24\t하반기 교원 디지털 역량 연수 일정 안내\t전라남도교육청",
+"2026-09-02\t2학기 스마트기기 파손·충전 상태 일제 점검 안내\t학교 자체",
+"2026-09-07\t학교정보공시 2차 자료 입력·검토 안내\t교육부",
+"2026-09-14\t하반기 SW·AI 해커톤 참가 신청 안내\t전라남도교육청",
+"2026-09-21\t신규 에듀테크 구독 전 개인정보 안전성 검토 안내\t전라남도교육청",
+"2026-10-05\t정보보안 및 개인정보 관리수준 진단 실태점검 자료 제출\t전라남도교육청",
+"2026-10-12\t하반기 홈페이지 개인정보 노출·웹접근성 점검 안내\t전라남도교육청",
+"2026-10-19\t노후 정보화기기 불용 대상 사전 파악 협조 요청\t나주교육지원청",
+"2026-10-26\t2027학년도 중학교 입학 배정 원서 작성 및 제출 안내\t나주교육지원청",
+"2026-11-03\t차년도 정보화 본예산 요구서 작성 안내\t학교 자체",
+"2026-11-09\tSW·AI 선도학교 운영 결과 보고 및 만족도 조사 안내\t전라남도교육청",
+"2026-11-16\t정보화 자산 정기 재물조사 및 불용 심의 요청 안내\t학교 자체",
+"2026-11-23\t차년도 디지털교과서 선정 및 교원 연수 수요조사 안내\t교육부",
+"2026-12-02\t목적사업비 집행 마감 및 정산 보고 안내\t나주교육지원청",
+"2026-12-08\t보존 기간 경과 개인정보 파일 파기 및 파기대장 작성 안내\t학교 자체",
+"2026-12-14\t교직원 연간 연수 이수 실적 최종 취합 안내\t전라남도교육청",
+"2026-12-21\t겨울방학 스마트기기 회수·점검 안내\t학교 자체",
+"2027-01-06\t학년말 생활기록부 마감 및 졸업생 학적 이관 지원 안내\t전라남도교육청",
+"2027-01-13\t불용 기기 저장매체 파기 확인서 제출 안내\t나주교육지원청",
+"2027-01-20\t연간 상용 소프트웨어 구독 계약 갱신 안내\t학교 자체",
+"2027-02-03\t정보부 업무 인수인계 및 K-에듀파인 업무인계인수 안내\t학교 자체",
+"2027-02-10\t전출 교원 나이스·홈페이지 관리자 권한 회수 안내\t학교 자체",
+"2027-02-17\t차년도 정보화 기본계획 및 정보보호 내부관리계획 수립 안내\t전라남도교육청"
+].join("\n");
+load();
+renderAll();
+</script>
+</body>
+</html>
