@@ -82,6 +82,230 @@
     ];
 
     var TAB_IDS = ['step-0', 'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6', 'step-7', 'step-8', 'step-9', 'step-10', 'check'];
+    var TOOL_IDS = ['timer', 'picker', 'score', 'vote', 'guide'];
+    var TOOL_TITLES = { timer: '⏱️ 수업 타이머', picker: '🎲 랜덤 뽑기 · 순서 정하기', score: '🏆 모둠 점수판', vote: '🗳️ 실시간 투표', guide: '🧭 교사용 발문 · 유의점 가이드' };
+
+    /* ---------------- 수업 운영 메타데이터 (허브와 같은 내용) ---------------- */
+
+    var LESSON_META = [
+        {
+            n: 0, tags: ['도입'], minutes: 20,
+            question: '우리 반 나라의 이름과 화폐, 기본 소득은 어떻게 정할까요?',
+            missions: ['세심나라 이름·화폐 단위 정하기', '기본 소득과 지급 주기 정하기', '정부 부서와 역할 편성하기'],
+            guide: {
+                questions: [
+                    '우리 반만의 나라를 세운다면 이름은 무엇으로 하고 싶나요? 그 까닭은요?',
+                    '나라를 운영하려면 꼭 있어야 하는 일(부서)은 무엇일까요?',
+                    '모두에게 똑같이 주는 기본 소득은 얼마면 좋을까요?'
+                ],
+                time: '도입 5분 · 나라 만들기 10분 · 부서 편성 5분 (20분)',
+                tips: [
+                    '화폐 단위는 1~2글자로 짧게(예: 심) 정하면 계산기와 세법전 문장이 읽기 쉬워요.',
+                    '부서 이름은 실제 나라처럼(국세청·기획재정부 등) 정하되, 역할은 학생 눈높이 말로 적게 하세요.',
+                    '여기서 정한 나라 이름·화폐 단위가 이후 모든 차시 문장에 자동으로 반영된다는 점을 알려 주세요.'
+                ]
+            }
+        },
+        {
+            n: 1, tags: ['개념'], minutes: 40,
+            question: '세금이 없다면 우리 마을에서 무엇을 할 수 없을까요?',
+            missions: ['마을 속 공공 시설·민간 시설 분류하기', '공공 시설과 공공 서비스 경험 나누기', '〈세금 브이로그〉 장면 기획하기'],
+            guide: {
+                questions: [
+                    '학교·도서관·소방서는 왜 돈을 내지 않아도 이용할 수 있을까요?',
+                    '세금이 없다면 우리 마을에서 가장 먼저 사라질 것은 무엇일까요?',
+                    '공공 시설과 민간 시설은 어떻게 구별할 수 있을까요?'
+                ],
+                time: '도입 5분 · 공공 시설 찾기 15분 · 경험 나누기 10분 · 브이로그 기획 10분 (40분)',
+                tips: [
+                    '‘무료’가 아니라 ‘이미 세금으로 낸 돈’이라는 점을 짚어 주세요.',
+                    '정답 확인 전에 모둠별로 공공·민간이 갈리는 시설(예: 우체국, 문구점)을 먼저 토론하게 하면 좋아요.',
+                    '브이로그 촬영이 어려우면 웹툰·포스터·카드뉴스로 바꿔도 됩니다.'
+                ]
+            }
+        },
+        {
+            n: 2, tags: ['토의'], minutes: 45,
+            question: '세금은 누가, 어떤 절차로 정해야 공평할까요?',
+            missions: ['세심나라 5대 세법 읽고 수정 제안서 쓰기', '세심회의로 우리 반 첫 세금 정하기', '납부확인증에 확인 도장 받기'],
+            guide: {
+                questions: [
+                    '통행세·화장실세처럼 이상한 세금은 왜 문제일까요?',
+                    '세금은 누가, 어떤 절차로 정해야 할까요?',
+                    '세심회의에서 우리가 꼭 고쳐야 할 세금은 무엇이라고 생각하나요?'
+                ],
+                time: '도입 5분 · 세법 읽기·수정 제안 15분 · 세심회의 투표 15분 · 납부확인증 10분 (45분)',
+                tips: [
+                    '조세법률주의(헌법 제38조·제59조)는 “세금은 법으로 정한다”는 한 문장으로 먼저 정리하세요.',
+                    '의견 카운터는 손을 든 친구 수를 세는 용도로 쓰고, 과반수 기준을 먼저 정해 두면 회의가 빨라집니다.',
+                    '수정 투표에서는 모둠별 수정안을 꼭 적게 하세요. 비워 두면 “수정하여 정한다”로만 남습니다.'
+                ]
+            }
+        },
+        {
+            n: 3, tags: ['개념', '토의'], minutes: 50,
+            question: '같은 금액(정액세)과 같은 비율(비례세), 어느 쪽이 더 공평할까요?',
+            missions: ['정액세·비례세 계산표와 부담률 비교하기', '평등(똑같이) vs 형평(차이를 고려) 투표·토론', '우리 반 소득세 방식과 세율 정하기'],
+            guide: {
+                questions: [
+                    '같은 금액(정액세)과 같은 비율(비례세), 어느 쪽이 더 공평할까요?',
+                    'A와 B의 부담률이 달라지는 까닭은 무엇일까요?',
+                    '우리 반의 소득세는 어떤 방식으로 정할까요?'
+                ],
+                time: '도입 5분 · 정액세·비례세 계산 15분 · 공평 토론 15분 · 세법 정하기 15분 (50분)',
+                tips: [
+                    '정액세 슬라이더를 올려 B의 부담률이 100%를 넘는 순간을 보여 주면 “세금이 너무 무거우면?”이라는 질문을 자연스럽게 이끌 수 있어요.',
+                    '부담률(%)과 세금 액수(만 심)를 구분해서 말하게 하세요. A가 더 많이 내도 부담률은 같을 수 있어요.',
+                    '평등(똑같이)과 형평(차이를 고려)은 활동지 그림의 두 장면을 가리키며 정리하세요.'
+                ]
+            }
+        },
+        {
+            n: 4, tags: ['체험', '토의'], minutes: 45,
+            question: '세금이 가장 먼저 쓰여야 할 곳은 어디인가요?',
+            missions: ['세금 사용 놀이(카드게임·몸으로 말해요)', '부서별 계획 활동과 예산 비율 정하기', '예산안 발표하고 100% 맞추기'],
+            guide: {
+                questions: [
+                    '세금이 가장 먼저 쓰여야 할 곳은 어디인가요?',
+                    '예산을 100%로 나눌 때 양보할 수 있는 항목은 무엇인가요?',
+                    '예산이 모자라면 어떤 세금을 더 걷을 수 있을까요?'
+                ],
+                time: '도입 5분 · 세금 사용 놀이 15분 · 부서별 예산안 15분 · 발표 10분 (45분)',
+                tips: [
+                    '합계가 100%가 되지 않으면 바로 자동 맞추기보다, 왜 남았는지(순위·필요성) 먼저 이야기하게 하세요.',
+                    '‘기본값 넣기’는 한 달 기본 소득 총액을 계산해 줍니다.',
+                    '예비비와 나눔·기부 항목을 0%로 두지 않게 권해 보세요.'
+                ]
+            }
+        },
+        {
+            n: 5, tags: ['개념', '체험'], minutes: 45,
+            question: '물건을 살 때 우리는 언제 세금을 함께 내고 있을까요?',
+            missions: ['영수증 속 세금 찾아보기', '소비세율 정하고 물건값·세금 계산하기', '환경세 이름 맞히고 새 세금 제안서 쓰기'],
+            guide: {
+                questions: [
+                    '물건값을 낼 때 우리는 언제 세금을 함께 내고 있을까요?',
+                    '세금으로 사람들의 행동을 바꿀 수 있을까요?',
+                    '우리 반에 꼭 필요한 새로운 세금은 무엇일까요?'
+                ],
+                time: '도입 5분 · 영수증 속 세금 10분 · 소비세 계산 10분 · 환경세·세금제안서 20분 (45분)',
+                tips: [
+                    '부가가치세는 영수증에 따로 적혀 있지 않아도 가격에 ‘포함’되어 있다는 점이 핵심이에요.',
+                    '입도세·숙박세·항공환경세는 “왜 그 행동을 줄이려 할까?”를 먼저 묻고 정답을 확인하게 하세요.',
+                    '세금제안서는 교정이 필요한 상황 → 세금 이름 → 방법 → 액수 순서로 쓰게 하세요.'
+                ]
+            }
+        },
+        {
+            n: 6, tags: ['개념', '체험'], minutes: 40,
+            question: '회사는 번 돈 전부에 대해 세금을 낼까요?',
+            missions: ['사업보고서로 매출·비용·이익 정리하기', '법인세율을 정하고 법인세·순이익 계산하기', '세제 혜택을 줄 기업 토의하기'],
+            guide: {
+                questions: [
+                    '회사는 번 돈 전부에 대해 세금을 낼까요?',
+                    '이익이 나지 않으면 법인세는 얼마일까요?',
+                    '여러분이라면 어떤 기업에 세제 혜택을 주고 싶나요?'
+                ],
+                time: '도입 5분 · 사업보고서·법인세 계산 20분 · 법인세율 회의 10분 · 세제 혜택 토의 5분 (40분)',
+                tips: [
+                    '‘매출 ≠ 이익’을 강조하세요. 매출이 커도 비용이 더 크면 법인세는 0이에요.',
+                    '법인세율 슬라이더를 0→30%로 움직이며 세금과 순이익이 어떻게 바뀌는지 표로 함께 보게 하세요.',
+                    '세제 혜택은 “착한 기업”을 만드는 도구라는 관점으로 정리하세요.'
+                ]
+            }
+        },
+        {
+            n: 7, tags: ['체험'], minutes: 45,
+            question: '집을 살 때와 가질 때, 각각 어떤 세금을 낼까요?',
+            missions: ['취득세·재산세 개념 정리하기', '세금왕 게임으로 재산 취득·보유 세금 체험하기', '우리 반 취득세율·재산세율·납부주기 정하기'],
+            guide: {
+                questions: [
+                    '집을 살 때와 가질 때, 각각 어떤 세금을 낼까요?',
+                    '5월 31일에 주택을 팔면 왜 그해 재산세를 내지 않을까요?',
+                    '세금왕 게임에서 세금을 가장 많이 낸 사람이 이기는 까닭은 무엇일까요?'
+                ],
+                time: '도입 5분 · 취득세·재산세 개념 10분 · 세금왕 게임 20분 · 우리 반 세율 정하기 10분 (45분)',
+                tips: [
+                    '‘취득세는 살 때 한 번, 재산세는 가진 동안’을 표로 정리해 주세요.',
+                    '세금왕 게임에서 세금을 많이 냈다는 것은 경제활동(재산 취득·보유)을 많이 했다는 뜻임을 짚어 주세요.',
+                    '재산세 납부주기를 바꾸면 1년 재산세가 12배 달라지는 것을 직접 보여 주세요.'
+                ]
+            }
+        },
+        {
+            n: 8, tags: ['토의', '평가'], minutes: 40,
+            question: '절세와 탈세를 가르는 기준은 무엇일까요?',
+            missions: ['절세·탈세 구분 퀴즈 풀기 (퀴즈쇼 모드)', '탈세로 생길 문제 표현하기 · 세금공무원 놀이', '성실납세 서약하기'],
+            guide: {
+                questions: [
+                    '절세와 탈세를 가르는 기준은 무엇일까요?',
+                    '세금을 내지 않으면 우리 생활에 어떤 문제가 생길까요?',
+                    '성실 납세자로서 내가 실천할 수 있는 일은 무엇인가요?'
+                ],
+                time: '도입 5분 · 절세/탈세 퀴즈 15분 · 세금공무원 놀이 10분 · 성실납세 서약 10분 (40분)',
+                tips: [
+                    '퀴즈쇼 모드를 켜면 정답과 해설이 숨겨져, 손을 들어 고른 뒤 ‘정답 공개’로 함께 확인할 수 있어요.',
+                    '현금영수증·가족카드는 합법적 절세, 매출 누락은 탈세라는 경계를 분명히 해 주세요.',
+                    '서약서에는 실명 대신 반·모둠명을 적게 하세요.'
+                ]
+            }
+        },
+        {
+            n: 9, tags: ['평가'], minutes: 40,
+            question: '한 해 동안 걷은 세금과 쓴 세금을 비교하면 국고에는 무엇이 남을까요?',
+            missions: ['세금이 더 걷힐까 퀴즈로 원인 찾기', '세입·세출 원장 정리하기', '국고 잔액 확인하고 결산 성찰 쓰기'],
+            guide: {
+                questions: [
+                    '예상보다 세금이 덜 걷히는 이유는 무엇일까요?',
+                    '세입과 세출이 같지 않을 때 국고에는 어떤 일이 생길까요?',
+                    '올해 우리 반 세금은 잘 쓰였나요?'
+                ],
+                time: '도입 5분 · 세금이 더 걷힐까 퀴즈 10분 · 세입·세출 정리 15분 · 국고 잔액·성찰 10분 (40분)',
+                tips: [
+                    '‘설정값으로 예시 채우기’는 한 달 기준 어림값(소비세는 소득의 절반을 쓴다고 가정)이라는 점을 알려 주세요.',
+                    '국고 잔액이 적자이면 다음 해 예산을 어떻게 고칠지 함께 물어보세요.',
+                    '세금왕은 세금을 많이 낸 친구를 축하하며 ‘경제활동을 많이 했다’는 의미를 다시 짚어 주세요.'
+                ]
+            }
+        },
+        {
+            n: 10, tags: ['평가'], minutes: 40,
+            question: '세심교실에서 가장 기억에 남는 것은 무엇이고, 세금에 대해 무엇을 알게 되었나요?',
+            missions: ['가장 기억에 남는 차시와 소감 나누기', '0~9차시 내용을 우리 반 세법전으로 정리하기', '세법전 인쇄·PDF 저장하고 서명하기'],
+            guide: {
+                questions: [
+                    '세심교실에서 가장 기억에 남는 차시는 언제인가요?',
+                    '세금에 대해 새로 알게 된 점은 무엇인가요?',
+                    '우리 반 세법전에 꼭 남기고 싶은 조항은 무엇인가요?'
+                ],
+                time: '도입 5분 · 소감 나누기 10분 · 세법전 완성·인쇄 20분 · 정리 5분 (40분)',
+                tips: [
+                    '인쇄 전에 2·3·5·6·7·8차시에서 적은 내용이 세법전에 모두 들어갔는지 훑어보세요.',
+                    '인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 보관할 수 있어요.',
+                    '세법전의 ‘교사 확인 · 학급 대표’ 서명란을 함께 채워 보세요.'
+                ]
+            }
+        }
+    ];
+
+    var GUIDE_CHECK = {
+        title: '진도 체크 · 수업 정리',
+        questions: [
+            '아직 완료하지 않은 차시는 무엇인가요?',
+            '수업 후 보충이 필요한 차시는 있나요?'
+        ],
+        time: '수업 후 5분',
+        tips: [
+            '완료 표시는 이 브라우저에 자동 저장되고 경제교실 허브의 수업 운영 대시보드와도 함께 동기화돼요.',
+            '공용 PC에서는 수업 후 JSON으로 내보내 백업하거나 ‘처음부터 다시’로 기록을 지워 주세요.'
+        ]
+    };
+
+    function defaultGroups(n) {
+        var out = [];
+        for (var i = 0; i < n; i++) out.push({ id: 'g' + (i + 1), name: (i + 1) + '모둠', score: 0 });
+        return out;
+    }
 
     /* ---------------- 기본 상태 ---------------- */
 
@@ -89,8 +313,8 @@
         var bills = {};
         BILL_KEYS.forEach(function (k) { bills[k] = { vote: '', reason: '', amend: '' }; });
         return {
-            v: 1,
-            meta: { updatedAt: '' },
+            v: 2,
+            meta: { updatedAt: '', app: 'sesim-class', exportedAt: '' },
             country: {
                 name: '세심나라', currency: '심', className: '', students: 24, income: 500, period: 'weekly',
                 departments: [
@@ -117,7 +341,7 @@
             },
             lesson3: {
                 incomeA: 9500, incomeB: 500, flatTax: 500, rate: 10,
-                equalityVotes: 0, equityVotes: 0, why: '', discussion: '',
+                equalityVotes: 0, equityVotes: 0, voteLog: [], why: '', discussion: '',
                 ourChoice: 'proportional', ourRate: 10,
                 extraTaxes: [{ id: 'e1', name: '', how: '', amount: '', reason: '' }]
             },
@@ -162,7 +386,28 @@
                 reflect: { feel: '', best: '', diff: '', next: '' }
             },
             lesson10: { bestLesson: '', reflection: '' },
-            progress: {}
+            progress: {},
+            workspace: {
+                groups: 6,
+                currencyName: '세심칩',
+                timer: { minutes: 3, seconds: 0, sound: true },
+                picker: { mode: 'student', noRepeat: true, drawn: [], history: [], last: '' },
+                vote: {
+                    question: '세심회의 · 우리 반 첫 세금은 무엇으로 정할까요?',
+                    options: [
+                        { id: 'v1', label: '소득세', count: 0 },
+                        { id: 'v2', label: '소비세', count: 0 },
+                        { id: 'v3', label: '교육세', count: 0 },
+                        { id: 'v4', label: '통행세', count: 0 }
+                    ],
+                    log: []
+                },
+                groupsData: defaultGroups(6),
+                quizShow: {
+                    save: { on: false, revealed: false },
+                    tax: { on: false, revealed: false }
+                }
+            }
         };
     }
 
@@ -239,6 +484,7 @@
 
     var saveTimer = null;
     var toastTimer = null;
+    var suppressSave = false;
 
     function timeStr() {
         var d = new Date();
@@ -248,8 +494,25 @@
     function setSaveStatus(text) { var n = $('save-status'); if (n) n.textContent = text; }
 
     function scheduleSave() {
+        if (suppressSave) return;
         clearTimeout(saveTimer);
         saveTimer = setTimeout(saveNow, 250);
+    }
+
+    function showSaveWarn(msg) {
+        var box = $('saveWarn');
+        if (!box) return;
+        if (!msg) { box.hidden = true; return; }
+        var m = $('saveWarn-msg');
+        if (m) m.textContent = msg;
+        box.hidden = false;
+    }
+
+    function saveErrorMessage(e) {
+        var isQuota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+        return isQuota
+            ? '저장 공간이 가득 찼어요. 상단의 JSON 내보내기로 백업한 뒤, 쓰지 않는 기록을 정리해 주세요.'
+            : '브라우저가 저장을 막았어요(시크릿 모드·저장 설정 확인). 상단의 JSON 내보내기로 백업해 두세요.';
     }
 
     function saveNow() {
@@ -257,18 +520,22 @@
             state.meta.updatedAt = new Date().toISOString();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             setSaveStatus('저장됨 · ' + timeStr());
+            showSaveWarn('');
+            return true;
         } catch (e) {
-            setSaveStatus('저장할 수 없음 (브라우저 저장소 확인)');
+            setSaveStatus('저장 실패 · JSON 백업 필요');
+            showSaveWarn(saveErrorMessage(e));
+            return false;
         }
     }
 
-    function toast(msg) {
+    function toast(msg, ms) {
         var n = $('toast');
         if (!n) return;
         n.textContent = msg;
         n.classList.add('is-on');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { n.classList.remove('is-on'); }, 2800);
+        toastTimer = setTimeout(function () { n.classList.remove('is-on'); }, ms || 2800);
     }
 
     function loadState() {
@@ -517,6 +784,28 @@
         }
     }
 
+    function groupLabel(g, i) {
+        var nm = g && typeof g.name === 'string' ? g.name.trim() : '';
+        return nm || ((i + 1) + '모둠');
+    }
+
+    function quizAwardHtml(quizKey) {
+        var opts = (state.workspace.groupsData || []).map(function (g, i) {
+            return '<option value="' + esc(g.id) + '">' + esc(groupLabel(g, i)) + '</option>';
+        }).join('');
+        if (!opts) return '';
+        return '<div class="quiz-award">' +
+            '<span class="quiz-award__label">🏆 모둠 점수 주기</span>' +
+            '<select class="quiz-award__select" aria-label="점수를 줄 모둠">' + opts + '</select>' +
+            '<button type="button" class="btn-sm" data-action="quiz-award" data-quiz="' + quizKey + '">+1점</button>' +
+            '</div>';
+    }
+
+    function quizHiddenMode(quizKey) {
+        var qs = state.workspace.quizShow && state.workspace.quizShow[quizKey];
+        return !!(qs && qs.on && !qs.revealed);
+    }
+
     function renderQuizzes() {
         var eco = $('eco-quiz');
         if (eco) {
@@ -532,11 +821,13 @@
 
         var save = $('save-quiz');
         if (save) {
+            var hideSave = quizHiddenMode('save');
             save.innerHTML = SAVE_QUIZ.map(function (item, idx) {
                 var ans = (state.lesson8.quiz || {})[item.id] || '';
-                var cls = ans ? (ans === item.answer ? ' is-right' : ' is-wrong') : '';
-                var fb = ans ? '<p class="quiz-feedback">' + (ans === item.answer ? '⭕ 맞아요! ' : '❌ 다시 생각해 보세요. ') + esc(item.why) + '</p>' : '';
-                return '<div class="quiz-item' + cls + '">' +
+                var isRight = ans === item.answer;
+                var cls = ans && !hideSave ? (isRight ? ' is-right' : ' is-wrong') : '';
+                var fb = ans && !hideSave ? '<p class="quiz-feedback">' + (isRight ? '⭕ 맞아요! ' : '❌ 다시 생각해 보세요. ') + esc(item.why) + '</p>' + (isRight ? quizAwardHtml('save') : '') : '';
+                return '<div class="quiz-item' + cls + '" data-quiz-item="save-' + item.id + '">' +
                     '<p class="quiz-item__q"><span class="quiz-no">Q' + (idx + 1) + '</span>' + esc(item.q) + '</p>' +
                     '<div class="quiz-item__choices">' +
                         '<button type="button" class="quiz-choice" data-action="quiz-answer" data-quiz="save" data-id="' + item.id + '" data-value="save" aria-pressed="' + (ans === 'save') + '">절세</button>' +
@@ -548,11 +839,13 @@
 
         var tax = $('tax-quiz');
         if (tax) {
+            var hideTax = quizHiddenMode('tax');
             tax.innerHTML = TAX_QUIZ.map(function (item, idx) {
                 var ans = (state.lesson9.taxQuiz || {})[item.id] || '';
-                var cls = ans ? (ans === item.answer ? ' is-right' : ' is-wrong') : '';
-                var fb = ans ? '<p class="quiz-feedback">' + (ans === item.answer ? '⭕ 맞아요! ' : '❌ 다시 생각해 보세요. ') + esc(item.why) + '</p>' : '';
-                return '<div class="quiz-item' + cls + '">' +
+                var isRight = ans === item.answer;
+                var cls = ans && !hideTax ? (isRight ? ' is-right' : ' is-wrong') : '';
+                var fb = ans && !hideTax ? '<p class="quiz-feedback">' + (isRight ? '⭕ 맞아요! ' : '❌ 다시 생각해 보세요. ') + esc(item.why) + '</p>' + (isRight ? quizAwardHtml('tax') : '') : '';
+                return '<div class="quiz-item' + cls + '" data-quiz-item="tax-' + item.id + '">' +
                     '<p class="quiz-item__q"><span class="quiz-no">문제 ' + (idx + 1) + '</span>' + esc(item.q) + '</p>' +
                     '<div class="quiz-item__choices">' +
                         '<button type="button" class="quiz-choice" data-action="quiz-answer" data-quiz="tax" data-id="' + item.id + '" data-value="more" aria-pressed="' + (ans === 'more') + '">예상보다 더 많이 걷혔다</button>' +
@@ -561,6 +854,38 @@
                     '</div>';
             }).join('');
         }
+        updateQuizBars();
+    }
+
+    function updateQuizBars() {
+        [
+            { key: 'save', items: SAVE_QUIZ, answers: state.lesson8.quiz || {} },
+            { key: 'tax', items: TAX_QUIZ, answers: state.lesson9.taxQuiz || {} }
+        ].forEach(function (cfg) {
+            var st = state.workspace.quizShow[cfg.key];
+            var toggle = $('qs-' + cfg.key + '-toggle');
+            var reveal = $('qs-' + cfg.key + '-reveal');
+            var score = $('qs-' + cfg.key + '-score');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', String(!!st.on));
+                toggle.textContent = st.on ? '🎬 퀴즈쇼 모드 켜짐' : '🎬 퀴즈쇼 모드';
+            }
+            if (reveal) {
+                reveal.hidden = !st.on;
+                reveal.setAttribute('aria-pressed', String(!!st.revealed));
+                reveal.textContent = st.revealed ? '🙈 정답 다시 가리기' : '✅ 정답 공개';
+            }
+            if (score) {
+                var answered = 0, correct = 0;
+                cfg.items.forEach(function (item) {
+                    var a = cfg.answers[item.id];
+                    if (a) { answered++; if (a === item.answer) correct++; }
+                });
+                score.textContent = (st.on && !st.revealed)
+                    ? ('푼 문제 ' + answered + ' / ' + cfg.items.length)
+                    : ('맞힌 문제 ' + correct + ' / ' + cfg.items.length + ' · 푼 문제 ' + answered);
+            }
+        });
     }
 
     function renderProgress() {
@@ -789,6 +1114,9 @@
                 ? '<strong>세법전 (소득세)</strong> — 우리 반의 소득세는 <strong>정액세</strong>로 걷는다. 소득이 많든 적든 모두 같은 금액을 낸다.'
                 : '<strong>세법전 (소득세)</strong> — 우리 반의 소득세는 <strong>비례세</strong>로 걷는다. 번 소득의 ' + fmtDec(num(L.ourRate), 1) + '%를 낸다.';
         }
+
+        renderL3Svg(fA, fB, pA, pB, cur);
+        renderL3VoteTally();
     }
 
     function updateLesson4() {
@@ -846,6 +1174,7 @@
         }
         var sp = $('l4-sum-pct'); if (sp) sp.textContent = fmtDec(sum, 1) + '%';
         var lt = $('l4-legend-total'); if (lt) lt.textContent = fmt(total * sum / 100) + cur;
+        renderL4Donut(items, sum, total, cur);
     }
 
     function updateLesson5() {
@@ -861,6 +1190,7 @@
         var bp = $('l5-bar-price'); if (bp) bp.style.width = (100 - taxShare) + '%';
         var clause = $('l5-clause');
         if (clause) clause.innerHTML = '<strong>세법전 (소비세)</strong> — ' + esc(consumptionClause(L5));
+        renderL5Svg(price, tax, total, cur, rate);
     }
 
     function updateLesson6() {
@@ -951,6 +1281,903 @@
         var v = state.lesson10.bestLesson;
         var l = LESSONS.filter(function (x) { return String(x.n) === String(v); })[0];
         out.textContent = l ? l.n + '차시 · ' + l.title : '아직 고르지 않았어요';
+    }
+
+    /* ---------------- SVG 차트 ---------------- */
+
+    var CHART_COLORS = ['#4f46e5', '#0d9488', '#f59e0b', '#e11d48', '#7c3aed', '#0891b2', '#65a30d', '#db2777', '#2563eb', '#ea580c'];
+
+    function renderL3Svg(fA, fB, pA, pB, cur) {
+        var box = $('l3-svg');
+        if (!box) return;
+        var bars = [
+            { label: '정액세', sub: 'A 고소득', val: fA.burden, danger: fA.remain < 0, cls: 'fill-a' },
+            { label: '정액세', sub: 'B 저소득', val: fB.burden, danger: fB.remain < 0, cls: 'fill-b' },
+            { label: '비례세', sub: 'A 고소득', val: pA.burden, danger: false, cls: 'fill-a' },
+            { label: '비례세', sub: 'B 저소득', val: pB.burden, danger: false, cls: 'fill-b' }
+        ];
+        var maxVal = 0;
+        bars.forEach(function (b) { if (b.val !== null && isFinite(b.val)) maxVal = Math.max(maxVal, b.val); });
+        var scale = Math.max(100, Math.ceil(maxVal / 50) * 50);
+        var W = 560, H = 198, left = 40, top = 20, plotH = 126;
+        var baseY = top + plotH;
+        var plotW = W - left - 12;
+        var slotW = plotW / bars.length;
+        var barW = 54;
+        var html = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="svg-chart__svg" aria-hidden="true" focusable="false">';
+        for (var k = 0; k <= 4; k++) {
+            var gv = scale * k / 4;
+            var gy = baseY - (gv / scale) * plotH;
+            html += '<line class="svg-grid" x1="' + left + '" y1="' + gy.toFixed(1) + '" x2="' + (W - 12) + '" y2="' + gy.toFixed(1) + '"/>';
+            html += '<text class="svg-axis" x="' + (left - 6) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + Math.round(gv) + '%</text>';
+        }
+        bars.forEach(function (b, i) {
+            var val = (b.val === null || !isFinite(b.val)) ? 0 : Math.max(0, b.val);
+            var shown = Math.min(val, scale);
+            var h = (shown / scale) * plotH;
+            var x = left + i * slotW + (slotW - barW) / 2;
+            var y = baseY - h;
+            html += '<rect class="svg-bar ' + b.cls + (b.danger ? ' is-danger' : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(0, h).toFixed(1) + '" rx="6"><title>' + esc(b.label + ' ' + b.sub + ' 부담률') + '</title></rect>';
+            var txt = b.val === null ? '—' : pctText(b.val);
+            html += '<text class="svg-val" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + esc(txt) + '</text>';
+            html += '<text class="svg-cat" x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 17) + '" text-anchor="middle">' + esc(b.label) + '</text>';
+            html += '<text class="svg-sub" x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 32) + '" text-anchor="middle">' + esc(b.sub) + '</text>';
+        });
+        html += '</svg>';
+        box.innerHTML = html;
+        box.setAttribute('aria-label', '부담률 비교 막대그래프 · 정액세 A ' + (fA.burden === null ? '—' : pctText(fA.burden)) + ', B ' + (fB.burden === null ? '—' : pctText(fB.burden)) + ' · 비례세 A ' + (pA.burden === null ? '—' : pctText(pA.burden)) + ', B ' + (pB.burden === null ? '—' : pctText(pB.burden)));
+    }
+
+    function renderL3VoteTally() {
+        var box = $('l3-vote-chart');
+        if (!box) return;
+        var L = state.lesson3;
+        var eq = Math.max(0, num(L.equalityVotes)), eqx = Math.max(0, num(L.equityVotes));
+        var total = eq + eqx;
+        if (!total) {
+            box.innerHTML = '<p class="hint vote-tally__empty">아직 표가 없어요. 왼쪽·오른쪽 그림 중 더 공평하다고 생각하는 쪽 버튼을 눌러 주세요.</p>';
+            return;
+        }
+        var max = Math.max(eq, eqx);
+        var tie = eq === eqx;
+        var rows = [
+            { label: '🟰 똑같이 (Equality)', n: eq, p: eq / total * 100, lead: eq === max, cls: 'fill-a' },
+            { label: '🪜 차이를 고려 (Equity)', n: eqx, p: eqx / total * 100, lead: eqx === max, cls: 'fill-b' }
+        ];
+        var html = rows.map(function (r) {
+            return '<div class="vote-tally__row' + (r.lead ? ' is-leader' : '') + '">' +
+                '<span class="vote-tally__label">' + esc(r.label) + (r.lead ? ' <b class="vote-tally__badge">' + (tie ? '공동 1위' : '1위') + '</b>' : '') + '</span>' +
+                '<div class="vote-tally__track"><div class="vote-tally__fill ' + r.cls + '" style="width:' + r.p.toFixed(1) + '%"></div></div>' +
+                '<span class="vote-tally__val">' + fmt(r.n) + '표 · ' + pctText(r.p) + '</span>' +
+                '</div>';
+        }).join('');
+        html += '<p class="vote-tally__total">합계 ' + fmt(total) + '표' + (tie ? ' · 지금은 두 쪽이 똑 같아요!' : '') + '</p>';
+        box.innerHTML = html;
+    }
+
+    function renderL4Donut(items, sum, total, cur) {
+        var box = $('l4-svg');
+        if (!box) return;
+        var active = [];
+        (items || []).forEach(function (it, i) {
+            var p = Math.max(0, num(it.pct));
+            if (p > 0) active.push({ label: (it.label || '').trim() || ('항목 ' + (i + 1)), p: p, color: CHART_COLORS[i % CHART_COLORS.length] });
+        });
+        if (!active.length || sum <= 0) {
+            box.innerHTML = '<p class="hint">비율을 정하면 예산 배분 도넛 차트가 그려져요.</p>';
+            box.setAttribute('aria-label', '예산 배분 도넛 차트 (아직 비율이 없어요)');
+            return;
+        }
+        var r = 52, cx = 74, cy = 74, C = 2 * Math.PI * r;
+        var denom = Math.max(sum, 100);
+        var offset = 0;
+        var segs = active.map(function (a) {
+            var len = a.p / denom * C;
+            var seg = '<circle class="donut-seg" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + a.color + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+            offset += len;
+            return seg;
+        }).join('');
+        box.innerHTML = '<svg viewBox="0 0 148 148" class="svg-chart__svg svg-donut" aria-hidden="true" focusable="false">' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--surface-3)" stroke-width="22"/>' + segs +
+            '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" class="svg-donut__value">' + esc(fmtDec(sum, 1) + '%') + '</text>' +
+            '<text x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" class="svg-donut__sub">' + esc(fmt(total * sum / 100) + cur) + '</text>' +
+            '</svg>';
+        box.setAttribute('aria-label', '예산 배분 도넛 차트 · ' + active.map(function (a) { return a.label + ' ' + fmtDec(a.p, 1) + '%'; }).join(', '));
+    }
+
+    function renderL5Svg(price, tax, total, cur) {
+        var box = $('l5-svg');
+        if (!box) return;
+        var W = 560, rowH = 30, gap = 14, top = 6, left = 68, rightPad = 128, plotW = W - left - rightPad;
+        var rows = [
+            { label: '물건값', val: price, cls: 'fill-a' },
+            { label: '소비세', val: tax, cls: 'fill-rose' }
+        ];
+        var H = top + rows.length * (rowH + gap) + 4;
+        var html = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="svg-chart__svg" aria-hidden="true" focusable="false">';
+        rows.forEach(function (r, i) {
+            var y = top + i * (rowH + gap);
+            var w = total > 0 ? Math.max(0, Math.min(1, r.val / total)) * plotW : 0;
+            var pct = total > 0 ? r.val / total * 100 : 0;
+            html += '<text class="svg-cat" x="0" y="' + (y + rowH / 2 + 5) + '">' + esc(r.label) + '</text>' +
+                '<rect class="svg-track" x="' + left + '" y="' + y + '" width="' + plotW + '" height="' + rowH + '" rx="7"/>' +
+                (w > 0 ? '<rect class="svg-bar ' + r.cls + '" x="' + left + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + rowH + '" rx="7"/>' : '') +
+                '<text class="svg-val" x="' + (left + plotW + 8) + '" y="' + (y + rowH / 2 + 5) + '">' + esc(fmt(r.val) + cur + ' · ' + pctText(pct)) + '</text>';
+        });
+        html += '</svg>';
+        box.innerHTML = html;
+        var pp = total > 0 ? price / total * 100 : 0, tp = total > 0 ? tax / total * 100 : 0;
+        box.setAttribute('aria-label', '물건값 ' + fmt(price) + cur + ' (' + pctText(pp) + '), 소비세 ' + fmt(tax) + cur + ' (' + pctText(tp) + ')');
+    }
+
+    /* ---------------- 수업 운영 워크스페이스 ---------------- */
+
+    function normalizeGroups() {
+        if (!state.workspace || typeof state.workspace !== 'object') state.workspace = defaultState().workspace;
+        var w = state.workspace;
+        var defW = defaultState().workspace;
+        if (!w.timer || typeof w.timer !== 'object') w.timer = defW.timer;
+        if (!w.picker || typeof w.picker !== 'object') w.picker = defW.picker;
+        if (!w.vote || typeof w.vote !== 'object') w.vote = defW.vote;
+        if (!w.quizShow || typeof w.quizShow !== 'object') w.quizShow = defW.quizShow;
+        ['save', 'tax'].forEach(function (k) {
+            if (!w.quizShow[k] || typeof w.quizShow[k] !== 'object') w.quizShow[k] = { on: false, revealed: false };
+            w.quizShow[k].on = !!w.quizShow[k].on;
+            w.quizShow[k].revealed = !!w.quizShow[k].revealed;
+        });
+        var n = Math.round(num(w.groups));
+        if (!isFinite(n) || n < 1) n = 6;
+        if (n > 12) n = 12;
+        w.groups = n;
+        var arr = Array.isArray(w.groupsData) ? w.groupsData : [];
+        var out = [], used = {};
+        for (var i = 0; i < n; i++) {
+            var g = (arr[i] && typeof arr[i] === 'object') ? arr[i] : {};
+            var id = (typeof g.id === 'string' && g.id && !used[g.id]) ? g.id : ('g' + (i + 1));
+            while (used[id]) id = 'g' + (i + 1) + '_' + Math.floor(Math.random() * 1000);
+            used[id] = true;
+            var name = typeof g.name === 'string' ? g.name.slice(0, 16) : ((i + 1) + '모둠');
+            var score = Math.round(num(g.score));
+            out.push({ id: id, name: name, score: isFinite(score) ? score : 0 });
+        }
+        w.groupsData = out;
+        if (typeof w.currencyName !== 'string') w.currencyName = '세심칩';
+        w.currencyName = w.currencyName.slice(0, 12);
+        var v = w.vote;
+        if (typeof v.question !== 'string') v.question = '';
+        v.question = v.question.slice(0, 80);
+        if (!Array.isArray(v.options)) v.options = clone(defW.vote.options);
+        v.options = v.options.filter(function (o) { return o && typeof o === 'object'; }).slice(0, 20).map(function (o, idx) {
+            return {
+                id: (typeof o.id === 'string' && o.id) ? o.id : ('v' + (idx + 1)),
+                label: typeof o.label === 'string' ? o.label.slice(0, 30) : '',
+                count: Math.max(0, Math.round(num(o.count)))
+            };
+        });
+        if (!Array.isArray(v.log)) v.log = [];
+        v.log = v.log.filter(function (e) { return e && typeof e === 'object' && typeof e.id === 'string' && typeof e.delta === 'number'; }).slice(-200);
+        if (!Array.isArray(w.picker.drawn)) w.picker.drawn = [];
+        if (!Array.isArray(w.picker.history)) w.picker.history = [];
+        w.picker.drawn = w.picker.drawn.filter(function (x) { return typeof x === 'string' || typeof x === 'number'; }).map(String).slice(0, 100);
+        w.picker.history = w.picker.history.filter(function (x) { return typeof x === 'string' || typeof x === 'number'; }).map(String).slice(0, 12);
+        if (w.picker.mode !== 'group') w.picker.mode = 'student';
+        w.picker.noRepeat = w.picker.noRepeat !== false;
+        if (typeof w.picker.last !== 'string') w.picker.last = '';
+        var tm = Math.round(num(w.timer.minutes)), ts = Math.round(num(w.timer.seconds));
+        if (!isFinite(tm) || tm < 0) tm = 0;
+        if (tm > 60) tm = 60;
+        if (!isFinite(ts) || ts < 0) ts = 0;
+        if (ts > 59) ts = 59;
+        if (tm === 0 && ts === 0) { tm = 3; ts = 0; }
+        w.timer.minutes = tm; w.timer.seconds = ts; w.timer.sound = w.timer.sound !== false;
+    }
+
+    function renderScoreboard() {
+        var wrap = $('group-scoreboard');
+        if (!wrap) return;
+        var groups = state.workspace.groupsData || [];
+        var maxScore = 0;
+        groups.forEach(function (g) { if (num(g.score) > maxScore) maxScore = num(g.score); });
+        wrap.innerHTML = groups.map(function (g, i) {
+            var leader = maxScore > 0 && num(g.score) === maxScore;
+            var label = groupLabel(g, i);
+            return '<div class="score-row' + (leader ? ' is-leader' : '') + '" data-score-row="' + i + '">' +
+                '<span class="score-row__crown" aria-hidden="true">' + (leader ? '👑' : '') + '</span>' +
+                '<input type="text" class="score-row__name" data-score-name="' + i + '" value="' + esc(g.name || '') + '" maxlength="16" placeholder="' + esc((i + 1) + '모둠') + '" aria-label="' + (i + 1) + '번째 모둠 이름">' +
+                '<span class="score-row__score" data-score-val="' + i + '">' + fmt(num(g.score)) + '</span>' +
+                '<div class="score-row__btns">' +
+                    '<button type="button" class="score-btn score-btn--minus" data-action="score-delta" data-index="' + i + '" data-delta="-1" aria-label="' + esc(label) + ' 1점 빼기">−1</button>' +
+                    '<button type="button" class="score-btn" data-action="score-delta" data-index="' + i + '" data-delta="1" aria-label="' + esc(label) + ' 1점 더하기">+1</button>' +
+                    '<button type="button" class="score-btn" data-action="score-delta" data-index="' + i + '" data-delta="5" aria-label="' + esc(label) + ' 5점 더하기">+5</button>' +
+                '</div>' +
+                '</div>';
+        }).join('');
+        var gc = $('group-count');
+        if (gc && document.activeElement !== gc) gc.value = state.workspace.groups;
+        var sc = $('score-currency');
+        if (sc) sc.textContent = '학급 화폐 이름: ' + (state.workspace.currencyName || '세심칩') + ' · 모둠 이름은 바로 고칠 수 있고, 점수는 이 브라우저에 자동 저장됩니다.';
+        renderPresentScore();
+    }
+
+    function renderPresentScore() {
+        var grid = $('present-score-grid');
+        if (!grid) return;
+        var groups = state.workspace.groupsData || [];
+        var maxScore = 0;
+        groups.forEach(function (g) { if (num(g.score) > maxScore) maxScore = num(g.score); });
+        grid.innerHTML = groups.map(function (g, i) {
+            var leader = maxScore > 0 && num(g.score) === maxScore;
+            return '<div class="present-score-card' + (leader ? ' is-leader' : '') + '">' +
+                '<span class="present-score-card__name">' + (leader ? '👑 ' : '') + esc(groupLabel(g, i)) + '</span>' +
+                '<strong class="present-score-card__score">' + fmt(num(g.score)) + '</strong>' +
+                '</div>';
+        }).join('');
+    }
+
+    function setGroupCount(val) {
+        var n = Math.round(num(val));
+        if (!isFinite(n) || n < 1) n = 1;
+        if (n > 12) n = 12;
+        state.workspace.groups = n;
+        normalizeGroups();
+        state.workspace.picker.drawn = [];
+        renderScoreboard();
+        if (drawerTool === 'picker') renderPicker();
+        if (presentOpen) renderPresentScore();
+        scheduleSave();
+    }
+
+    /* ---------------- 랜덤 뽑기 ---------------- */
+
+    var pickerRolling = false;
+
+    function pickerCandidates() {
+        if (state.workspace.picker.mode === 'group') {
+            return (state.workspace.groupsData || []).map(function (g, i) { return groupLabel(g, i); });
+        }
+        var n = Math.max(1, Math.min(60, Math.round(num(state.country.students)) || 1));
+        var arr = [];
+        for (var i = 1; i <= n; i++) arr.push(i + '번');
+        return arr;
+    }
+
+    function pickerPool() {
+        var all = pickerCandidates();
+        var pk = state.workspace.picker;
+        if (!pk.noRepeat) return all.slice();
+        var drawn = pk.drawn || [];
+        return all.filter(function (c) { return drawn.indexOf(c) === -1; });
+    }
+
+    function renderPicker() {
+        var pk = state.workspace.picker;
+        $$('#ops-pane-picker [data-action="picker-mode"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === pk.mode)); });
+        var nr = $('picker-norepeat');
+        if (nr) nr.checked = !!pk.noRepeat;
+        var all = pickerCandidates(), pool = pickerPool();
+        var unit = pk.mode === 'group' ? '모둠' : '명';
+        var poolEl = $('picker-pool');
+        if (poolEl) {
+            poolEl.textContent = pk.noRepeat
+                ? ('전체 ' + all.length + unit + ' 중 ' + (all.length - pool.length) + unit + ' 뽑음 · 남은 후보 ' + pool.length + unit)
+                : ('전체 ' + all.length + unit + ' · 중복 제외가 꺼져 있어 매번 모두가 후보예요.');
+        }
+        var drawBtn = $('picker-draw');
+        if (drawBtn) drawBtn.disabled = pool.length === 0;
+        var hist = $('picker-history');
+        if (hist) {
+            var h = pk.history || [];
+            hist.innerHTML = h.length
+                ? '<span class="picker-history__label">최근 뽑힘</span>' + h.map(function (x, i) { return '<span class="picker-chip' + (i === 0 ? ' is-latest' : '') + '">' + esc(x) + '</span>'; }).join('')
+                : '<span class="picker-history__label">아직 뽑힌 사람·모둠이 없어요.</span>';
+        }
+        var res = $('picker-result');
+        if (res && !pickerRolling) {
+            res.classList.remove('is-rolling');
+            if (pool.length === 0 && !pk.last) {
+                res.textContent = '모두 뽑았어요! ‘다시 채우기’를 눌러 주세요.';
+            } else if (pk.last) {
+                res.textContent = pk.last;
+                res.classList.add('is-on');
+            } else {
+                res.classList.remove('is-on');
+                res.textContent = pk.mode === 'group' ? '🎲 뽑기를 눌러 모둠을 골라 보세요' : '🎲 뽑기를 눌러 번호를 골라 보세요';
+            }
+        }
+    }
+
+    function pickerDraw() {
+        if (pickerRolling) return;
+        var pk = state.workspace.picker;
+        var pool = pickerPool();
+        var res = $('picker-result');
+        if (!pool.length) { toast('남은 후보가 없어요. ‘다시 채우기’를 눌러 주세요.'); return; }
+        var finalPick = pool[Math.floor(Math.random() * pool.length)];
+        var reduce = false;
+        try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { /* ignore */ }
+        var finish = function () {
+            pickerRolling = false;
+            if (pk.noRepeat && pk.drawn.indexOf(finalPick) === -1) pk.drawn.push(finalPick);
+            pk.history = [finalPick].concat((pk.history || []).filter(function (x) { return x !== finalPick; })).slice(0, 12);
+            pk.last = finalPick;
+            if (res) { res.textContent = finalPick; res.classList.remove('is-rolling'); res.classList.add('is-on'); }
+            var pane = $('ops-pane-picker');
+            if (pane && !reduce) {
+                pane.classList.add('is-flash');
+                setTimeout(function () { pane.classList.remove('is-flash'); }, 420);
+            }
+            renderPicker();
+            scheduleSave();
+        };
+        if (reduce) { finish(); return; }
+        pickerRolling = true;
+        if (res) { res.classList.remove('is-on'); res.classList.add('is-rolling'); }
+        var ticks = 0;
+        var id = setInterval(function () {
+            ticks++;
+            if (res) res.textContent = pool[Math.floor(Math.random() * pool.length)] || pool[0];
+            if (ticks >= 9) { clearInterval(id); finish(); }
+        }, 55);
+    }
+
+    function pickerRefill() {
+        state.workspace.picker.drawn = [];
+        renderPicker();
+        scheduleSave();
+        toast('뽑을 수 있는 사람·모둠을 다시 채웠어요.');
+    }
+
+    /* ---------------- 실시간 투표 ---------------- */
+
+    function voteStats() {
+        var v = state.workspace.vote;
+        var opts = (v.options || []).map(function (o, i) {
+            return { id: o.id, label: (o.label || '').trim() || ('후보 ' + (i + 1)), count: Math.max(0, num(o.count)) };
+        });
+        var total = opts.reduce(function (a, o) { return a + o.count; }, 0);
+        var max = 0;
+        opts.forEach(function (o) { if (o.count > max) max = o.count; });
+        var leaders = max > 0 ? opts.filter(function (o) { return o.count === max; }) : [];
+        opts.forEach(function (o) { o.pct = total > 0 ? o.count / total * 100 : 0; o.lead = max > 0 && o.count === max; });
+        return { opts: opts, total: total, max: max, leaders: leaders };
+    }
+
+    function renderVote() {
+        var v = state.workspace.vote;
+        var q = $('vote-question');
+        if (q && document.activeElement !== q) q.value = v.question || '';
+        var list = $('vote-list');
+        if (list) {
+            list.innerHTML = v.options.map(function (o, i) {
+                var label = (o.label || '').trim() || ('후보 ' + (i + 1));
+                return '<div class="vote-row" data-vote-row="' + i + '">' +
+                    '<input type="text" class="vote-row__label" data-vote-label="' + i + '" value="' + esc(o.label || '') + '" maxlength="30" placeholder="후보 ' + (i + 1) + '" aria-label="' + (i + 1) + '번째 후보 이름">' +
+                    '<span class="vote-row__count" data-vote-count="' + i + '">' + fmt(num(o.count)) + '표</span>' +
+                    '<div class="vote-row__btns">' +
+                        '<button type="button" class="score-btn score-btn--minus" data-action="vote-tally" data-id="' + esc(o.id) + '" data-delta="-1" aria-label="' + esc(label) + ' 표 1 빼기">−1</button>' +
+                        '<button type="button" class="score-btn" data-action="vote-tally" data-id="' + esc(o.id) + '" data-delta="1" aria-label="' + esc(label) + ' 표 1 더하기">+1</button>' +
+                    '</div>' +
+                    '<button type="button" class="icon-x" data-action="vote-remove" data-id="' + esc(o.id) + '" aria-label="' + esc(label) + ' 후보 삭제">✕</button>' +
+                    '</div>';
+            }).join('') || '<p class="hint">후보가 없어요. ‘+ 후보 추가’로 후보를 만들어 주세요.</p>';
+        }
+        renderVoteSummary();
+    }
+
+    function updateVoteCountsDom() {
+        state.workspace.vote.options.forEach(function (o, i) {
+            var el = document.querySelector('[data-vote-count="' + i + '"]');
+            if (el) el.textContent = fmt(num(o.count)) + '표';
+        });
+    }
+
+    function renderVoteSummary() {
+        var sum = $('vote-summary');
+        var svgBox = $('vote-svg');
+        var st = voteStats();
+        if (sum) {
+            if (!st.total) sum.textContent = '아직 표가 없어요. 후보 옆 +1을 눌러 표를 세어 주세요.';
+            else if (st.leaders.length === 1) sum.textContent = '🏆 1위 ' + st.leaders[0].label + ' · ' + fmt(st.leaders[0].count) + '표 (' + pctText(st.leaders[0].pct) + ') · 전체 ' + fmt(st.total) + '표';
+            else sum.textContent = '공동 1위 ' + st.leaders.map(function (o) { return o.label; }).join(', ') + ' · ' + fmt(st.max) + '표 (' + pctText(st.leaders[0].pct) + ') · 전체 ' + fmt(st.total) + '표';
+        }
+        if (!svgBox) return;
+        if (!st.opts.length) { svgBox.innerHTML = ''; svgBox.setAttribute('aria-label', '투표 결과 막대그래프 (후보 없음)'); return; }
+        var maxCount = Math.max(1, st.max);
+        var W = 380, rowH = 30, gap = 8, top = 6, left = 96, plotW = W - left - 62;
+        var H = top + st.opts.length * (rowH + gap) + 2;
+        var html = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="svg-chart__svg" aria-hidden="true" focusable="false">';
+        st.opts.forEach(function (o, i) {
+            var y = top + i * (rowH + gap);
+            var w = o.count / maxCount * plotW;
+            var label = o.label.length > 8 ? o.label.slice(0, 8) + '…' : o.label;
+            html += '<text class="svg-cat" x="0" y="' + (y + rowH / 2 + 5) + '">' + esc(label) + '</text>' +
+                '<rect class="svg-track" x="' + left + '" y="' + y + '" width="' + plotW + '" height="' + rowH + '" rx="7"/>' +
+                (w > 0 ? '<rect class="svg-bar ' + (o.lead ? 'fill-win' : 'fill-a') + '" x="' + left + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + rowH + '" rx="7"/>' : '') +
+                '<text class="svg-val" x="' + W + '" y="' + (y + rowH / 2 + 5) + '" text-anchor="end">' + esc(fmt(o.count) + '표 · ' + pctText(o.pct)) + '</text>';
+        });
+        html += '</svg>';
+        svgBox.innerHTML = html;
+        svgBox.setAttribute('aria-label', '투표 결과 막대그래프 · ' + st.opts.map(function (o) { return o.label + ' ' + fmt(o.count) + '표'; }).join(', '));
+    }
+
+    /* ---------------- 타이머 ---------------- */
+
+    var timer = { running: false, remainMs: 0, totalMs: 0, endAt: 0, tickId: null };
+    var audioCtx = null;
+
+    function timerConfigMs() {
+        var t = state.workspace.timer;
+        return (Math.max(0, num(t.minutes)) * 60 + Math.max(0, num(t.seconds))) * 1000;
+    }
+
+    function fmtClock(ms) {
+        var s = Math.max(0, Math.ceil(ms / 1000));
+        var m = Math.floor(s / 60), r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function syncTimerInputs() {
+        var t = state.workspace.timer;
+        var mi = $('timer-min'), se = $('timer-sec');
+        if (mi && document.activeElement !== mi) mi.value = t.minutes;
+        if (se && document.activeElement !== se) se.value = t.seconds;
+    }
+
+    function ensureAudio() {
+        try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        } catch (e) { return null; }
+    }
+
+    function beep() {
+        if (!state.workspace.timer.sound) return;
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+            var now = ctx.currentTime;
+            [0, 0.22, 0.44].forEach(function (off) {
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 880;
+                gain.gain.setValueAtTime(0.0001, now + off);
+                gain.gain.exponentialRampToValueAtTime(0.22, now + off + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + off);
+                osc.stop(now + off + 0.18);
+            });
+        } catch (e) { /* 소리를 낼 수 없어도 타이머는 계속 동작 */ }
+    }
+
+    function updateTimerUI() {
+        var txt = fmtClock(timer.remainMs);
+        var t = state.workspace.timer;
+        var percent = timer.totalMs > 0 ? Math.max(0, Math.min(100, (timer.totalMs - timer.remainMs) / timer.totalMs * 100)) : 0;
+        var ending = timer.running && timer.remainMs <= 10000;
+        ['timer-display', 'present-timer'].forEach(function (id) {
+            var el = $(id);
+            if (el) { el.textContent = txt; el.classList.toggle('is-ending', ending); }
+        });
+        ['timer-fill', 'present-timer-fill'].forEach(function (id) {
+            var el = $(id);
+            if (el) el.style.width = percent + '%';
+        });
+        var badge = $('ops-bar-timer');
+        if (badge) {
+            var active = timer.running || (timer.remainMs < timer.totalMs && timer.remainMs > 0);
+            badge.hidden = !active;
+            badge.textContent = (timer.running ? '⏱️ ' : '⏸ ') + txt;
+        }
+        var startLabel = timer.running ? '⏸ 일시정지' : ((timer.remainMs < timer.totalMs && timer.remainMs > 0) ? '▶ 계속' : '▶ 시작');
+        ['timer-start', 'present-timer-toggle'].forEach(function (id) {
+            var b = $(id);
+            if (b) b.textContent = startLabel;
+        });
+        var soundBtn = $('timer-sound');
+        if (soundBtn) {
+            soundBtn.setAttribute('aria-pressed', String(!!t.sound));
+            soundBtn.textContent = t.sound ? '🔔 소리 켜짐' : '🔕 소리 꺼짐';
+        }
+        $$('#ops-pane-timer [data-action="timer-preset"], #present [data-action="timer-preset"]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(num(b.dataset.min) === num(t.minutes) && num(t.seconds) === 0));
+        });
+    }
+
+    function timerReset(silent) {
+        if (timer.tickId) { clearInterval(timer.tickId); timer.tickId = null; }
+        timer.running = false;
+        timer.totalMs = timerConfigMs();
+        timer.remainMs = timer.totalMs;
+        syncTimerInputs();
+        updateTimerUI();
+        if (!silent) toast('타이머를 처음 시간으로 되돌렸어요.');
+    }
+
+    function timerToggle() {
+        if (timer.running) {
+            timer.remainMs = Math.max(0, timer.endAt - Date.now());
+            timer.running = false;
+            if (timer.tickId) { clearInterval(timer.tickId); timer.tickId = null; }
+            updateTimerUI();
+            return;
+        }
+        if (timer.remainMs <= 0) { timer.totalMs = timerConfigMs(); timer.remainMs = timer.totalMs; }
+        if (timer.remainMs <= 0) { toast('시간을 1초 이상으로 정해 주세요.'); return; }
+        ensureAudio();
+        timer.running = true;
+        timer.endAt = Date.now() + timer.remainMs;
+        if (timer.tickId) clearInterval(timer.tickId);
+        timer.tickId = setInterval(timerTick, 200);
+        updateTimerUI();
+    }
+
+    function timerTick() {
+        var remain = Math.max(0, timer.endAt - Date.now());
+        timer.remainMs = remain;
+        if (remain <= 0) {
+            timer.running = false;
+            if (timer.tickId) { clearInterval(timer.tickId); timer.tickId = null; }
+            updateTimerUI();
+            beep();
+            toast('⏰ 시간이 끝났어요!');
+            return;
+        }
+        updateTimerUI();
+    }
+
+    function setTimerPreset(min) {
+        var m = Math.max(0, Math.min(60, Math.round(num(min))));
+        state.workspace.timer.minutes = m;
+        state.workspace.timer.seconds = 0;
+        timerReset(true);
+        scheduleSave();
+        toast('타이머를 ' + m + '분으로 맞췄어요.');
+    }
+
+    function setTimerFromInputs() {
+        var mi = $('timer-min'), se = $('timer-sec');
+        var m = Math.round(num(mi && mi.value)), s = Math.round(num(se && se.value));
+        if (!isFinite(m) || m < 0) m = 0;
+        if (m > 60) m = 60;
+        if (!isFinite(s) || s < 0) s = 0;
+        if (s > 59) s = 59;
+        if (m === 0 && s === 0) {
+            toast('시간을 1초 이상으로 정해 주세요.');
+            return;
+        }
+        state.workspace.timer.minutes = m;
+        state.workspace.timer.seconds = s;
+        timerReset(true);
+        scheduleSave();
+    }
+
+    function toggleTimerSound() {
+        state.workspace.timer.sound = !state.workspace.timer.sound;
+        if (state.workspace.timer.sound) ensureAudio();
+        updateTimerUI();
+        scheduleSave();
+        toast(state.workspace.timer.sound ? '타이머 종료 알림음을 켰어요.' : '타이머 알림음을 껐어요.');
+    }
+
+    /* ---------------- 교사용 가이드 ---------------- */
+
+    function guideForTab(tab) {
+        if (tab === 'check') return GUIDE_CHECK;
+        var n = parseInt(String(tab || '').replace('step-', ''), 10);
+        var meta = LESSON_META.filter(function (m) { return m.n === n; })[0] || LESSON_META[0];
+        var lesson = LESSONS.filter(function (l) { return l.n === meta.n; })[0];
+        return { title: meta.n + '차시 · ' + (lesson ? lesson.title : ''), question: meta.question, guide: meta.guide };
+    }
+
+    function renderGuide() {
+        var box = $('guide-body');
+        if (!box) return;
+        var g = guideForTab(currentTab);
+        var body = g.guide ? g.guide : g;
+        box.innerHTML =
+            '<p class="guide-title">' + esc(g.title || '수업 정리') + '</p>' +
+            (g.question ? '<p class="guide-question">핵심 질문 — ' + esc(g.question) + '</p>' : '') +
+            '<details class="guide-details" open><summary>💬 핵심 발문</summary><ul>' + body.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></details>' +
+            '<details class="guide-details" open><summary>⏱️ 시간 배분</summary><p>' + esc(body.time) + '</p></details>' +
+            '<details class="guide-details" open><summary>⚠️ 흔한 오개념 · 수업 팁</summary><ul>' + body.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
+    }
+
+    /* ---------------- 수업 운영 툴바 · 발표 모드 ---------------- */
+
+    var drawerTool = '';
+    var presentOpen = false;
+    var presentLesson = 0;
+    var presentView = 'lesson';
+    var presentOpener = null;
+
+    function openDrawer(tool) {
+        if (TOOL_IDS.indexOf(tool) === -1 || presentOpen) return;
+        drawerTool = tool;
+        var drawer = $('ops-drawer');
+        if (drawer) drawer.hidden = false;
+        TOOL_IDS.forEach(function (id) { var p = $('ops-pane-' + id); if (p) p.hidden = id !== tool; });
+        $$('#ops-bar [data-action="tool-open"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tool === tool)); });
+        var title = $('ops-drawer-title');
+        if (title) title.textContent = TOOL_TITLES[tool] || '수업 운영 도구';
+        if (tool === 'timer') { syncTimerInputs(); updateTimerUI(); }
+        else if (tool === 'picker') renderPicker();
+        else if (tool === 'score') renderScoreboard();
+        else if (tool === 'vote') renderVote();
+        else if (tool === 'guide') renderGuide();
+    }
+
+    function closeDrawer() {
+        if (!drawerTool) return;
+        drawerTool = '';
+        var drawer = $('ops-drawer');
+        if (drawer) drawer.hidden = true;
+        $$('#ops-bar [data-action="tool-open"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    }
+
+    function parseHash() {
+        var h = (location.hash || '').replace(/^#/, '');
+        var res = { tab: null, tool: null };
+        if (!h) return res;
+        var parts = h.split('&');
+        if (TAB_IDS.indexOf(parts[0]) !== -1) res.tab = parts[0];
+        parts.forEach(function (p) {
+            var m = /^tool=([a-z]+)$/.exec(p);
+            if (m && TOOL_IDS.indexOf(m[1]) !== -1) res.tool = m[1];
+        });
+        return res;
+    }
+
+    function updatePresent() {
+        if (!presentOpen) return;
+        var meta = LESSON_META.filter(function (m) { return m.n === presentLesson; })[0] || LESSON_META[0];
+        var lesson = LESSONS.filter(function (l) { return l.n === presentLesson; })[0];
+        var chip = $('present-chip');
+        if (chip) chip.textContent = meta.n + '차시 / 10';
+        var title = $('present-title');
+        if (title) title.textContent = lesson ? lesson.title : '';
+        var q = $('present-question');
+        if (q) q.textContent = meta.question;
+        var list = $('present-missions');
+        if (list) list.innerHTML = meta.missions.map(function (m, i) { return '<li><span>' + (i + 1) + '</span>' + esc(m) + '</li>'; }).join('');
+        var lessonView = $('present-lesson'), scoreView = $('present-score');
+        if (lessonView) lessonView.hidden = presentView !== 'lesson';
+        if (scoreView) scoreView.hidden = presentView !== 'score';
+        var vt = $('present-view-toggle');
+        if (vt) {
+            vt.setAttribute('aria-pressed', String(presentView === 'score'));
+            vt.textContent = presentView === 'score' ? '📖 수업 화면 보기' : '🏆 모둠 점수판 보기';
+        }
+        var prev = document.querySelector('#present [data-action="present-prev"]');
+        var next = document.querySelector('#present [data-action="present-next"]');
+        if (prev) prev.disabled = presentLesson <= 0;
+        if (next) next.disabled = presentLesson >= 10;
+        renderPresentScore();
+        updateTimerUI();
+    }
+
+    function openPresent(view) {
+        presentOpener = document.activeElement;
+        presentOpen = true;
+        if (typeof view === 'string') presentView = view;
+        var m = /^step-(\d+)$/.exec(currentTab);
+        if (m) presentLesson = Math.max(0, Math.min(10, parseInt(m[1], 10)));
+        closeDrawer();
+        var overlay = $('present');
+        if (!overlay) return;
+        overlay.hidden = false;
+        document.body.classList.add('present-on');
+        ['main', '.app-bar', '.app-footer', '#ops-bar'].forEach(function (sel) {
+            var el = document.querySelector(sel);
+            if (el) el.setAttribute('inert', '');
+        });
+        var btn = $('btn-present');
+        if (btn) btn.setAttribute('aria-pressed', 'true');
+        updatePresent();
+        try { overlay.focus({ preventScroll: true }); } catch (e) { try { overlay.focus(); } catch (e2) { /* ignore */ } }
+    }
+
+    function closePresent() {
+        if (!presentOpen) return;
+        presentOpen = false;
+        var overlay = $('present');
+        if (overlay) overlay.hidden = true;
+        document.body.classList.remove('present-on');
+        ['main', '.app-bar', '.app-footer', '#ops-bar'].forEach(function (sel) {
+            var el = document.querySelector(sel);
+            if (el) el.removeAttribute('inert');
+        });
+        var btn = $('btn-present');
+        if (btn) btn.setAttribute('aria-pressed', 'false');
+        if (presentOpener && presentOpener.focus) { try { presentOpener.focus(); } catch (e) { /* ignore */ } }
+    }
+
+    function setPresentLesson(n) {
+        var next = Math.max(0, Math.min(10, n));
+        if (next === presentLesson) return;
+        presentLesson = next;
+        showTab('step-' + next, { keepScroll: true });
+        updatePresent();
+    }
+
+    function togglePresentView() {
+        presentView = presentView === 'score' ? 'lesson' : 'score';
+        updatePresent();
+    }
+
+    /* ---------------- 결과 정리 · CSV · 인쇄 요약 ---------------- */
+
+    function csvCell(v) {
+        var s = String(v == null ? '' : v);
+        if (/^[=+\-@\t\r＝＋－＠]/.test(s)) s = "'" + s;
+        if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+    }
+
+    function sumAmount(arr) {
+        return (arr || []).reduce(function (a, r) { return a + Math.max(0, num(r.amount)); }, 0);
+    }
+
+    function buildSummaryRows() {
+        var c = state.country, w = state.workspace, cur = c.currency || '심';
+        var rows = [['구분', '항목', '값']];
+        var add = function (a, b, val) { rows.push([a, b, val == null ? '' : String(val)]); };
+        add('기본', '반 이름', c.className || '');
+        add('기본', '나라 이름', c.name || '');
+        add('기본', '학생 수', c.students);
+        add('기본', '모둠 수', w.groups);
+        add('기본', '학급 화폐 이름', w.currencyName || '');
+        add('기본', '화폐 단위', cur);
+        var done = LESSONS.filter(function (l) { return state.progress[l.n]; }).length;
+        add('진도', '완료 차시', done + ' / ' + LESSONS.length);
+        LESSONS.forEach(function (l) { add('차시', l.n + '차시 ' + l.title, state.progress[l.n] ? '완료' : '미완료'); });
+        (w.groupsData || []).forEach(function (g, i) { add('모둠 점수', groupLabel(g, i), num(g.score)); });
+        var vs = voteStats();
+        add('투표', '질문', w.vote.question || '');
+        vs.opts.forEach(function (o) { add('투표', o.label, fmt(o.count) + '표 (' + pctText(o.pct) + ')'); });
+        add('투표', '공평 토론 · 똑같이(Equality)', fmt(num(state.lesson3.equalityVotes)) + '표');
+        add('투표', '공평 토론 · 차이를 고려(Equity)', fmt(num(state.lesson3.equityVotes)) + '표');
+        var saveAnswered = 0, saveCorrect = 0;
+        SAVE_QUIZ.forEach(function (it) { var a = (state.lesson8.quiz || {})[it.id]; if (a) { saveAnswered++; if (a === it.answer) saveCorrect++; } });
+        add('퀴즈', '절세·탈세 맞힌 문제', saveCorrect + ' / ' + SAVE_QUIZ.length + ' (푼 문제 ' + saveAnswered + ')');
+        var taxAnswered = 0, taxCorrect = 0;
+        TAX_QUIZ.forEach(function (it) { var a = (state.lesson9.taxQuiz || {})[it.id]; if (a) { taxAnswered++; if (a === it.answer) taxCorrect++; } });
+        add('퀴즈', '세금이 더 걷힐까 맞힌 문제', taxCorrect + ' / ' + TAX_QUIZ.length + ' (푼 문제 ' + taxAnswered + ')');
+        var total4 = budgetTotal();
+        add('예산', '총 예상 지출 금액', fmt(total4) + cur);
+        (state.lesson4.items || []).forEach(function (it) { add('예산', (it.label || '항목'), fmtDec(num(it.pct), 1) + '% · ' + fmt(total4 * Math.max(0, num(it.pct)) / 100) + cur); });
+        var rev = sumAmount(state.lesson9.revenue), exp = sumAmount(state.lesson9.expense);
+        add('결산', '총 세입', fmt(rev) + cur);
+        add('결산', '총 세출', fmt(exp) + cur);
+        add('결산', '국고 잔액', fmt(rev - exp) + cur);
+        return rows;
+    }
+
+    function downloadBlob(content, mime, filename) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function dateStamp() {
+        var d = new Date();
+        return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    }
+
+    function exportCsv() {
+        try {
+            var rows = buildSummaryRows();
+            var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+            downloadBlob(csv, 'text/csv;charset=utf-8', 'sesim-class-summary-' + dateStamp() + '.csv');
+            toast('수업 요약 CSV를 내보냈어요.');
+        } catch (e) {
+            toast('CSV를 만들지 못했어요. 브라우저 다운로드 설정을 확인해 주세요.', 5000);
+        }
+    }
+
+    function printSummary() {
+        var box = $('print-summary');
+        if (!box) return;
+        var rows = buildSummaryRows();
+        var groups = [];
+        rows.slice(1).forEach(function (r) {
+            var g = null;
+            groups.forEach(function (x) { if (x.name === r[0]) g = x; });
+            if (!g) { g = { name: r[0], rows: [] }; groups.push(g); }
+            g.rows.push(r);
+        });
+        var d = new Date();
+        var dateStr = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+        box.innerHTML = '<header class="print-summary__head"><p class="print-summary__eyebrow">다온파파 허브 · 경제교실 · 함께하는 세심교실</p><h1>세심교실 수업 운영 요약</h1><p>' + esc(dateStr) + '</p></header>' +
+            groups.map(function (g) {
+                return '<section class="print-summary__sec"><h2>' + esc(g.name) + '</h2><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>' +
+                    g.rows.map(function (r) { return '<tr><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') +
+                    '</tbody></table></section>';
+            }).join('') +
+            '<p class="print-summary__foot">출처: 한국조세재정연구원(KIPF) 「함께하는 세심교실」 초등 활동지 및 조세교육포털. 학생 실명 없이 번호·모둠명만 기록했습니다.</p>';
+        document.body.classList.add('print-summary');
+        setTimeout(function () { window.print(); }, 80);
+    }
+
+    /* ---------------- 백업 검증 ---------------- */
+
+    var MAX_IMPORT_BYTES = 1024 * 1024;
+
+    function typeCheck(value, template, path) {
+        if (Array.isArray(template)) {
+            if (!Array.isArray(value)) return '‘' + path + '’ 항목은 배열이어야 해요.';
+            if (value.length > 500) return '‘' + path + '’ 항목이 너무 많아요.';
+            var itemTpl = template.length ? template[0] : null;
+            for (var i = 0; i < value.length; i++) {
+                var it = value[i];
+                if (itemTpl && typeof itemTpl === 'object') {
+                    var e = typeCheck(it, itemTpl, path + '[' + i + ']');
+                    if (e) return e;
+                } else if (itemTpl === null) {
+                    if (it !== null && typeof it === 'object') return '‘' + path + '’에는 간단한 값만 들어갈 수 있어요.';
+                    if (typeof it === 'string' && it.length > 50000) return '‘' + path + '’ 값이 너무 길어요.';
+                } else {
+                    var e2 = typeCheck(it, itemTpl, path + '[' + i + ']');
+                    if (e2) return e2;
+                }
+            }
+            return '';
+        }
+        if (template && typeof template === 'object') {
+            if (value === null || typeof value !== 'object' || Array.isArray(value)) return '‘' + path + '’ 항목은 객체여야 해요.';
+            var vkeys = Object.keys(value);
+            if (vkeys.length > 200) return '‘' + path + '’ 항목의 키가 너무 많아요.';
+            for (var j = 0; j < vkeys.length; j++) {
+                var vk = vkeys[j];
+                if (Object.prototype.hasOwnProperty.call(template, vk)) {
+                    var e3 = typeCheck(value[vk], template[vk], path + '.' + vk);
+                    if (e3) return e3;
+                } else {
+                    var uv = value[vk];
+                    if (uv !== null && typeof uv === 'object') return '‘' + path + '.' + vk + '’에 알 수 없는 형식이 들어 있어요.';
+                    if (typeof uv === 'string' && uv.length > 50000) return '‘' + path + '.' + vk + '’ 값이 너무 길어요.';
+                }
+            }
+            return '';
+        }
+        if (typeof template === 'string') {
+            if (typeof value !== 'string') return '‘' + path + '’은(는) 문자열이어야 해요.';
+            if (value.length > 50000) return '‘' + path + '’ 값이 너무 길어요.';
+            return '';
+        }
+        if (typeof template === 'number') {
+            if (typeof value !== 'number' || !isFinite(value)) return '‘' + path + '’은(는) 숫자여야 해요.';
+            return '';
+        }
+        if (typeof template === 'boolean') {
+            if (typeof value !== 'boolean') return '‘' + path + '’은(는) true/false 값이어야 해요.';
+            return '';
+        }
+        return '';
+    }
+
+    function validateBackup(obj) {
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '백업 파일의 최상위가 객체 형식이 아니에요.';
+        var base = defaultState();
+        var presentKeys = Object.keys(base).filter(function (k) { return Object.prototype.hasOwnProperty.call(obj, k); });
+        if (!presentKeys.length) return '세심교실 백업 파일이 아닌 것 같아요. 알려진 항목이 없어요.';
+        for (var i = 0; i < presentKeys.length; i++) {
+            var k = presentKeys[i];
+            var err = typeCheck(obj[k], base[k], k);
+            if (err) return err;
+        }
+        return '';
     }
 
     /* ---------------- 세법전 ---------------- */
@@ -1153,6 +2380,7 @@
     }
 
     function renderAll() {
+        normalizeGroups();
         renderDepartments();
         renderOpinions();
         renderBills();
@@ -1163,6 +2391,10 @@
         renderQuizzes();
         renderProgress();
         updateDerived();
+        renderScoreboard();
+        renderVote();
+        renderPicker();
+        renderGuide();
     }
 
     /* ---------------- 탭 ---------------- */
@@ -1189,11 +2421,12 @@
         if (!opts || !opts.keepScroll) {
             try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { /* ignore */ }
         }
+        renderGuide();
+        if (presentOpen) updatePresent();
     }
 
     function tabFromHash() {
-        var h = (location.hash || '').replace(/^#/, '');
-        return TAB_IDS.indexOf(h) !== -1 ? h : null;
+        return parseHash().tab;
     }
 
     /* ---------------- 입력 이벤트 ---------------- */
@@ -1201,6 +2434,43 @@
     function onFieldEvent(ev) {
         var t = ev.target;
         if (!t || !t.dataset) return;
+
+        if (t.id === 'vote-question') { state.workspace.vote.question = t.value; scheduleSave(); return; }
+        if (t.id === 'picker-norepeat') {
+            if (ev.type === 'change') {
+                state.workspace.picker.noRepeat = !!t.checked;
+                state.workspace.picker.drawn = [];
+                renderPicker();
+                scheduleSave();
+            }
+            return;
+        }
+        if (t.id === 'group-count') {
+            if (ev.type === 'change') setGroupCount(t.value);
+            return;
+        }
+        if (t.id === 'timer-min' || t.id === 'timer-sec') {
+            if (ev.type === 'change') setTimerFromInputs();
+            return;
+        }
+        if (t.dataset.scoreName !== undefined) {
+            if (ev.type === 'input') {
+                var si = parseInt(t.dataset.scoreName, 10);
+                if (state.workspace.groupsData[si]) state.workspace.groupsData[si].name = t.value.slice(0, 16);
+                renderPresentScore();
+                scheduleSave();
+            }
+            return;
+        }
+        if (t.dataset.voteLabel !== undefined) {
+            if (ev.type === 'input') {
+                var vi = parseInt(t.dataset.voteLabel, 10);
+                if (state.workspace.vote.options[vi]) state.workspace.vote.options[vi].label = t.value.slice(0, 30);
+                renderVoteSummary();
+                scheduleSave();
+            }
+            return;
+        }
 
         if (t.dataset.bind !== undefined && t.matches && t.matches('input, select, textarea')) {
             var val;
@@ -1338,20 +2608,41 @@
 
     function resetAll() {
         if (!window.confirm('이 브라우저에 저장된 세심교실 구성 내용을 모두 지우고 처음 상태로 되돌릴까요? (되돌릴 수 없어요)')) return;
+        closePresent();
+        closeDrawer();
         state = defaultState();
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        try {
+            var hubRaw = localStorage.getItem('daon-econ-hub-v1');
+            if (hubRaw) {
+                var hubObj = JSON.parse(hubRaw);
+                if (hubObj && typeof hubObj === 'object' && !Array.isArray(hubObj)) {
+                    hubObj.progress = {};
+                    if (hubObj.profile && typeof hubObj.profile === 'object') {
+                        hubObj.profile.className = '';
+                        hubObj.profile.students = 24;
+                        hubObj.profile.groups = 6;
+                        hubObj.profile.currencyName = '세심칩';
+                        hubObj.profile.unit = '심';
+                    }
+                    localStorage.setItem('daon-econ-hub-v1', JSON.stringify(hubObj));
+                }
+            }
+        } catch (e) { /* ignore */ }
+        showSaveWarn('');
         renderAll();
+        timerReset(true);
         showTab('step-0');
         toast('처음 상태로 되돌렸어요.');
     }
 
     function exportJson() {
+        state.meta.app = 'sesim-class';
+        state.meta.exportedAt = new Date().toISOString();
         var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         var url = URL.createObjectURL(blob);
-        var d = new Date();
-        var name = 'sesim-class-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
         var a = document.createElement('a');
-        a.href = url; a.download = name;
+        a.href = url; a.download = 'sesim-class-' + dateStamp() + '.json';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
         toast('JSON 파일로 내보냈어요.');
@@ -1359,20 +2650,34 @@
 
     function importFile(file) {
         if (!file) return;
+        if (file.size > MAX_IMPORT_BYTES) {
+            toast('파일이 너무 커요. 1MB 이하의 세심교실 JSON 백업만 불러올 수 있어요.', 6000);
+            return;
+        }
         var reader = new FileReader();
         reader.onload = function () {
+            var parsed;
             try {
-                var parsed = JSON.parse(String(reader.result));
-                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bad');
-                state = mergeDeep(defaultState(), parsed);
-                saveNow();
-                renderAll();
-                toast('불러왔어요! 내용을 확인해 보세요.');
+                parsed = JSON.parse(String(reader.result));
             } catch (e) {
-                toast('불러오지 못했어요. 이 앱에서 내보낸 JSON 파일인지 확인해 주세요.');
+                toast('불러오지 못했어요. JSON 파일 형식이 올바르지 않아요.', 6000);
+                return;
             }
+            var err = validateBackup(parsed);
+            if (err) {
+                toast('불러오지 못했어요. ' + err, 7000);
+                return;
+            }
+            if (!window.confirm('불러오면 지금 이 브라우저에 저장된 세심교실 내용이 백업 파일로 덮어써져요. 계속할까요?')) return;
+            state = mergeDeep(defaultState(), parsed);
+            normalizeGroups();
+            saveNow();
+            renderAll();
+            timerReset(true);
+            showTab(currentTab, { updateHash: false, keepScroll: true });
+            toast('불러왔어요! 내용을 확인해 보세요.');
         };
-        reader.onerror = function () { toast('파일을 읽지 못했어요.'); };
+        reader.onerror = function () { toast('파일을 읽지 못했어요. 다른 파일로 다시 시도해 주세요.', 6000); };
         reader.readAsText(file);
     }
 
@@ -1429,12 +2734,26 @@
             var key = btn.dataset.key;
             if (key === 'equalityVotes' || key === 'equityVotes') {
                 state.lesson3[key] = num(state.lesson3[key]) + 1;
+                if (!Array.isArray(state.lesson3.voteLog)) state.lesson3.voteLog = [];
+                state.lesson3.voteLog.push(key === 'equalityVotes' ? 'equality' : 'equity');
+                if (state.lesson3.voteLog.length > 500) state.lesson3.voteLog.shift();
                 updateDerived();
             }
             return;
         }
+        if (action === 'undo-vote') {
+            var vlog = Array.isArray(state.lesson3.voteLog) ? state.lesson3.voteLog : [];
+            var lastVote = vlog.pop();
+            if (!lastVote) { toast('되돌릴 표가 없어요.'); return; }
+            if (lastVote === 'equality') state.lesson3.equalityVotes = Math.max(0, num(state.lesson3.equalityVotes) - 1);
+            else state.lesson3.equityVotes = Math.max(0, num(state.lesson3.equityVotes) - 1);
+            updateDerived();
+            toast('방금 누른 표를 되돌렸어요.');
+            return;
+        }
         if (action === 'reset-votes') {
-            state.lesson3.equalityVotes = 0; state.lesson3.equityVotes = 0;
+            if (num(state.lesson3.equalityVotes) + num(state.lesson3.equityVotes) > 0 && !window.confirm('공평 토론 투표를 모두 0으로 되돌릴까요?')) return;
+            state.lesson3.equalityVotes = 0; state.lesson3.equityVotes = 0; state.lesson3.voteLog = [];
             updateDerived(); toast('표를 초기화했어요.'); return;
         }
 
@@ -1475,6 +2794,57 @@
             else if (quiz === 'tax') state.lesson9.taxQuiz[qid] = qval;
             renderQuizzes(); updateDerived(); return;
         }
+        if (action === 'quizshow-toggle') {
+            var qk = btn.dataset.quiz;
+            var qs = state.workspace.quizShow[qk];
+            if (!qs) return;
+            qs.on = !qs.on;
+            qs.revealed = false;
+            renderQuizzes();
+            scheduleSave();
+            toast(qs.on ? '퀴즈쇼 모드를 켰어요. 선택만 보이고 정답은 ‘정답 공개’로 확인해요.' : '퀴즈쇼 모드를 껐어요.');
+            return;
+        }
+        if (action === 'quizshow-reveal') {
+            var rk = btn.dataset.quiz;
+            var rs = state.workspace.quizShow[rk];
+            if (!rs || !rs.on) return;
+            rs.revealed = !rs.revealed;
+            renderQuizzes();
+            scheduleSave();
+            return;
+        }
+        if (action === 'quiz-retry-wrong') {
+            var rq = btn.dataset.quiz;
+            var store = rq === 'save' ? state.lesson8.quiz : state.lesson9.taxQuiz;
+            var qitems = rq === 'save' ? SAVE_QUIZ : TAX_QUIZ;
+            var removed = 0;
+            qitems.forEach(function (it) {
+                var a = store[it.id];
+                if (a && a !== it.answer) { delete store[it.id]; removed++; }
+            });
+            if (!removed) { toast('틀린 문제가 없어요! 모두 맞혔어요.'); return; }
+            if (state.workspace.quizShow[rq] && state.workspace.quizShow[rq].on) state.workspace.quizShow[rq].revealed = false;
+            renderQuizzes();
+            scheduleSave();
+            toast('틀린 문제 ' + removed + '개를 다시 풀 수 있게 지웠어요.');
+            return;
+        }
+        if (action === 'quiz-award') {
+            var awWrap = btn.closest('.quiz-item');
+            var awSel = awWrap ? awWrap.querySelector('select') : null;
+            var awId = awSel ? awSel.value : '';
+            var awGrp = null, awIdx = -1;
+            (state.workspace.groupsData || []).forEach(function (g, gi) { if (g.id === awId) { awGrp = g; awIdx = gi; } });
+            if (!awGrp) { toast('점수를 줄 모둠을 골라 주세요.'); return; }
+            awGrp.score = num(awGrp.score) + 1;
+            btn.disabled = true;
+            btn.textContent = '✓ +1점 줬어요';
+            renderScoreboard();
+            scheduleSave();
+            toast(groupLabel(awGrp, awIdx) + '에 +1점!');
+            return;
+        }
 
         if (action === 'add-rev') {
             state.lesson9.revenue.push({ label: '', amount: 0 });
@@ -1492,6 +2862,122 @@
         if (action === 'print-law') { printLaw(); return; }
         if (action === 'copy-law') { copyLaw(); return; }
         if (action === 'reset-all') { resetAll(); return; }
+
+        /* ---- 수업 운영 도구 ---- */
+        if (action === 'tool-open') {
+            var tool = btn.dataset.tool;
+            if (drawerTool === tool) closeDrawer(); else openDrawer(tool);
+            return;
+        }
+        if (action === 'tool-close') { closeDrawer(); return; }
+        if (action === 'timer-preset') { setTimerPreset(btn.dataset.min); return; }
+        if (action === 'timer-toggle') { timerToggle(); return; }
+        if (action === 'timer-reset') { timerReset(false); return; }
+        if (action === 'timer-sound') { toggleTimerSound(); return; }
+        if (action === 'picker-mode') {
+            var pmode = btn.dataset.mode === 'group' ? 'group' : 'student';
+            if (state.workspace.picker.mode !== pmode) {
+                state.workspace.picker.mode = pmode;
+                state.workspace.picker.drawn = [];
+                state.workspace.picker.last = '';
+                renderPicker();
+                scheduleSave();
+            }
+            return;
+        }
+        if (action === 'picker-draw') { pickerDraw(); return; }
+        if (action === 'picker-refill') { pickerRefill(); return; }
+        if (action === 'score-delta') {
+            var sgi = parseInt(btn.dataset.index, 10);
+            var sdelta = num(btn.dataset.delta);
+            var sgrp = state.workspace.groupsData[sgi];
+            if (!sgrp) return;
+            sgrp.score = num(sgrp.score) + sdelta;
+            renderScoreboard();
+            scheduleSave();
+            var againBtn = document.querySelector('[data-action="score-delta"][data-index="' + sgi + '"][data-delta="' + sdelta + '"]');
+            if (againBtn && againBtn.focus) { try { againBtn.focus(); } catch (e) { /* ignore */ } }
+            return;
+        }
+        if (action === 'score-reset') {
+            if (!window.confirm('모둠 점수판의 모든 점수를 0으로 되돌릴까요? 모둠 이름은 그대로 남아요.')) return;
+            (state.workspace.groupsData || []).forEach(function (g) { g.score = 0; });
+            renderScoreboard();
+            scheduleSave();
+            toast('모둠 점수판을 초기화했어요.');
+            return;
+        }
+        if (action === 'present-score') { openPresent('score'); return; }
+        if (action === 'present-open') { openPresent('lesson'); return; }
+        if (action === 'present-close') { closePresent(); return; }
+        if (action === 'present-prev') { setPresentLesson(presentLesson - 1); return; }
+        if (action === 'present-next') { setPresentLesson(presentLesson + 1); return; }
+        if (action === 'present-view') { togglePresentView(); return; }
+        if (action === 'vote-tally') {
+            var vid = btn.dataset.id, vdelta = num(btn.dataset.delta);
+            var vopt = null;
+            state.workspace.vote.options.forEach(function (o) { if (o.id === vid) vopt = o; });
+            if (!vopt) return;
+            var before = num(vopt.count);
+            var nextCount = Math.max(0, before + vdelta);
+            if (nextCount !== before) {
+                vopt.count = nextCount;
+                state.workspace.vote.log.push({ id: vid, delta: nextCount - before });
+                if (state.workspace.vote.log.length > 200) state.workspace.vote.log.shift();
+                updateVoteCountsDom();
+                renderVoteSummary();
+                scheduleSave();
+            }
+            return;
+        }
+        if (action === 'vote-add') {
+            if (state.workspace.vote.options.length >= 20) { toast('후보는 최대 20개까지 만들 수 있어요.'); return; }
+            state.workspace.vote.options.push({ id: uid(), label: '', count: 0 });
+            renderVote();
+            focusLast('#vote-list [data-vote-label]');
+            scheduleSave();
+            return;
+        }
+        if (action === 'vote-remove') {
+            var rid = btn.dataset.id;
+            if (state.workspace.vote.options.length <= 2) { toast('후보는 2개 이상 남겨 주세요.'); return; }
+            state.workspace.vote.options = state.workspace.vote.options.filter(function (o) { return o.id !== rid; });
+            state.workspace.vote.log = state.workspace.vote.log.filter(function (e) { return e.id !== rid; });
+            renderVote();
+            scheduleSave();
+            return;
+        }
+        if (action === 'vote-undo') {
+            var und = state.workspace.vote.log.pop();
+            if (!und) { toast('되돌릴 표가 없어요.'); return; }
+            state.workspace.vote.options.forEach(function (o) { if (o.id === und.id) o.count = Math.max(0, num(o.count) - und.delta); });
+            updateVoteCountsDom();
+            renderVoteSummary();
+            scheduleSave();
+            toast('방금 누른 표를 되돌렸어요.');
+            return;
+        }
+        if (action === 'vote-reset') {
+            if (voteStats().total > 0 && !window.confirm('투표 결과를 모두 0으로 되돌릴까요? 질문과 후보 이름은 그대로 남아요.')) return;
+            state.workspace.vote.options.forEach(function (o) { o.count = 0; });
+            state.workspace.vote.log = [];
+            updateVoteCountsDom();
+            renderVoteSummary();
+            scheduleSave();
+            toast('투표 결과를 초기화했어요.');
+            return;
+        }
+        if (action === 'l5-example') {
+            state.lesson5.rate = 10;
+            state.lesson5.price = 1000;
+            updateDerived();
+            toast('활동지 예시 값(물건값 1,000 · 소비세율 10%)을 넣었어요.');
+            return;
+        }
+        if (action === 'export-csv') { exportCsv(); return; }
+        if (action === 'print-summary') { printSummary(); return; }
+        if (action === 'export-json') { exportJson(); return; }
+        if (action === 'import-json') { var imp = $('import-file'); if (imp) imp.click(); return; }
     }
 
     /* ---------------- 테마 ---------------- */
@@ -1521,11 +3007,63 @@
         document.addEventListener('click', onClick);
 
         window.addEventListener('hashchange', function () {
-            var t = tabFromHash();
-            if (t) showTab(t, { updateHash: false });
+            var hs = parseHash();
+            if (hs.tab) showTab(hs.tab, { updateHash: false });
+            if (hs.tool) openDrawer(hs.tool);
         });
         window.addEventListener('beforeprint', function () {
+            if (document.body.classList.contains('print-summary')) return;
             if (currentTab !== 'step-10') showTab('step-10', { updateHash: false, keepScroll: true });
+        });
+        window.addEventListener('afterprint', function () {
+            document.body.classList.remove('print-summary');
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') {
+                if (presentOpen) { ev.preventDefault(); closePresent(); return; }
+                if (drawerTool) { ev.preventDefault(); closeDrawer(); return; }
+            }
+            if (presentOpen) {
+                var t = ev.target;
+                if (t && t.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+                if (ev.key === 'ArrowRight') { ev.preventDefault(); setPresentLesson(presentLesson + 1); }
+                else if (ev.key === 'ArrowLeft') { ev.preventDefault(); setPresentLesson(presentLesson - 1); }
+            }
+        });
+        /* 다른 탭(경제교실 허브)에서 바뀐 진도·학급 프로필을 반영합니다. */
+        window.addEventListener('storage', function (ev) {
+            if (ev.key !== STORAGE_KEY || !ev.newValue) return;
+            try {
+                var incoming = JSON.parse(ev.newValue);
+                if (!incoming || typeof incoming !== 'object') return;
+                var changed = false;
+                if (incoming.country && typeof incoming.country === 'object') {
+                    if (typeof incoming.country.className === 'string') { state.country.className = incoming.country.className; changed = true; }
+                    if (typeof incoming.country.students === 'number') { state.country.students = incoming.country.students; changed = true; }
+                    if (typeof incoming.country.currency === 'string' && incoming.country.currency) { state.country.currency = incoming.country.currency; changed = true; }
+                }
+                if (incoming.workspace && typeof incoming.workspace === 'object') {
+                    if (typeof incoming.workspace.groups === 'number') { state.workspace.groups = incoming.workspace.groups; changed = true; }
+                    if (typeof incoming.workspace.currencyName === 'string') { state.workspace.currencyName = incoming.workspace.currencyName; changed = true; }
+                }
+                if (incoming.progress && typeof incoming.progress === 'object' && !Array.isArray(incoming.progress)) {
+                    Object.keys(incoming.progress).forEach(function (k) {
+                        if (TAB_IDS.indexOf('step-' + k) !== -1 || /^\d+$/.test(k)) {
+                            state.progress[k] = !!incoming.progress[k];
+                        }
+                    });
+                    changed = true;
+                }
+                if (changed) {
+                    suppressSave = true;
+                    normalizeGroups();
+                    renderAll();
+                    if (drawerTool === 'score') renderScoreboard();
+                    if (drawerTool === 'picker') renderPicker();
+                    suppressSave = false;
+                    toast('다른 탭에서 바뀐 내용을 반영했어요.');
+                }
+            } catch (e) { /* 다른 탭의 저장값을 읽을 수 없으면 무시 */ }
         });
 
         var themeBtn = $('btn-theme');
@@ -1554,12 +3092,22 @@
 
     function init() {
         state = loadState();
+        normalizeGroups();
         applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
         bindEvents();
         renderAll();
-        var t = tabFromHash();
-        showTab(t || 'step-0', { updateHash: false, keepScroll: true });
+        timerReset(true);
+        var hs = parseHash();
+        showTab(hs.tab || 'step-0', { updateHash: false, keepScroll: true });
+        if (hs.tool) openDrawer(hs.tool);
         setSaveStatus(state.meta && state.meta.updatedAt ? '저장된 내용 불러옴' : '이 브라우저에 자동 저장');
+        try {
+            localStorage.setItem('daon-sesim-test', '1');
+            localStorage.removeItem('daon-sesim-test');
+        } catch (e) {
+            setSaveStatus('저장 실패 · JSON 백업 필요');
+            showSaveWarn(saveErrorMessage(e));
+        }
     }
 
     if (document.readyState === 'loading') {
