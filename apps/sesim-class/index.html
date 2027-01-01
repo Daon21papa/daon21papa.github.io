@@ -9,7 +9,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>세</text></svg>">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="sesim.css?v=20261223d">
+    <link rel="stylesheet" href="sesim.css?v=20270101a">
     <script>
         // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 막습니다. (허브와 같은 키 사용)
         (function () {
@@ -24,6 +24,11 @@
 <body>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
 
+    <div class="save-warn" id="saveWarn" role="alert" hidden>
+        <strong>⚠️ 이 브라우저에 저장하지 못했어요.</strong>
+        <span id="saveWarn-msg">저장 공간이 가득 찼거나 브라우저가 저장을 막았어요. 상단의 <b>JSON 내보내기</b>로 백업해 두세요.</span>
+    </div>
+
     <header class="app-bar">
         <div class="app-bar__inner">
             <a class="back-link" href="../../economics.html" aria-label="경제교실로 돌아가기">← 경제교실</a>
@@ -37,6 +42,7 @@
             <div class="app-bar__actions">
                 <span class="save-pill" id="save-status" role="status" aria-live="polite">자동 저장 준비</span>
                 <button class="mini-btn mini-btn--icon" id="btn-theme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">🌙</button>
+                <button class="mini-btn" id="btn-present" data-action="present-open" type="button" aria-pressed="false">🖥️ 발표 모드</button>
                 <button class="mini-btn" id="btn-export" type="button">JSON 내보내기</button>
                 <button class="mini-btn" id="btn-import" type="button">불러오기</button>
                 <input type="file" id="import-file" accept="application/json,.json" hidden>
@@ -333,7 +339,12 @@
             </header>
 
             <div class="card">
-                <h3 class="card__title">🧪 실험 조건 바꾸기</h3>
+                <div class="card__head">
+                    <h3 class="card__title">🧪 실험 조건 바꾸기</h3>
+                    <div class="btn-row">
+                        <button type="button" class="btn-sm" data-action="reset-l3">예시 넣기 (9,500 · 500 · 500 · 10%)</button>
+                    </div>
+                </div>
                 <div class="grid grid-2">
                     <label class="field"><span>A · 고소득 친구의 연소득 <em>(만 <span class="js-cur"></span>)</em></span>
                         <div class="pair">
@@ -406,6 +417,7 @@
                     <div class="bar-row"><span class="bar-row__label">B 저소득</span><div class="bar-row__track"><div class="bar-row__fill bar-fill--b" id="bar-prop-b"></div></div><span class="bar-row__val" id="bar-prop-b-val"></span></div>
                 </div>
                 <div class="callout callout--rose" id="l3-warn" hidden></div>
+                <div class="svg-chart" id="l3-svg" role="img" aria-label="정액세와 비례세의 부담률 비교 막대그래프"></div>
             </div>
 
             <div class="grid grid-2">
@@ -427,7 +439,8 @@
                             <button type="button" class="vote-btn" data-action="vote-count" data-key="equityVotes"><span>이쪽이 공평해요</span><b id="equity-count">0표</b></button>
                         </div>
                     </div>
-                    <p class="hint">버튼을 누르면 우리 반 표가 하나씩 더해져요. 표를 되돌리려면 <button type="button" class="link-btn" data-action="reset-votes">표 초기화</button> · 그림 아이디어 출처: Interaction Institute for Social Change · Artist: Angus Maguire</p>
+                    <p class="hint">버튼을 누르면 우리 반 표가 하나씩 더해져요. 잘못 눌렀으면 <button type="button" class="link-btn" data-action="undo-vote">↶ 방금 표 되돌리기</button> · <button type="button" class="link-btn" data-action="reset-votes">표 초기화</button> · 그림 아이디어 출처: Interaction Institute for Social Change · Artist: Angus Maguire</p>
+                    <div class="vote-tally" id="l3-vote-chart" aria-live="polite"></div>
                     <label class="field"><span>나는 (왼쪽 그림 / 오른쪽 그림)이 공평하다고 생각한다. 왜냐하면…</span>
                         <textarea data-bind="lesson3.why" rows="2" placeholder="왜냐하면 모든 친구가 같이 경기를 볼 수 있어야 진짜 공평하기 때문이다."></textarea>
                     </label>
@@ -522,6 +535,7 @@
                     <span class="hint" id="l4-sum-hint"></span>
                 </div>
                 <div class="stack-chart" id="l4-chart" role="img" aria-label="예산 배분 막대"></div>
+                <div class="svg-chart svg-chart--donut" id="l4-svg" role="img" aria-label="예산 배분 비율 도넛 차트"></div>
                 <div class="table-wrap">
                     <table class="calc-table legend-table" aria-label="예산안 발표 표">
                         <thead><tr><th>부서 · 분야</th><th>계획 활동</th><th class="num">비율</th><th class="num">지출 금액</th></tr></thead>
@@ -577,7 +591,12 @@
                     </div>
                 </div>
                 <div class="card">
-                    <h3 class="card__title">🛒 소비세율 정하기 &amp; 영수증 계산</h3>
+                    <div class="card__head">
+                        <h3 class="card__title">🛒 소비세율 정하기 &amp; 영수증 계산</h3>
+                        <div class="btn-row">
+                            <button type="button" class="btn-sm" data-action="l5-example">예시 넣기 (1,000 · 10%)</button>
+                        </div>
+                    </div>
                     <label class="field"><span>우리 반 소비세율 (%)</span>
                         <div class="pair">
                             <input type="range" data-bind="lesson5.rate" data-type="number" data-range="1" min="0" max="30" step="1" aria-label="소비세율 슬라이더">
@@ -601,6 +620,7 @@
                         </tbody>
                     </table>
                     <div class="split-bar" aria-hidden="true"><div class="split-bar__price" id="l5-bar-price"></div><div class="split-bar__tax" id="l5-bar-tax"></div></div>
+                    <div class="svg-chart" id="l5-svg" role="img" aria-label="물건값과 소비세 비교 막대그래프"></div>
                     <p class="law-echo" id="l5-clause"></p>
                 </div>
             </div>
@@ -870,6 +890,12 @@
                 <div class="card">
                     <h3 class="card__title">🔍 절세인가요, 탈세인가요?</h3>
                     <p class="hint">행동을 읽고 어느 쪽인지 골라 보세요.</p>
+                    <div class="quiz-show-bar" role="group" aria-label="절세·탈세 퀴즈 진행 도구">
+                        <button type="button" class="btn-sm" data-action="quizshow-toggle" data-quiz="save" id="qs-save-toggle" aria-pressed="false">🎬 퀴즈쇼 모드</button>
+                        <button type="button" class="btn-sm btn-sm--accent" data-action="quizshow-reveal" data-quiz="save" id="qs-save-reveal" hidden>✅ 정답 공개</button>
+                        <button type="button" class="btn-sm" data-action="quiz-retry-wrong" data-quiz="save">↺ 오답만 다시 풀기</button>
+                        <span class="quiz-score" id="qs-save-score" role="status" aria-live="polite"></span>
+                    </div>
                     <div class="quiz-list" id="save-quiz"></div>
                 </div>
             </div>
@@ -987,6 +1013,12 @@
                 <span class="type-tag type-tag--together">함께해보기</span>
                 <h3 class="card__title">🔮 세금이 더 걷힐까?</h3>
                 <p class="hint">실제 걷힌 세금은 사전에 예상했던 것과 다를 가능성이 있습니다. 다음 상황에서 실제 걷힌 세금이 사전에 예상했던 것보다 많을지 적을지 골라 보세요.</p>
+                <div class="quiz-show-bar" role="group" aria-label="세금이 더 걷힐까 퀴즈 진행 도구">
+                    <button type="button" class="btn-sm" data-action="quizshow-toggle" data-quiz="tax" id="qs-tax-toggle" aria-pressed="false">🎬 퀴즈쇼 모드</button>
+                    <button type="button" class="btn-sm btn-sm--accent" data-action="quizshow-reveal" data-quiz="tax" id="qs-tax-reveal" hidden>✅ 정답 공개</button>
+                    <button type="button" class="btn-sm" data-action="quiz-retry-wrong" data-quiz="tax">↺ 오답만 다시 풀기</button>
+                    <span class="quiz-score" id="qs-tax-score" role="status" aria-live="polite"></span>
+                </div>
                 <div class="quiz-list" id="tax-quiz"></div>
             </div>
 
@@ -1147,6 +1179,21 @@
                 <div class="progress-list" id="progress-list"></div>
             </div>
 
+            <div class="card summary-card" id="summary-card">
+                <h3 class="card__title">📊 수업 결과 한눈에 정리 · 백업</h3>
+                <p class="hint">진도·모둠 점수·투표·퀴즈 결과를 파일이나 종이로 남길 수 있어요. 모든 기록은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+                <div class="btn-row">
+                    <button type="button" class="btn-sm" data-action="export-csv">📄 수업 요약 CSV 내보내기</button>
+                    <button type="button" class="btn-sm" data-action="print-summary">🖨️ 수업 요약 인쇄 (A4)</button>
+                    <button type="button" class="btn-sm" data-action="export-json">💾 JSON 백업 내보내기</button>
+                    <button type="button" class="btn-sm" data-action="import-json">📂 JSON 백업 불러오기</button>
+                </div>
+                <div class="privacy-note">
+                    <strong>🔒 공용 PC · 개인정보 안내</strong>
+                    <p>학생 실명 대신 <strong>번호·모둠명·가명</strong>만 적어 주세요. 수업이 끝난 공용 컴퓨터에서는 <button type="button" class="link-btn link-btn--danger" data-action="reset-all">처음부터 다시 (내용 지우기)</button>를 누르거나, 먼저 JSON으로 내보낸 뒤 기록을 지워 주세요.</p>
+                </div>
+            </div>
+
             <div class="card notice-card">
                 <h3 class="card__title">📎 출처 및 참고 자료</h3>
                 <ul class="notice-list">
@@ -1160,7 +1207,7 @@
 
     <footer class="app-footer">
         <div class="app-footer__inner">
-            <p>출처: 한국조세재정연구원(KIPF) 「함께하는 세심교실」 초등 활동지 및 조세교육포털(kipf.re.kr/sesim) · 수업 기록: 다온파파의 네이버 블로그(blog.naver.com/kithkyh). 모든 내용은 이 브라우저의 <code>localStorage</code>에만 자동 저장되며 서버로 전송되지 않습니다. 기기를 바꾸려면 <strong>JSON 내보내기</strong>로 파일을 옮겨 <strong>불러오기</strong>하세요.</p>
+            <p>출처: 한국조세재정연구원(KIPF) 「함께하는 세심교실」 초등 활동지 및 조세교육포털(kipf.re.kr/sesim) · 수업 기록: 다온파파의 네이버 블로그(blog.naver.com/kithkyh). 모든 내용은 이 브라우저의 <code>localStorage</code>에만 자동 저장되며 서버로 전송되지 않습니다. 기기를 바꾸려면 <strong>JSON 내보내기</strong>로 파일을 옮겨 <strong>불러오기</strong>하세요. 공용 PC에서는 수업 후 기록을 지워 주세요.</p>
             <div class="app-footer__links">
                 <a href="../../economics.html">← 경제교실</a>
                 <a href="../../index.html">다온파파 허브</a>
@@ -1171,8 +1218,131 @@
         </div>
     </footer>
 
+    <!-- ============ 플로팅 수업 운영 툴바 + 도구 드로어 ============ -->
+    <div class="ops-bar" id="ops-bar" role="toolbar" aria-label="수업 운영 툴바">
+        <span class="ops-bar__timer" id="ops-bar-timer" hidden aria-hidden="true">⏱️ 03:00</span>
+        <button type="button" class="ops-btn" data-action="tool-open" data-tool="timer" aria-pressed="false">⏱️ <span>타이머</span></button>
+        <button type="button" class="ops-btn" data-action="tool-open" data-tool="picker" aria-pressed="false">🎲 <span>뽑기</span></button>
+        <button type="button" class="ops-btn" data-action="tool-open" data-tool="score" aria-pressed="false">🏆 <span>점수판</span></button>
+        <button type="button" class="ops-btn" data-action="tool-open" data-tool="vote" aria-pressed="false">🗳️ <span>투표</span></button>
+        <button type="button" class="ops-btn" data-action="tool-open" data-tool="guide" aria-pressed="false">🧭 <span>교사 가이드</span></button>
+        <button type="button" class="ops-btn ops-btn--present" data-action="present-open">🖥️ <span>발표 모드</span></button>
+    </div>
+
+    <section class="ops-drawer" id="ops-drawer" role="dialog" aria-label="수업 운영 도구" hidden>
+        <header class="ops-drawer__head">
+            <strong id="ops-drawer-title">수업 운영 도구</strong>
+            <button type="button" class="icon-x" data-action="tool-close" aria-label="도구 닫기">✕</button>
+        </header>
+
+        <div class="ops-pane" id="ops-pane-timer" hidden>
+            <div class="timer-display" id="timer-display" aria-live="off">03:00</div>
+            <div class="timer-progress" aria-hidden="true"><div class="timer-progress__fill" id="timer-fill"></div></div>
+            <div class="chip-row" role="group" aria-label="타이머 시간 프리셋">
+                <button type="button" class="chip-btn" data-action="timer-preset" data-min="1">1분</button>
+                <button type="button" class="chip-btn" data-action="timer-preset" data-min="3">3분</button>
+                <button type="button" class="chip-btn" data-action="timer-preset" data-min="5">5분</button>
+                <button type="button" class="chip-btn" data-action="timer-preset" data-min="10">10분</button>
+            </div>
+            <div class="field-row timer-custom">
+                <label class="field"><span>분</span><input type="number" id="timer-min" min="0" max="60" step="1" inputmode="numeric"></label>
+                <label class="field"><span>초</span><input type="number" id="timer-sec" min="0" max="59" step="1" inputmode="numeric"></label>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn btn--primary" data-action="timer-toggle" id="timer-start">▶ 시작</button>
+                <button type="button" class="btn" data-action="timer-reset">↺ 리셋</button>
+                <button type="button" class="btn" data-action="timer-sound" id="timer-sound" aria-pressed="true">🔔 소리 켜짐</button>
+            </div>
+            <p class="hint">시간이 끝나면 짧은 비프음이 울려요. 교실 상황에 맞게 소리를 꺼 둘 수 있고, 발표 모드에서도 큰 숫자로 보여요.</p>
+        </div>
+
+        <div class="ops-pane" id="ops-pane-picker" hidden>
+            <div class="seg seg--2" role="group" aria-label="뽑기 대상">
+                <button type="button" data-action="picker-mode" data-mode="student" aria-pressed="true">학생 번호</button>
+                <button type="button" data-action="picker-mode" data-mode="group" aria-pressed="false">모둠</button>
+            </div>
+            <label class="check-line"><input type="checkbox" id="picker-norepeat" checked> <span>한 번 뽑힌 사람·모둠은 빼고 뽑기 (중복 제외)</span></label>
+            <div class="picker-result" id="picker-result" aria-live="polite">🎲 뽑기를 눌러 주세요</div>
+            <div class="btn-row">
+                <button type="button" class="btn btn--primary" data-action="picker-draw" id="picker-draw">🎲 뽑기</button>
+                <button type="button" class="btn" data-action="picker-refill">↺ 다시 채우기</button>
+            </div>
+            <p class="hint" id="picker-pool"></p>
+            <div class="picker-history" id="picker-history"></div>
+        </div>
+
+        <div class="ops-pane" id="ops-pane-score" hidden>
+            <div class="score-head">
+                <label class="inline-field"><span>모둠 수</span><input type="number" id="group-count" min="1" max="12" step="1" inputmode="numeric"></label>
+                <div class="btn-row">
+                    <button type="button" class="btn-sm" data-action="present-score">🖥️ 크게 보기</button>
+                    <button type="button" class="btn-sm" data-action="score-reset">초기화</button>
+                </div>
+            </div>
+            <p class="hint" id="score-currency">모둠 이름은 연필 없이 바로 고칠 수 있어요. 점수는 이 브라우저에 자동 저장됩니다.</p>
+            <div class="score-board" id="group-scoreboard"></div>
+        </div>
+
+        <div class="ops-pane" id="ops-pane-vote" hidden>
+            <label class="field"><span>투표 질문</span>
+                <input type="text" id="vote-question" maxlength="80" placeholder="예: 우리 반 첫 세금은 무엇으로 정할까요?">
+            </label>
+            <div class="vote-list" id="vote-list"></div>
+            <div class="btn-row">
+                <button type="button" class="btn-sm" data-action="vote-add">+ 후보 추가</button>
+                <button type="button" class="btn-sm" data-action="vote-undo">↶ 되돌리기</button>
+                <button type="button" class="btn-sm" data-action="vote-reset">초기화</button>
+            </div>
+            <div class="vote-summary" id="vote-summary" role="status" aria-live="polite"></div>
+            <div class="svg-chart svg-chart--vote" id="vote-svg" role="img" aria-label="투표 결과 막대그래프"></div>
+        </div>
+
+        <div class="ops-pane" id="ops-pane-guide" hidden>
+            <div class="guide-body" id="guide-body"></div>
+        </div>
+    </section>
+
+    <!-- ============ 전자칠판 발표 모드 ============ -->
+    <section class="present" id="present" role="dialog" aria-modal="true" aria-label="발표 모드" tabindex="-1" hidden>
+        <header class="present__bar">
+            <span class="present__chip" id="present-chip">0차시</span>
+            <div class="present__nav">
+                <button type="button" class="present__btn" data-action="present-prev" aria-label="이전 차시">← 이전</button>
+                <button type="button" class="present__btn" data-action="present-next" aria-label="다음 차시">다음 →</button>
+                <button type="button" class="present__btn" data-action="present-view" id="present-view-toggle" aria-pressed="false">🏆 모둠 점수판 보기</button>
+                <button type="button" class="present__btn present__btn--exit" data-action="present-close">✕ 발표 끝내기 (Esc)</button>
+            </div>
+        </header>
+        <div class="present__stage" id="present-lesson">
+            <p class="present__eyebrow" id="present-eyebrow">우리 반 경제 교실</p>
+            <h2 class="present__title" id="present-title"></h2>
+            <p class="present__question" id="present-question"></p>
+            <ul class="present__missions" id="present-missions"></ul>
+        </div>
+        <div class="present__stage present__stage--score" id="present-score" hidden>
+            <h2 class="present__title present__title--sm">🏆 모둠 점수판</h2>
+            <div class="present-score-grid" id="present-score-grid"></div>
+        </div>
+        <footer class="present__foot">
+            <div class="present-timer">
+                <span class="present-timer__time" id="present-timer" aria-live="off">03:00</span>
+                <div class="btn-row">
+                    <button type="button" class="present__btn" data-action="timer-preset" data-min="1">1분</button>
+                    <button type="button" class="present__btn" data-action="timer-preset" data-min="3">3분</button>
+                    <button type="button" class="present__btn" data-action="timer-preset" data-min="5">5분</button>
+                    <button type="button" class="present__btn present__btn--primary" data-action="timer-toggle" id="present-timer-toggle">▶ 시작</button>
+                    <button type="button" class="present__btn" data-action="timer-reset">↺ 리셋</button>
+                </div>
+                <div class="present-timer__progress" aria-hidden="true"><div id="present-timer-fill"></div></div>
+            </div>
+            <p class="present__hint">← → 차시 이동 · Esc 발표 모드 종료</p>
+        </footer>
+    </section>
+
+    <div class="print-summary" id="print-summary" aria-hidden="true"></div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="sesim.js?v=20261223d"></script>
+    <script src="sesim.js?v=20270101a"></script>
 </body>
 </html>

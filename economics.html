@@ -23,7 +23,86 @@
             } catch (e) { /* 저장소를 쓸 수 없으면 기본값 유지 */ }
         })();
     </script>
-<style>.thumb-banner{max-width:1120px;margin:20px auto 0;padding:0 20px}.thumb-banner img{width:100%;aspect-ratio:16/5;object-fit:cover;border-radius:20px;display:block}</style>
+<style>.thumb-banner{max-width:1120px;margin:20px auto 0;padding:0 20px}.thumb-banner img{width:100%;aspect-ratio:16/5;object-fit:cover;border-radius:20px;display:block}
+/* ===== 수업 운영 센터 ===== */
+.hub-warn{margin:0 0 14px;padding:12px 16px;border-radius:var(--radius);background:var(--rose-soft);border:1.5px solid var(--rose);color:var(--rose);font-size:.88rem;font-weight:600;line-height:1.6}
+.ops-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:clamp(18px,2.4vw,26px);min-width:0}
+.ops-dash{margin-bottom:16px}
+.ops-dash__head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
+.ops-progress__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ops-progress__top strong{font-size:1.02rem;font-weight:800;letter-spacing:-.02em}
+.ops-progress__pct{font-size:.86rem;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums}
+.ops-progress__track{height:12px;border-radius:999px;background:var(--surface-3);border:1px solid var(--border);overflow:hidden}
+.ops-progress__fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .3s ease}
+.ops-next{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.ops-next__label{width:100%;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--accent-strong)}
+.ops-next strong{flex:1;min-width:150px;font-size:.94rem;font-weight:800;letter-spacing:-.02em}
+.ops-tools-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ops-filters{margin-bottom:0}
+.ops-search{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;max-width:340px;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-dim)}
+.ops-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.ops-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:.88rem;color:var(--text)}
+.ops-search input::placeholder{color:var(--text-dim)}
+.ops-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ops-lesson{display:grid;grid-template-columns:46px 44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-2);transition:background .15s ease,border-color .15s ease}
+.ops-lesson.is-done{background:var(--green-soft);border-color:var(--green-border)}
+.ops-check{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ops-check input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.ops-check__box{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:2px solid var(--border-strong);background:var(--surface);color:transparent;font-weight:800;font-size:1.05rem;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.ops-check input:checked+.ops-check__box{background:var(--green);border-color:var(--green);color:#fff}
+:root[data-theme='dark'] .ops-check input:checked+.ops-check__box{color:#052e22}
+.ops-check input:focus-visible+.ops-check__box{outline:3px solid var(--ring);outline-offset:2px}
+.ops-lesson__num{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);font-weight:800;font-size:1rem}
+.ops-lesson.is-done .ops-lesson__num{background:var(--green);color:#fff}
+:root[data-theme='dark'] .ops-lesson.is-done .ops-lesson__num{color:#052e22}
+.ops-lesson__body{min-width:0}
+.ops-lesson__top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.ops-lesson__top h4{margin:0;font-size:.96rem;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.ops-tag{font-size:.69rem;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-3);color:var(--text-soft);white-space:nowrap}
+.ops-tag--t0{background:var(--accent-soft);color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.ops-tag--t1{background:var(--teal-soft);color:#0f766e;border-color:var(--teal-border)}
+:root[data-theme='dark'] .ops-tag--t1{color:var(--accent-2)}
+.ops-tag--t2{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)}
+.ops-tag--t3{background:var(--rose-soft);color:var(--rose);border-color:var(--rose-border)}
+.ops-tag--t4{background:var(--green-soft);color:var(--green);border-color:var(--green-border)}
+.ops-min{font-size:.72rem;font-weight:700;color:var(--text-dim);white-space:nowrap}
+.ops-lesson__q{margin:0;font-size:.83rem;color:var(--text-soft);line-height:1.55;overflow-wrap:anywhere}
+.ops-lesson__open{font-size:.82rem;font-weight:800;color:var(--accent);white-space:nowrap;padding:8px 4px}
+.ops-lesson__open:hover{text-decoration:underline;text-underline-offset:3px}
+.ops-empty{margin:12px 0 0;padding:18px;text-align:center;border:1px dashed var(--border-strong);border-radius:var(--radius);font-size:.88rem;color:var(--text-soft)}
+.ops-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ops-card__title{margin:4px 0 6px;font-size:1.08rem;font-weight:800;letter-spacing:-.025em}
+.ops-card__lead{margin:0 0 14px;font-size:.86rem;color:var(--text-soft);line-height:1.65}
+.ops-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.ops-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ops-field>span{font-size:.78rem;font-weight:700;color:var(--text-soft)}
+.ops-field input{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:.92rem;outline:0;transition:border-color .15s ease,box-shadow .15s ease}
+.ops-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);background:var(--surface)}
+.ops-field input::placeholder{color:var(--text-dim)}
+.ops-unit{display:flex;align-items:center;gap:6px}
+.ops-unit input{flex:1;min-width:0}
+.ops-unit span{font-size:.8rem;font-weight:700;color:var(--text-dim);white-space:nowrap}
+.ops-profile-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ops-save{font-size:.78rem;font-weight:700;color:var(--green)}
+.ops-save.is-error{color:var(--rose)}
+.ops-privacy{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--border-strong);font-size:.79rem;color:var(--text-soft);line-height:1.6}
+.ops-privacy strong{color:var(--text)}
+.ops-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops-launch{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:10px;align-items:center;padding:11px 13px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-2);box-shadow:var(--shadow-xs);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.ops-launch:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.ops-launch>span{grid-row:1/3;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--accent-soft);font-size:1.15rem}
+.ops-launch strong{font-size:.9rem;font-weight:800;letter-spacing:-.02em}
+.ops-launch small{font-size:.73rem;color:var(--text-dim);line-height:1.4}
+.econ-road.is-done .econ-road__num{background:var(--green);color:#fff}
+:root[data-theme='dark'] .econ-road.is-done .econ-road__num{color:#052e22}
+.econ-road.is-done .econ-road__body h3::before{content:'✓ ';color:var(--green)}
+:root[data-theme='dark'] .btn--primary,:root[data-theme='dark'] .btn--primary:hover{color:#0b1120}
+:root[data-theme='dark'] .chip[aria-pressed='true']{color:#0b1120}
+:root[data-theme='dark'] .chip[aria-pressed='true'] .chip__count{background:rgba(11,17,32,.16);color:#0b1120}
+:root[data-theme='dark'] .econ-step-chip--final,:root[data-theme='dark'] .econ-step-chip--final b,:root[data-theme='dark'] .econ-road--final .econ-road__num,:root[data-theme='dark'] .econ-banner__steps span:last-child{color:#0b1120}
+@media (max-width:960px){.ops-dash__head{grid-template-columns:1fr}.ops-grid2{grid-template-columns:1fr}}
+@media (max-width:640px){.ops-lesson{grid-template-columns:42px minmax(0,1fr);gap:6px 10px}.ops-check{grid-column:1;grid-row:1}.ops-lesson__num{display:none}.ops-lesson__body{grid-column:2;grid-row:1}.ops-lesson__open{grid-column:2;grid-row:2;justify-self:start;padding:0}.ops-form,.ops-launch-grid{grid-template-columns:1fr}.ops-search{max-width:none}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -127,6 +206,77 @@
                     <span class="econ-step-chip"><b>8</b> 성실 납세</span>
                     <span class="econ-step-chip"><b>9</b> 결산</span>
                     <span class="econ-step-chip econ-step-chip--final"><b>10</b> 세법전</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 수업 운영 센터 -->
+        <section class="section" id="classroom-ops" aria-labelledby="ops-title">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Classroom operations</p>
+                    <h2 class="section__title" id="ops-title">수업 운영 센터</h2>
+                    <p class="section__desc">0~10차시 진도를 체크하고, 학급 프로필을 한 번만 정해 두면 <strong>세심교실 구성하기</strong> 앱과 자동으로 이어집니다. 모든 기록은 이 브라우저에만 저장됩니다.</p>
+                </div>
+                <a class="section__more" href="#roadmap">0~10차시 로드맵 ↓</a>
+            </div>
+
+            <div class="hub-warn" id="hubWarn" role="alert" hidden>⚠️ 이 브라우저에 저장하지 못했어요. 저장 공간이 가득 찼거나 시크릿 모드일 수 있어요. 브라우저 저장 설정을 확인해 주세요.</div>
+
+            <div class="ops-card ops-dash" id="ops-dashboard">
+                <div class="ops-dash__head">
+                    <div class="ops-progress">
+                        <div class="ops-progress__top">
+                            <strong id="ops-progress-text">11차시 중 0차시 완료</strong>
+                            <span class="ops-progress__pct" id="ops-progress-pct">0%</span>
+                        </div>
+                        <div class="ops-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-label="세심교실 차시 완료 진행률" id="ops-progress-bar-wrap"><div class="ops-progress__fill" id="ops-progress-bar"></div></div>
+                    </div>
+                    <div class="ops-next">
+                        <span class="ops-next__label">이어서 할 차시</span>
+                        <strong id="ops-next-title">0차시 · 세심교실을 만들어요!</strong>
+                        <a class="btn btn--primary btn--sm" id="ops-next-link" href="apps/sesim-class/#step-0">이어서 열기 →</a>
+                    </div>
+                </div>
+                <div class="ops-tools-row">
+                    <div class="chips ops-filters" id="ops-filters" role="group" aria-label="차시 단계 필터"></div>
+                    <label class="ops-search"><span class="visually-hidden">차시 검색</span><input type="search" id="ops-search" placeholder="차시·활동·핵심 질문 검색" autocomplete="off"></label>
+                </div>
+                <ol class="ops-list" id="ops-list"></ol>
+                <p class="ops-empty" id="ops-empty" hidden>조건에 맞는 차시가 없어요. 검색어나 단계 필터를 바꿔 보세요.</p>
+            </div>
+
+            <div class="ops-grid2">
+                <div class="ops-card" id="class-profile">
+                    <p class="section__eyebrow">Before class</p>
+                    <h3 class="ops-card__title">⚙️ 수업 전 빠른 설정 · 학급 프로필</h3>
+                    <p class="ops-card__lead">한 번만 입력해 두면 <strong>세심교실 구성하기</strong>의 나라 정보·모둠 점수판·타이머에 그대로 반영됩니다.</p>
+                    <div class="ops-form">
+                        <label class="ops-field"><span>반 이름 (가명)</span><input type="text" id="prof-class" maxlength="24" placeholder="예: 6학년 1반" autocomplete="off"></label>
+                        <label class="ops-field"><span>학생 수</span><div class="ops-unit"><input type="number" id="prof-students" min="1" max="60" step="1" inputmode="numeric"><span>명</span></div></label>
+                        <label class="ops-field"><span>모둠 수</span><div class="ops-unit"><input type="number" id="prof-groups" min="1" max="12" step="1" inputmode="numeric"><span>모둠</span></div></label>
+                        <label class="ops-field"><span>학급 화폐 이름</span><input type="text" id="prof-currency-name" maxlength="12" placeholder="예: 세심칩" autocomplete="off"></label>
+                        <label class="ops-field"><span>화폐 단위</span><input type="text" id="prof-unit" maxlength="4" placeholder="예: 심" autocomplete="off"></label>
+                    </div>
+                    <div class="ops-profile-foot">
+                        <span class="ops-save" id="prof-status" role="status" aria-live="polite">이 브라우저에만 저장됩니다</span>
+                        <a class="btn btn--sm" id="prof-open" href="apps/sesim-class/">세심교실에서 확인 →</a>
+                    </div>
+                    <p class="ops-privacy">🔒 학생 <strong>실명 대신 번호·모둠명·가명</strong>만 적어 주세요. 공용 PC에서는 수업 후 앱의 <strong>처음부터 다시</strong>로 기록을 지워 주세요.</p>
+                </div>
+
+                <div class="ops-card" id="ops-quickstart">
+                    <p class="section__eyebrow">One-click launch</p>
+                    <h3 class="ops-card__title">🚀 오늘의 수업 바로가기</h3>
+                    <p class="ops-card__lead">수업 중에 자주 꺼내 쓰는 인터랙티브 도구로 한 번에 들어갑니다. 앱 안의 플로팅 툴바와 전자칠판 발표 모드로 언제든 다시 열 수 있어요.</p>
+                    <div class="ops-launch-grid">
+                        <a class="ops-launch" href="apps/sesim-class/#tool=timer"><span aria-hidden="true">⏱️</span><strong>수업 타이머</strong><small>1·3·5·10분 · 발표 모드 큰 숫자</small></a>
+                        <a class="ops-launch" href="apps/sesim-class/#step-2&amp;tool=vote"><span aria-hidden="true">🗳️</span><strong>실시간 투표</strong><small>+1/−1 · 되돌리기 · 퍼센트 막대 차트</small></a>
+                        <a class="ops-launch" href="apps/sesim-class/#tool=score"><span aria-hidden="true">🏆</span><strong>모둠 점수판</strong><small>+1/+5/−1 · 1위 강조 · 크게 보기</small></a>
+                        <a class="ops-launch" href="apps/sesim-class/#step-3"><span aria-hidden="true">🧪</span><strong>세금 실험실</strong><small>정액세 vs 비례세 · SVG 비교 차트</small></a>
+                        <a class="ops-launch" href="apps/sesim-class/#step-8"><span aria-hidden="true">⚖️</span><strong>절세/탈세 퀴즈</strong><small>퀴즈쇼 모드 · 정답 공개 · 오답만 다시</small></a>
+                        <a class="ops-launch" href="apps/sesim-class/#step-10"><span aria-hidden="true">🖨️</span><strong>세법전 인쇄</strong><small>우리 반 세법전 · PDF 저장</small></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -404,5 +554,352 @@
     </footer>
 
     <script src="script.js?v=23769e4"></script>
+    <script>
+    /* ===== 경제교실 수업 운영 센터 (허브) — 세심교실 앱과 localStorage로 동기화 ===== */
+    (function () {
+        'use strict';
+
+        var APP_KEY = 'daon-sesim-class-v1';
+        var HUB_KEY = 'daon-econ-hub-v1';
+
+        var LESSONS = [
+            { n: 0, title: '세심교실을 만들어요!', tags: ['도입'], minutes: 20, question: '우리 반 나라의 이름과 화폐, 기본 소득은 어떻게 정할까요?', activity: '세심나라 세우기 · 정부 부서 편성 · 세심기입장 준비' },
+            { n: 1, title: '우리 모두를 위한 세금이 필요해!', tags: ['개념'], minutes: 40, question: '세금이 없다면 우리 마을에서 무엇을 할 수 없을까요?', activity: '공공 시설 분류 · 〈세금 브이로그〉 기획' },
+            { n: 2, title: '세금을 어떻게 정할까?', tags: ['토의'], minutes: 45, question: '세금은 누가, 어떤 절차로 정해야 공평할까요?', activity: '세법 수정 제안서 · 세심회의 투표 · 납부확인증' },
+            { n: 3, title: '세금, 공평하게 내려면?', tags: ['개념', '토의'], minutes: 50, question: '같은 금액(정액세)과 같은 비율(비례세), 어느 쪽이 더 공평할까요?', activity: '정액세·비례세 계산 실험 · 평등/형평 투표 · 소득세 정하기' },
+            { n: 4, title: '세금, 어디에 쓸까요?', tags: ['체험', '토의'], minutes: 45, question: '세금이 가장 먼저 쓰여야 할 곳은 어디인가요?', activity: '세금 사용 놀이 · 부서별 예산 배분 · 예산안 발표' },
+            { n: 5, title: '물건을 살 때도 세금을 내요!', tags: ['개념', '체험'], minutes: 45, question: '물건을 살 때 우리는 언제 세금을 함께 내고 있을까요?', activity: '영수증 속 세금 · 소비세 계산 · 환경세·세금제안서' },
+            { n: 6, title: '회사도 세금을 낸다고?', tags: ['개념', '체험'], minutes: 40, question: '회사는 번 돈 전부에 대해 세금을 낼까요?', activity: '사업보고서 정리 · 법인세 계산 · 세제 혜택 토의' },
+            { n: 7, title: '집을 살 때, 갖고 있을 때 내는 세금', tags: ['체험'], minutes: 45, question: '집을 살 때와 가질 때, 각각 어떤 세금을 낼까요?', activity: '세금왕 게임 · 취득세·재산세 정하기' },
+            { n: 8, title: '세금을 안 내려 한다고?', tags: ['토의', '평가'], minutes: 40, question: '절세와 탈세를 가르는 기준은 무엇일까요?', activity: '절세/탈세 퀴즈쇼 · 세금공무원 놀이 · 성실납세 서약' },
+            { n: 9, title: '한 해 동안 걷고 쓴 세금을 결산해요', tags: ['평가'], minutes: 40, question: '한 해 동안 걷은 세금과 쓴 세금을 비교하면 국고에는 무엇이 남을까요?', activity: '세금이 더 걷힐까 퀴즈 · 세입·세출 정리 · 국고 잔액' },
+            { n: 10, title: '안녕! 진짜 세금내는 세상!', tags: ['평가'], minutes: 40, question: '세심교실에서 가장 기억에 남는 것은 무엇이고, 세금에 대해 무엇을 알게 되었나요?', activity: '소감 나누기 · 우리 반 세법전 정리·인쇄' }
+        ];
+
+        var TAG_FILTERS = ['전체', '도입', '개념', '체험', '토의', '평가'];
+        var TAG_CLS = { '도입': 't0', '개념': 't1', '체험': 't2', '토의': 't3', '평가': 't4' };
+
+        var model = { profile: { className: '', students: 24, groups: 6, currencyName: '세심칩', unit: '심' }, progress: {} };
+        var filter = '전체';
+        var query = '';
+        var saveTimer = null;
+
+        function $(id) { return document.getElementById(id); }
+
+        function esc(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+            });
+        }
+
+        function clampInt(v, min, max, def) {
+            var n = typeof v === 'number' ? v : parseFloat(v);
+            if (!isFinite(n)) return def;
+            n = Math.round(n);
+            if (n < min) return min;
+            if (n > max) return max;
+            return n;
+        }
+
+        function readJson(key) {
+            try {
+                var raw = localStorage.getItem(key);
+                if (!raw) return null;
+                var parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' ? parsed : null;
+            } catch (e) { return null; }
+        }
+
+        function showWarn(on) {
+            var n = $('hubWarn');
+            if (n) n.hidden = !on;
+        }
+
+        function writeJson(key, obj) {
+            try {
+                localStorage.setItem(key, JSON.stringify(obj));
+                return true;
+            } catch (e) {
+                showWarn(true);
+                return false;
+            }
+        }
+
+        function patchApp(mutator) {
+            var app = readJson(APP_KEY);
+            if (!app || Array.isArray(app)) app = { v: 2 };
+            try {
+                mutator(app);
+                localStorage.setItem(APP_KEY, JSON.stringify(app));
+                return true;
+            } catch (e) {
+                showWarn(true);
+                return false;
+            }
+        }
+
+        function loadModel() {
+            var app = readJson(APP_KEY);
+            var hub = readJson(HUB_KEY);
+            var hp = (hub && hub.profile && typeof hub.profile === 'object') ? hub.profile : {};
+            var profile = {
+                className: typeof hp.className === 'string' ? hp.className : '',
+                students: clampInt(hp.students, 1, 60, 24),
+                groups: clampInt(hp.groups, 1, 12, 6),
+                currencyName: typeof hp.currencyName === 'string' && hp.currencyName ? hp.currencyName : '세심칩',
+                unit: typeof hp.unit === 'string' && hp.unit ? hp.unit : '심'
+            };
+            if (app && !Array.isArray(app)) {
+                var c = (app.country && typeof app.country === 'object') ? app.country : {};
+                var w = (app.workspace && typeof app.workspace === 'object') ? app.workspace : {};
+                if (typeof c.className === 'string') profile.className = c.className;
+                if (typeof c.students === 'number') profile.students = clampInt(c.students, 1, 60, 24);
+                if (typeof c.currency === 'string' && c.currency) profile.unit = c.currency;
+                if (typeof w.groups === 'number') profile.groups = clampInt(w.groups, 1, 12, 6);
+                if (typeof w.currencyName === 'string' && w.currencyName) profile.currencyName = w.currencyName;
+            }
+            var progress = {};
+            var src = null;
+            if (app && app.progress && typeof app.progress === 'object' && !Array.isArray(app.progress)) src = app.progress;
+            else if (hub && hub.progress && typeof hub.progress === 'object' && !Array.isArray(hub.progress)) src = hub.progress;
+            if (src) {
+                Object.keys(src).forEach(function (k) { if (/^\d+$/.test(k)) progress[k] = !!src[k]; });
+            }
+            model = { profile: profile, progress: progress };
+        }
+
+        function setProfileStatus(state) {
+            var n = $('prof-status');
+            if (!n) return;
+            n.classList.toggle('is-error', state === 'error');
+            if (state === 'saved') {
+                var d = new Date();
+                n.textContent = '✓ 세심교실 앱과 자동 동기화됨 · ' + [d.getHours(), d.getMinutes()].map(function (x) { return String(x).padStart(2, '0'); }).join(':');
+            } else if (state === 'error') {
+                n.textContent = '⚠️ 저장하지 못했어요. 브라우저 저장 설정을 확인해 주세요.';
+            } else {
+                n.textContent = '이 브라우저에만 저장됩니다';
+            }
+        }
+
+        function saveProfile() {
+            var p = model.profile;
+            p.students = clampInt(p.students, 1, 60, 24);
+            p.groups = clampInt(p.groups, 1, 12, 6);
+            if (typeof p.unit !== 'string' || !p.unit.trim()) p.unit = '심';
+            if (typeof p.currencyName !== 'string' || !p.currencyName.trim()) p.currencyName = '세심칩';
+            p.unit = p.unit.trim().slice(0, 4);
+            p.currencyName = p.currencyName.trim().slice(0, 12);
+            p.className = (p.className || '').trim().slice(0, 24);
+            var okHub = writeJson(HUB_KEY, { v: 1, profile: p, progress: model.progress, updatedAt: new Date().toISOString() });
+            var okApp = patchApp(function (app) {
+                if (!app.country || typeof app.country !== 'object' || Array.isArray(app.country)) app.country = {};
+                app.country.className = p.className;
+                app.country.students = p.students;
+                app.country.currency = p.unit;
+                if (!app.workspace || typeof app.workspace !== 'object' || Array.isArray(app.workspace)) app.workspace = {};
+                app.workspace.groups = p.groups;
+                app.workspace.currencyName = p.currencyName;
+            });
+            if (okHub && okApp) showWarn(false);
+            setProfileStatus(okHub && okApp ? 'saved' : 'error');
+        }
+
+        function scheduleSave() {
+            setProfileStatus('pending');
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(saveProfile, 450);
+        }
+
+        function syncProfileInputs(force) {
+            var p = model.profile;
+            var map = { 'prof-class': p.className, 'prof-students': p.students, 'prof-groups': p.groups, 'prof-currency-name': p.currencyName, 'prof-unit': p.unit };
+            Object.keys(map).forEach(function (id) {
+                var el = $(id);
+                if (el && (force || document.activeElement !== el)) el.value = map[id];
+            });
+        }
+
+        function setProgress(n, checked) {
+            model.progress[n] = checked;
+            writeJson(HUB_KEY, { v: 1, profile: model.profile, progress: model.progress, updatedAt: new Date().toISOString() });
+            var ok = patchApp(function (app) {
+                if (!app.progress || typeof app.progress !== 'object' || Array.isArray(app.progress)) app.progress = {};
+                app.progress[n] = checked;
+            });
+            if (ok) showWarn(false);
+            renderAll();
+            return ok;
+        }
+
+        function doneCount() {
+            return LESSONS.filter(function (l) { return !!model.progress[l.n]; }).length;
+        }
+
+        function renderProgress() {
+            var total = LESSONS.length;
+            var done = doneCount();
+            var pct = total ? Math.round(done / total * 100) : 0;
+            var txt = $('ops-progress-text');
+            if (txt) txt.textContent = total + '차시 중 ' + done + '차시 완료';
+            var p = $('ops-progress-pct');
+            if (p) p.textContent = pct + '%';
+            var bar = $('ops-progress-bar');
+            if (bar) bar.style.width = pct + '%';
+            var wrap = $('ops-progress-bar-wrap');
+            if (wrap) wrap.setAttribute('aria-valuenow', String(done));
+        }
+
+        function renderNext() {
+            var next = null;
+            LESSONS.forEach(function (l) { if (!next && !model.progress[l.n]) next = l; });
+            var title = $('ops-next-title');
+            var link = $('ops-next-link');
+            if (next) {
+                if (title) title.textContent = next.n + '차시 · ' + next.title;
+                if (link) { link.href = 'apps/sesim-class/#step-' + next.n; link.textContent = '이어서 열기 →'; }
+            } else {
+                if (title) title.textContent = '🎉 11차시 모두 완료! 세법전 인쇄로 마무리해요';
+                if (link) { link.href = 'apps/sesim-class/#step-10'; link.textContent = '세법전 열기 →'; }
+            }
+        }
+
+        function renderFilters() {
+            var box = $('ops-filters');
+            if (!box) return;
+            box.innerHTML = TAG_FILTERS.map(function (t) {
+                var count = t === '전체' ? LESSONS.length : LESSONS.filter(function (l) { return l.tags.indexOf(t) !== -1; }).length;
+                return '<button type="button" class="chip" data-ops-tag="' + esc(t) + '" aria-pressed="' + (filter === t) + '">' + esc(t) + '<span class="chip__count">' + count + '</span></button>';
+            }).join('');
+        }
+
+        function filteredLessons() {
+            var q = query.trim().toLowerCase();
+            return LESSONS.filter(function (l) {
+                if (filter !== '전체' && l.tags.indexOf(filter) === -1) return false;
+                if (!q) return true;
+                var hay = [l.n + '차시', l.title, l.activity, l.question, l.tags.join(' ')].join(' ').toLowerCase();
+                return hay.indexOf(q) !== -1;
+            });
+        }
+
+        function renderList() {
+            var list = $('ops-list');
+            if (!list) return;
+            var items = filteredLessons();
+            list.innerHTML = items.map(function (l) {
+                var done = !!model.progress[l.n];
+                var tags = l.tags.map(function (t) { return '<span class="ops-tag ops-tag--' + (TAG_CLS[t] || 't0') + '">' + esc(t) + '</span>'; }).join('');
+                return '<li class="ops-lesson' + (done ? ' is-done' : '') + '" data-lesson="' + l.n + '">' +
+                    '<label class="ops-check" title="완료 표시">' +
+                        '<input type="checkbox" data-ops-done="' + l.n + '"' + (done ? ' checked' : '') + ' aria-label="' + l.n + '차시 ' + esc(l.title) + ' 수업 완료">' +
+                        '<span class="ops-check__box" aria-hidden="true">✓</span>' +
+                    '</label>' +
+                    '<span class="ops-lesson__num">' + l.n + '</span>' +
+                    '<div class="ops-lesson__body">' +
+                        '<div class="ops-lesson__top"><h4>' + l.n + '차시 · ' + esc(l.title) + '</h4>' + tags + '<span class="ops-min">⏱ ' + l.minutes + '분</span></div>' +
+                        '<p class="ops-lesson__q"><strong>핵심 질문</strong> — ' + esc(l.question) + '</p>' +
+                    '</div>' +
+                    '<a class="ops-lesson__open" href="apps/sesim-class/#step-' + l.n + '">도구 열기 →</a>' +
+                    '</li>';
+            }).join('');
+            var empty = $('ops-empty');
+            if (empty) empty.hidden = items.length > 0;
+            list.hidden = items.length === 0;
+        }
+
+        function applyRoadmapMarks() {
+            var rows = document.querySelectorAll('.econ-road');
+            Array.prototype.forEach.call(rows, function (row, i) {
+                var done = !!model.progress[i];
+                row.classList.toggle('is-done', done);
+            });
+        }
+
+        function renderAll() {
+            renderProgress();
+            renderNext();
+            renderFilters();
+            renderList();
+            applyRoadmapMarks();
+        }
+
+        function bind() {
+            var list = $('ops-list');
+            if (list) {
+                list.addEventListener('change', function (ev) {
+                    var t = ev.target;
+                    if (t && t.matches && t.matches('[data-ops-done]')) {
+                        setProgress(parseInt(t.dataset.opsDone, 10), t.checked);
+                    }
+                });
+            }
+            var filters = $('ops-filters');
+            if (filters) {
+                filters.addEventListener('click', function (ev) {
+                    var btn = ev.target.closest ? ev.target.closest('[data-ops-tag]') : null;
+                    if (!btn) return;
+                    filter = btn.dataset.opsTag;
+                    renderFilters();
+                    renderList();
+                });
+            }
+            var search = $('ops-search');
+            if (search) {
+                search.addEventListener('input', function () {
+                    query = search.value;
+                    renderList();
+                });
+            }
+            var profIds = ['prof-class', 'prof-students', 'prof-groups', 'prof-currency-name', 'prof-unit'];
+            profIds.forEach(function (id) {
+                var el = $(id);
+                if (!el) return;
+                el.addEventListener('input', function () {
+                    var p = model.profile;
+                    if (id === 'prof-class') p.className = el.value;
+                    else if (id === 'prof-students') { var s = parseFloat(el.value); if (isFinite(s)) p.students = s; }
+                    else if (id === 'prof-groups') { var g = parseFloat(el.value); if (isFinite(g)) p.groups = g; }
+                    else if (id === 'prof-currency-name') p.currencyName = el.value;
+                    else if (id === 'prof-unit') p.unit = el.value;
+                    scheduleSave();
+                });
+                el.addEventListener('change', function () {
+                    clearTimeout(saveTimer);
+                    saveProfile();
+                    syncProfileInputs(true);
+                });
+            });
+            window.addEventListener('storage', function (ev) {
+                if (ev.key === APP_KEY || ev.key === HUB_KEY) {
+                    loadModel();
+                    syncProfileInputs(true);
+                    renderAll();
+                }
+            });
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'visible') { loadModel(); syncProfileInputs(true); renderAll(); }
+            });
+            window.addEventListener('focus', function () { loadModel(); syncProfileInputs(true); renderAll(); });
+        }
+
+        function init() {
+            loadModel();
+            syncProfileInputs();
+            renderAll();
+            bind();
+            try {
+                localStorage.setItem('daon-econ-hub-test', '1');
+                localStorage.removeItem('daon-econ-hub-test');
+            } catch (e) {
+                showWarn(true);
+                setProfileStatus('error');
+            }
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
+    </script>
 </body>
 </html>
